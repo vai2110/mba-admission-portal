@@ -1,11 +1,30 @@
 from pathlib import Path
 import re
+import json
 import subprocess
 from datetime import datetime, timezone
 from xml.sax.saxutils import escape
 from html.parser import HTMLParser
 
 BASE_URL = "https://collegedecoded.in"
+
+def staged_trailing_slash_enabled():
+    # Only switch sitemap URL formatting after the candidate migration map is
+    # generated. Earlier build stages must validate the legacy canonicals.
+    candidate = ROOT / "url-migration" / "vercel.json.candidate"
+    if not candidate.is_file():
+        return False
+    try:
+        return json.loads(candidate.read_text(encoding="utf-8")).get("trailingSlash") is True
+    except Exception:
+        return False
+
+TRAILING_SLASH = staged_trailing_slash_enabled()
+
+def normalize_public_url(url):
+    if url in {BASE_URL, BASE_URL + "/"}:
+        return BASE_URL + "/" if TRAILING_SLASH else url
+    return url.rstrip("/") + "/" if TRAILING_SLASH else url.rstrip("/")
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -138,7 +157,7 @@ for html_file in ROOT.rglob("*.html"):
 
         # Only include CollegeDecoded canonical URLs.
         if url == BASE_URL or url.startswith(BASE_URL + "/"):
-            url = url.rstrip("/") if url != BASE_URL else BASE_URL
+            url = normalize_public_url(url)
         else:
             continue
 
@@ -151,6 +170,8 @@ for html_file in ROOT.rglob("*.html"):
         else:
             path_without_extension = relative.with_suffix("")
             url = BASE_URL + "/" + str(path_without_extension).replace("\\", "/")
+            if TRAILING_SLASH:
+                url = url.rstrip("/") + "/"
 
     # Use the page's canonical URL when one is declared.
     # This prevents legacy /overview and other implementation filenames from
@@ -162,7 +183,7 @@ for html_file in ROOT.rglob("*.html"):
             # https://collegedecoded.in/, so the sitemap must use that same URL.
             url = canonical_url
         elif canonical_url.startswith(BASE_URL + "/"):
-            url = canonical_url.rstrip("/")
+            url = normalize_public_url(canonical_url)
         else:
             continue
     else:
@@ -171,6 +192,8 @@ for html_file in ROOT.rglob("*.html"):
             url = BASE_URL
         else:
             url = BASE_URL + "/" + str(relative.with_suffix("")).replace("\\", "/")
+            if TRAILING_SLASH:
+                url = url.rstrip("/") + "/"
 
     # Never advertise a legacy .html URL in the sitemap, even if a stale canonical tag exists.
     if re.search(r"\.html(?:$|[?#])", url, re.IGNORECASE):
