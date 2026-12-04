@@ -37,6 +37,11 @@ jobs:
         with:
           python-version: "3.x"
 
+      - name: Apply the same canonical preflight as the Vercel build
+        run: |
+          python3 scripts/repair_malformed_seo_head.py
+          node scripts/normalize-clean-urls.js
+
       - name: Rebuild sitemap in the temporary runner workspace
         run: python3 scripts/generate_sitemap.py
 
