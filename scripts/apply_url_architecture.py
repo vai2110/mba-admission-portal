@@ -1,0 +1,167 @@
+#!/usr/bin/env python3
+"""Apply the reviewed hierarchical URL map to generated HTML output only.
+
+The source HTML files remain in their existing repository locations. Vercel
+rewrites in url-migration/vercel.json.candidate serve each new public path from
+its existing static file. This script updates canonical/social/structured-data
+URLs and internal hrefs in the build workspace; it does not edit vercel.json.
+"""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+from urllib.parse import urljoin, urlsplit, urlunsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = "https://collegedecoded.in"
+ROUTE_MAP = ROOT / "url-migration" / "route-map.json"
+REPORT = ROOT / "url-migration" / "post-migration-validation.json"
+SKIP_DIRS = {".git", ".github", ".vercel", "node_modules"}
+
+def clean_path(path: str) -> str:
+    path = path or "/"
+    path = re.sub(r"\.html$", "", path, flags=re.I)
+    return path.rstrip("/") or "/"
+
+def page_base_url(path: Path, html: str) -> str:
+    m = re.search(
+        r'<link\b(?=[^>]*\brel=["\'][^"\']*canonical[^"\']*["\'])(?=[^>]*\bhref=["\']([^"\']+)["\'])[^>]*>',
+        html, re.I
+    )
+    if not m:
+        m = re.search(
+            r'<link\b(?=[^>]*\bhref=["\']([^"\']+)["\'])(?=[^>]*\brel=["\'][^"\']*canonical[^"\']*["\'])[^>]*>',
+            html, re.I
+        )
+    if m:
+        return m.group(1).strip()
+    rel = path.relative_to(ROOT).as_posix()
+    if rel == "index.html":
+        return BASE + "/"
+    if rel.endswith("/index.html"):
+        return BASE + "/" + rel[:-len("/index.html")].strip("/") + "/"
+    return BASE + "/" + rel[:-5] if rel.endswith(".html") else BASE + "/" + rel
+
+def load_routes():
+    data = json.loads(ROUTE_MAP.read_text(encoding="utf-8"))
+    mapping = {}
+    for row in data.get("routes", []):
+        if row.get("status") != "ready":
+            continue
+        old_path = clean_path(row.get("old_path", ""))
+        new_path = row.get("new_path", "")
+        if old_path != "/" and new_path:
+            mapping[old_path] = new_path
+    return mapping
+
+def rewrite_href(value: str, base_url: str, mapping: dict[str, str]) -> tuple[str, bool]:
+    value = value.strip()
+    if not value or value.startswith(("#", "mailto:", "tel:", "javascript:", "data:")):
+        return value, False
+    parts = urlsplit(value)
+    absolute = bool(parts.scheme or parts.netloc)
+    if absolute and (parts.netloc or "").lower() not in {"collegedecoded.in", "www.collegedecoded.in"}:
+        return value, False
+    resolved = urlsplit(urljoin(base_url, value))
+    key = clean_path(resolved.path)
+    new_path = mapping.get(key)
+    if not new_path:
+        return value, False
+    if absolute:
+        return urlunsplit((parts.scheme or "https", parts.netloc or "collegedecoded.in", new_path, parts.query, parts.fragment)), True
+    return urlunsplit(("", "", new_path, parts.query, parts.fragment)), True
+
+def rewrite_html(html: str, page: Path, mapping: dict[str, str]) -> tuple[str, int]:
+    base_url = page_base_url(page, html)
+    changed_hrefs = 0
+    href_pattern = re.compile(r'(?P<prefix>\bhref\s*=\s*)(?P<quote>["\'])(?P<value>.*?)(?P=quote)', re.I)
+
+    def href_repl(match):
+        nonlocal changed_hrefs
+        updated, changed = rewrite_href(match.group("value"), base_url, mapping)
+        if changed:
+            changed_hrefs += 1
+        return match.group("prefix") + match.group("quote") + updated + match.group("quote")
+
+    html = href_pattern.sub(href_repl, html)
+
+    # Update canonical, Open Graph, Twitter, JSON-LD and any other absolute
+    # CollegeDecoded URL references, preserving query strings and fragments.
+    for old_path, new_path in sorted(mapping.items(), key=lambda item: len(item[0]), reverse=True):
+        old_abs = BASE + old_path
+        new_abs = BASE + new_path
+        patterns = [
+            (re.escape(old_abs) + r"\.html(?=[?#\"'\s]|$)", new_abs.rstrip("/")),
+            (re.escape(old_abs) + r"/(?=[?#\"'\s]|$)", new_abs),
+            (re.escape(old_abs) + r"(?=[?#\"'\s]|$)", new_abs),
+        ]
+        for pattern, replacement in patterns:
+            html = re.sub(pattern, lambda m, rep=replacement: rep + m.group(0)[len(m.group(0)):], html, flags=re.I)
+    return html, changed_hrefs
+
+def main():
+    if not ROUTE_MAP.is_file():
+        raise SystemExit("URL APPLY FAILED: missing url-migration/route-map.json")
+    mapping = load_routes()
+    if not mapping:
+        raise SystemExit("URL APPLY FAILED: route map contains no ready routes")
+
+    changed_files = 0
+    hrefs_updated = 0
+    for page in sorted(ROOT.rglob("*.html")):
+        rel = page.relative_to(ROOT)
+        if any(part in SKIP_DIRS for part in rel.parts):
+            continue
+        if rel.as_posix().startswith("url-migration/"):
+            continue
+        original = page.read_text(encoding="utf-8", errors="replace")
+        updated, count = rewrite_html(original, page, mapping)
+        if updated != original:
+            page.write_text(updated, encoding="utf-8")
+            changed_files += 1
+            hrefs_updated += count
+
+    # Verify that every ready route now has its new canonical URL on its source
+    # page, and count any residual old-path references in href attributes.
+    missing_canonical = []
+    residual_old_hrefs = []
+    for row in json.loads(ROUTE_MAP.read_text(encoding="utf-8")).get("routes", []):
+        if row.get("status") != "ready":
+            continue
+        source = ROOT / row["source_file"]
+        if not source.is_file():
+            missing_canonical.append(row["source_file"] + " (source file missing)")
+            continue
+        html = source.read_text(encoding="utf-8", errors="replace")
+        canonical = re.search(
+            r'<link\b(?=[^>]*\brel=["\'][^"\']*canonical[^"\']*["\'])(?=[^>]*\bhref=["\']([^"\']+)["\'])[^>]*>',
+            html, re.I
+        )
+        if not canonical:
+            canonical = re.search(
+                r'<link\b(?=[^>]*\bhref=["\']([^"\']+)["\'])(?=[^>]*\brel=["\'][^"\']*canonical[^"\']*["\'])[^>]*>',
+                html, re.I
+            )
+        if not canonical or canonical.group(1).rstrip("/") != (BASE + row["new_path"]).rstrip("/"):
+            missing_canonical.append(row["source_file"])
+        for old_path in mapping:
+            if re.search(r'\bhref\s*=\s*["\'][^"\']*' + re.escape(old_path) + r'(?:\.html)?/?(?:[?#"\']|$)', html, re.I):
+                residual_old_hrefs.append({"source_file": row["source_file"], "old_path": old_path})
+
+    report = {
+        "ready_routes": len(mapping),
+        "html_files_changed": changed_files,
+        "internal_href_values_updated": hrefs_updated,
+        "missing_or_wrong_canonicals": missing_canonical,
+        "residual_legacy_hrefs": residual_old_hrefs[:100],
+        "residual_legacy_href_count": len(residual_old_hrefs),
+    }
+    REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("URL ARCHITECTURE HTML TRANSFORM COMPLETE")
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    if missing_canonical:
+        raise SystemExit("URL APPLY FAILED: one or more canonical tags do not match the new route map")
+
+if __name__ == "__main__":
+    main()
