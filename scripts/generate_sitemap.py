@@ -47,6 +47,26 @@ class _TextParser(HTMLParser):
         if not self.skip:
             self.parts.append(data)
 
+class _RobotsParser(HTMLParser):
+    """Read robots directives regardless of HTML attribute order."""
+    def __init__(self):
+        super().__init__()
+        self.noindex = False
+    def handle_starttag(self, tag, attrs):
+        if tag.lower() != "meta":
+            return
+        values = dict(attrs)
+        name = (values.get("name") or "").strip().lower()
+        content = (values.get("content") or "").strip().lower()
+        if name in {"robots", "googlebot"} and re.search(r"\\bnoindex\\b", content):
+            self.noindex = True
+
+def has_noindex_directive(html):
+    parser = _RobotsParser()
+    parser.feed(html)
+    return parser.noindex
+
+
 def visible_word_count(html):
     parser = _TextParser()
     parser.feed(html)
@@ -93,12 +113,10 @@ for html_file in ROOT.rglob("*.html"):
     except Exception:
         continue
 
-    # Skip pages explicitly marked noindex.
-    if re.search(
-        r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noindex',
-        content,
-        re.IGNORECASE,
-    ):
+    # Skip pages explicitly marked noindex. Parse attributes instead of
+    # relying on name-before-content ordering; CMS and repaired legacy heads
+    # use both valid attribute orders.
+    if has_noindex_directive(content):
         continue
 
     # Look for canonical URL.
