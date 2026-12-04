@@ -67,6 +67,11 @@ REDIRECT_MAP = {
     for rule in ROUTE_CONFIG.get("redirects", [])
     if rule.get("source") and rule.get("destination")
 }
+REDIRECT_SOURCE_PATHS = {
+    urlsplit(rule.get("source", "")).path
+    for rule in ROUTE_CONFIG.get("redirects", [])
+    if rule.get("source")
+}
 
 def resolve_rewrite(path: str):
     destination = REWRITE_MAP.get(normalize_route(path))
@@ -180,11 +185,11 @@ def main():
                 and (ROOT / raw_path.lstrip("/")).is_file()
             )
             is_redirecting = physical_html_alias
-            if MIGRATION_ACTIVE and normalized_raw_path in REDIRECT_MAP:
+            if MIGRATION_ACTIVE and raw_path in REDIRECT_SOURCE_PATHS:
                 is_redirecting = True
-            if is_redirecting and not parsed.query and (not parsed.scheme or is_own_domain):
+            if is_redirecting and (not parsed.scheme or is_own_domain):
                 redirecting_internal_links.append({
-                    "source": name, "href": href, "target": normalized_raw_path
+                    "source": name, "href": href, "target": raw_path
                 })
             # This audit's cluster/orphan analysis intentionally covers only root-level
             # portal pages. Generated routes (for example /news and /news/<slug>) live
