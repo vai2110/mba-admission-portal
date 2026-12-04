@@ -56,6 +56,7 @@ def normalize_route(path: str):
     return path.rstrip("/") or "/"
 
 ROUTE_CONFIG = route_config()
+MIGRATION_ACTIVE = (ROOT / "url-migration" / "vercel.json.candidate").is_file()
 REWRITE_MAP = {
     normalize_route(rule.get("source", "")): rule.get("destination", "")
     for rule in ROUTE_CONFIG.get("rewrites", [])
@@ -177,8 +178,14 @@ def main():
                 and (parsed.netloc or "").lower() in {"collegedecoded.in", "www.collegedecoded.in"}
             )
             normalized_raw_path = normalize_route(raw_path)
-            if ((raw_path.lower().endswith(".html") or normalized_raw_path in REDIRECT_MAP)
-                    and not parsed.query and (not parsed.scheme or is_own_domain)):
+            physical_html_alias = (
+                raw_path.lower().endswith(".html")
+                and (ROOT / raw_path.lstrip("/")).is_file()
+            )
+            is_redirecting = physical_html_alias
+            if MIGRATION_ACTIVE and normalized_raw_path in REDIRECT_MAP:
+                is_redirecting = True
+            if is_redirecting and not parsed.query and (not parsed.scheme or is_own_domain):
                 redirecting_internal_links.append({
                     "source": name, "href": href, "target": normalized_raw_path
                 })
