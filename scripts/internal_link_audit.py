@@ -52,7 +52,7 @@ def route_config():
 
 def normalize_route(path: str):
     path = (path or "/").split("?", 1)[0].split("#", 1)[0]
-    path = re.sub(r"\\.html$", "", path, flags=re.I)
+    path = re.sub(r"\.html$", "", path, flags=re.I)
     return path.rstrip("/") or "/"
 
 ROUTE_CONFIG = route_config()
