@@ -30,11 +30,15 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: architecture/url-structure-staging
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.x"
+
+      - name: Rebuild sitemap in the temporary runner workspace
+        run: python3 scripts/generate_sitemap.py
 
       - name: Generate read-only URL audit
         run: python3 scripts/audit_url_architecture.py
