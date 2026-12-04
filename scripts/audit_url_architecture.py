@@ -159,9 +159,23 @@ def target_for(rel: Path, management: set[str], roots: set[str]) -> tuple[str, s
     if rel.as_posix() == "index.html":
         return "/", "homepage", "high"
     if rel.name == "index.html":
-        slug = rel.parent.name
-        if rel.parts[:2] == ("college-cms", "content"):
+        parts = rel.parts
+        if parts[:2] == ("college-cms", "content"):
+            slug = parts[2]
             return (f"/mba-colleges/{slug}/" if slug in management else f"/colleges/{slug}/"), "college-profile", "medium"
+        if parts[0] == "news":
+            return f"/news/{rel.parent.name}/", "news", "medium"
+        if parts[0] == "amity-university-kolkata":
+            slug = parts[0]
+            if len(parts) == 2:
+                return f"/colleges/{slug}/", "college-profile", "medium"
+            if parts[1] == "courses":
+                return f"/colleges/{slug}/courses/{rel.parent.name}/", "college-course", "medium"
+            return f"/colleges/{slug}/{parts[1]}/", f"college-{parts[1]}", "medium"
+        if parts[0] == "iim-ahmedabad":
+            if len(parts) == 2:
+                return "/mba-colleges/iim-ahmedabad/", "college-profile", "high"
+            return "/mba-colleges/iim-ahmedabad/fees/", "college-fees", "medium"
         return "/" + rel.parent.as_posix().strip("/") + "/", "nested-page", "review"
     stem = rel.stem
     if stem in HUBS:
