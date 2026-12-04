@@ -120,6 +120,16 @@
   ],
   "redirects": [
     {
+      "source": "/jmi-placements.html",
+      "destination": "/jamia-millia-islamia-placements",
+      "permanent": true
+    },
+    {
+      "source": "/jmi-placements",
+      "destination": "/jamia-millia-islamia-placements",
+      "permanent": true
+    },
+    {
       "source": "/favicon.ico",
       "destination": "/assets/collegedecoded-favicon.png",
       "permanent": true
