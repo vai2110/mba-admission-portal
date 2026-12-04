@@ -165,7 +165,7 @@ for html_file in ROOT.rglob("*.html"):
     if not url.startswith(BASE_URL) or "?" in url or "#" in url:
         continue
 
-    source_path = str(html_file.relative_to(ROOT)).replace("\\\\", "/")
+    source_path = str(html_file.relative_to(ROOT)).replace("\\", "/")
     source_hash = hashlib.sha256(content.encode("utf-8")).hexdigest()
     url_sources.setdefault(url, {})[source_path] = {
         "sha256": source_hash,
