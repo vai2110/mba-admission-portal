@@ -1,0 +1,67 @@
+name: CollegeDecoded URL Architecture Audit (Staging)
+
+on:
+  push:
+    branches:
+      - architecture/url-structure-staging
+    paths:
+      - "scripts/audit_url_architecture.py"
+      - "url-migration/**"
+      - ".github/workflows/url-architecture-audit.yml"
+      - "sitemap.xml"
+      - "*.html"
+      - "college-cms/**"
+      - "data/management-live-colleges.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: url-architecture-audit-staging
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    name: Inventory public routes and content relationships
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout isolated staging branch
+        uses: actions/checkout@v4
+        with:
+          ref: architecture/url-structure-staging
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Generate read-only URL audit
+        run: python3 scripts/audit_url_architecture.py
+
+      - name: Publish audit summary
+        shell: bash
+        run: |
+          {
+            echo "## CollegeDecoded URL architecture audit"
+            echo
+            echo "Read-only audit of the isolated staging branch. No production routes, canonicals, links, redirects, or sitemaps were changed."
+            echo
+            if [ -f url-migration/audit.html ]; then
+              echo "Detailed HTML report, CSV route inventory, and JSON inventory are attached as the workflow artifact."
+            else
+              echo "Audit report was not generated."
+              exit 1
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload route inventory
+        uses: actions/upload-artifact@v4
+        with:
+          name: collegedecoded-url-architecture-audit
+          path: |
+            url-migration/audit.html
+            url-migration/route-audit.csv
+            url-migration/route-audit.json
+          if-no-files-found: error
+          retention-days: 14
