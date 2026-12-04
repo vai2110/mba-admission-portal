@@ -69,7 +69,7 @@ def rewrite_href(value: str, base_url: str, mapping: dict[str, str]) -> tuple[st
     if not new_path:
         return value, False
     if absolute:
-        return urlunsplit((parts.scheme or "https", parts.netloc or "collegedecoded.in", new_path, parts.query, parts.fragment)), True
+        return urlunsplit(("https", "collegedecoded.in", new_path, parts.query, parts.fragment)), True
     return urlunsplit(("", "", new_path, parts.query, parts.fragment)), True
 
 def rewrite_html(html: str, page: Path, mapping: dict[str, str]) -> tuple[str, int]:
