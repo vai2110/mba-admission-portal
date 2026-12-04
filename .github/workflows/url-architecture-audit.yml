@@ -64,5 +64,7 @@ jobs:
             url-migration/audit.html
             url-migration/route-audit.csv
             url-migration/route-audit.json
+            url-migration/route-map.json
+            url-migration/vercel.json.candidate
           if-no-files-found: error
           retention-days: 14
