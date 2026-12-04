@@ -42,10 +42,14 @@ class PageParser(HTMLParser):
             self.title += data
 
 def route_config():
+    # The candidate file is created only at the final migration stage. Before
+    # that point, the build's legacy canonicals must be checked against the
+    # legacy file layout even when vercel.json already contains staged routes.
     candidate = ROOT / "url-migration" / "vercel.json.candidate"
-    source = candidate if candidate.is_file() else ROOT / "vercel.json"
+    if not candidate.is_file():
+        return {}
     try:
-        return json.loads(source.read_text(encoding="utf-8"))
+        return json.loads(candidate.read_text(encoding="utf-8"))
     except Exception:
         return {}
 
