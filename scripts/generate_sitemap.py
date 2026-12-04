@@ -7,6 +7,7 @@ from xml.sax.saxutils import escape
 from html.parser import HTMLParser
 
 BASE_URL = "https://collegedecoded.in"
+ROOT = Path(__file__).resolve().parents[1]
 
 def staged_trailing_slash_enabled():
     # Only switch sitemap URL formatting after the candidate migration map is
@@ -26,7 +27,6 @@ def normalize_public_url(url):
         return BASE_URL + "/" if TRAILING_SLASH else url
     return url.rstrip("/") + "/" if TRAILING_SLASH else url.rstrip("/")
 
-ROOT = Path(__file__).resolve().parents[1]
 
 # Internal/test pages that must never be included in the public sitemap.
 EXCLUDED_PATHS = {
