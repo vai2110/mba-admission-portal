@@ -207,8 +207,8 @@ else:
     # Check that no explicitly noindex root page is present in sitemap.
     for rel, ok in pages:
         if not ok:
-            clean = clean_url_for(ROOT / rel).rstrip("/")
-            if clean in loc_keys:
+            source_route = BASE + "/" + Path(rel).with_suffix("").as_posix().strip("/") + "/"
+            if source_route.rstrip("/") in loc_keys:
                 critical.append(f"noindex page present in sitemap: {rel}")
 
 duplicate_titles = {t: v for t, v in titles.items() if len(v) > 1 and t}
