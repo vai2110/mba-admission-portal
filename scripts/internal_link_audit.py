@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "internal-link-audit.json"
 EXCLUDED = {
     "404.html", "content-audit.html", "college-page-audit-dashboard.html",
-    "github-direct-edit-test.html", "irma-deploy-trigger.html"
+    "github-direct-edit-test.html", "irma-deploy-trigger.html", "college.html"
 }
 BENCHMARKS = {"iim-ahmedabad.html", "sibm-pune.html"}
 HELPER_PAGES = {
