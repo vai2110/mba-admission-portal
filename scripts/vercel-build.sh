@@ -91,3 +91,7 @@ if problems:
     raise SystemExit("IIM AHMEDABAD POST-FAQ GATE FAILED: " + "; ".join(problems))
 print("IIM AHMEDABAD POST-FAQ GATE PASSED: all root and clean-URL page copies end without generated related-page/news blocks.")
 PY
+
+# Generate a read-only URL architecture audit for the isolated staging preview.
+# This does not change page routes, canonicals, links, redirects, or the sitemap.
+python3 scripts/audit_url_architecture.py
