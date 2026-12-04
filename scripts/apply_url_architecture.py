@@ -89,15 +89,16 @@ def rewrite_html(html: str, page: Path, mapping: dict[str, str]) -> tuple[str, i
     # Update canonical, Open Graph, Twitter, JSON-LD and any other absolute
     # CollegeDecoded URL references, preserving query strings and fragments.
     for old_path, new_path in sorted(mapping.items(), key=lambda item: len(item[0]), reverse=True):
-        old_abs = BASE + old_path
         new_abs = BASE + new_path
-        patterns = [
-            (re.escape(old_abs) + r"\.html(?=[?#\"'\s]|$)", new_abs.rstrip("/")),
-            (re.escape(old_abs) + r"/(?=[?#\"'\s]|$)", new_abs),
-            (re.escape(old_abs) + r"(?=[?#\"'\s]|$)", new_abs),
-        ]
-        for pattern, replacement in patterns:
-            html = re.sub(pattern, lambda m, rep=replacement: rep + m.group(0)[len(m.group(0)):], html, flags=re.I)
+        for old_base in (BASE, "https://www.collegedecoded.in", "http://collegedecoded.in", "http://www.collegedecoded.in"):
+            old_abs = old_base + old_path
+            patterns = [
+                re.escape(old_abs) + r"\\.html(?=[?#\\"'\\s]|$)",
+                re.escape(old_abs) + r"/(?=[?#\\"'\\s]|$)",
+                re.escape(old_abs) + r"(?=[?#\\"'\\s]|$)",
+            ]
+            for pattern in patterns:
+                html = re.sub(pattern, lambda _m, rep=new_abs: rep, html, flags=re.I)
     return html, changed_hrefs
 
 def main():
