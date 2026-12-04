@@ -1,4 +1,6 @@
 from pathlib import Path
+import hashlib
+import json
 import re
 import subprocess
 from datetime import datetime, timezone
@@ -27,6 +29,7 @@ EXCLUDED_PATHS = {
 # URL -> latest source modification date.
 url_dates = {}
 url_signatures = {}
+url_sources = {}
 
 # Do not use a fixed word-count threshold to decide sitemap eligibility.
 # Every public, canonical, indexable page may be included; thin pages should be
@@ -162,8 +165,13 @@ for html_file in ROOT.rglob("*.html"):
     if not url.startswith(BASE_URL) or "?" in url or "#" in url:
         continue
 
-    lastmod = file_lastmod(html_file)
-    url_dates[url] = max(url_dates.get(url, ""), lastmod)
+    source_path = str(html_file.relative_to(ROOT)).replace("\\\\", "/")
+    source_hash = hashlib.sha256(content.encode("utf-8")).hexdigest()
+    url_sources.setdefault(url, {})[source_path] = {
+        "sha256": source_hash,
+        "lastmod": file_lastmod(html_file),
+    }
+    url_dates[url] = max(url_dates.get(url, ""), file_lastmod(html_file))
 
 # Explicitly include the IIM Ahmedabad clean canonical URL.
 # Its only source file is the legacy .html filename, intentionally excluded
@@ -184,7 +192,57 @@ if iima_source.is_file():
     )
     is_indexable = "noindex" not in iima_html.lower()
     if has_clean_canonical and is_indexable:
+        source_path = str(iima_source.relative_to(ROOT)).replace("\\\\", "/")
+        url_sources.setdefault(iima_url, {})[source_path] = {
+            "sha256": hashlib.sha256(iima_html.encode("utf-8")).hexdigest(),
+            "lastmod": file_lastmod(iima_source),
+        }
         url_dates[iima_url] = max(url_dates.get(iima_url, ""), file_lastmod(iima_source))
+
+# Keep lastmod tied to actual page-source changes, not unrelated commits or
+# build timestamps. The state file is committed by the sitemap workflow so the
+# next run can compare each canonical URL with its previous source signature.
+state_path = ROOT / "sitemap-state.json"
+previous_state = {}
+if state_path.is_file():
+    try:
+        previous_state = json.loads(state_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        previous_state = {}
+
+# Bootstrap safely from the existing sitemap when the state file does not yet
+# exist. This preserves existing dates instead of marking every URL as updated.
+previous_sitemap_dates = {}
+previous_sitemap = ROOT / "sitemap.xml"
+if previous_sitemap.is_file():
+    previous_xml = previous_sitemap.read_text(encoding="utf-8", errors="ignore")
+    for block in re.findall(r"<url>.*?</url>", previous_xml, flags=re.DOTALL):
+        loc = re.search(r"<loc>(.*?)</loc>", block, flags=re.DOTALL)
+        mod = re.search(r"<lastmod>(.*?)</lastmod>", block, flags=re.DOTALL)
+        if loc and mod:
+            previous_sitemap_dates[loc.group(1).strip()] = mod.group(1).strip()
+
+next_state = {"version": 1, "urls": {}}
+for url in sorted(url_sources):
+    sources = url_sources[url]
+    signature = hashlib.sha256(
+        json.dumps(sources, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+    previous = previous_state.get("urls", {}).get(url, {})
+    if previous.get("signature") == signature and previous.get("lastmod"):
+        lastmod = previous["lastmod"]
+    elif not previous_state and url in previous_sitemap_dates:
+        lastmod = previous_sitemap_dates[url]
+    else:
+        lastmod = max(source["lastmod"] for source in sources.values())
+
+    url_dates[url] = lastmod
+    next_state["urls"][url] = {"signature": signature, "lastmod": lastmod}
+
+state_path.write_text(
+    json.dumps(next_state, ensure_ascii=False, indent=2, sort_keys=True) + "\\n",
+    encoding="utf-8",
+)
 
 # Sort URLs for a stable sitemap.
 urls = sorted(url_dates)
