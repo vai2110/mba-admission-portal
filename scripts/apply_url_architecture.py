@@ -93,9 +93,9 @@ def rewrite_html(html: str, page: Path, mapping: dict[str, str]) -> tuple[str, i
         for old_base in (BASE, "https://www.collegedecoded.in", "http://collegedecoded.in", "http://www.collegedecoded.in"):
             old_abs = old_base + old_path
             patterns = [
-                re.escape(old_abs) + r"\\.html(?=[?#\\"'\\s]|$)",
-                re.escape(old_abs) + r"/(?=[?#\\"'\\s]|$)",
-                re.escape(old_abs) + r"(?=[?#\\"'\\s]|$)",
+                re.escape(old_abs) + r'\.html(?=[?#"\']|\s|$)',
+                re.escape(old_abs) + r'/(?=[?#"\']|\s|$)',
+                re.escape(old_abs) + r'(?=[?#"\']|\s|$)',
             ]
             for pattern in patterns:
                 html = re.sub(pattern, lambda _m, rep=new_abs: rep, html, flags=re.I)
