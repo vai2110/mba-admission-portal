@@ -20,6 +20,8 @@ EXCLUDED_PATHS = {
     "college.html",
     # Legacy .html alias is redirected by Vercel cleanUrls; never advertise it in sitemap.
     "iim-ahmedabad.html",
+    # Legacy JMI placement alias; permanently redirected to the descriptive canonical route.
+    "jmi-placements.html",
 }
 
 # URL -> latest source modification date.
