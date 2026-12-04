@@ -178,7 +178,7 @@ def main():
             )
         if not canonical or canonical.group(1).rstrip("/") != (BASE + row["new_path"]).rstrip("/"):
             missing_canonical.append(row["source_file"])
-        for match in re.finditer(r'\\bhref\\s*=\\s*["\\']([^"\\']+)["\\']', html, re.I):
+        for match in re.finditer(r'\bhref\s*=\s*["\']([^"\']+)["\']', html, re.I):
             href = match.group(1)
             parsed_href = urlsplit(href)
             if parsed_href.scheme and (parsed_href.netloc or "").lower() not in {"collegedecoded.in", "www.collegedecoded.in"}:
