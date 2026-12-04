@@ -6,6 +6,9 @@ on:
       - architecture/url-structure-staging
     paths:
       - "scripts/audit_url_architecture.py"
+      - "scripts/build_url_migration_routes.py"
+      - "scripts/vercel-build.sh"
+      - "scripts/generate_sitemap.py"
       - "url-migration/**"
       - ".github/workflows/url-architecture-audit.yml"
       - "sitemap.xml"
