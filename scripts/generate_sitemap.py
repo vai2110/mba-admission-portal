@@ -240,7 +240,7 @@ for url in sorted(url_sources):
     next_state["urls"][url] = {"signature": signature, "lastmod": lastmod}
 
 state_path.write_text(
-    json.dumps(next_state, ensure_ascii=False, indent=2, sort_keys=True) + "\\n",
+    json.dumps(next_state, ensure_ascii=False, indent=2, sort_keys=True),
     encoding="utf-8",
 )
 
