@@ -69,6 +69,18 @@ PUBLIC_URL_BY_FILE = {
     for rule in ROUTE_CONFIG.get("rewrites", [])
     if rule.get("source") and rule.get("destination")
 }
+# Legacy physical aliases that now redirect directly to a hierarchical route
+# should use that destination as their expected canonical during validation.
+for rule in ROUTE_CONFIG.get("redirects", []):
+    source_path = urlparse(rule.get("source", "")).path
+    destination_path = urlparse(rule.get("destination", "")).path
+    if not source_path or not destination_path or normalize_route(destination_path) not in REWRITE_MAP:
+        continue
+    source_rel = source_path.lstrip("/")
+    candidates = [ROOT / (source_rel + ".html"), ROOT / source_rel / "index.html"]
+    source_file = next((p for p in candidates if p.is_file()), None)
+    if source_file:
+        PUBLIC_URL_BY_FILE[source_file.relative_to(ROOT).as_posix()] = destination_path
 REDIRECT_MAP = {
     normalize_route(rule.get("source", "")): rule.get("destination", "")
     for rule in ROUTE_CONFIG.get("redirects", [])
