@@ -44,12 +44,12 @@ jobs:
             python scripts/generate_college_guides_hub.py
             python scripts/generate_sitemap.py
 
-            if ! git status --porcelain -- '*.html' sitemap.xml | grep -q .; then
+            if ! git status --porcelain -- '*.html' sitemap.xml sitemap-state.json | grep -q .; then
               echo "No site changes."
               exit 0
             fi
 
-            git add -- '*.html' sitemap.xml
+            git add -- '*.html' sitemap.xml sitemap-state.json
             git commit -m "Install Google Analytics and update sitemap [skip ci]"
 
             if git push origin HEAD:main; then
