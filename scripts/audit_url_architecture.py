@@ -78,12 +78,20 @@ COLLEGE_PREFIX_ALIASES = {
     "ndim-": "ndim-delhi",
     "jaipuria-lucknow-": "jaipuria-institute-of-management-lucknow",
     "indian-institute-of-management-visakhapatnam-": "iim-visakhapatnam",
+    "indian-institute-of-technology-roorkee-": "iit-roorkee",
 }
 EXTRA_MBA_PROFILES = {"iim-visakhapatnam"}
 PROFILE_ALIASES = {
     # Two existing Jaipuria Noida files have the same H1/content intent.
     # Keep both visible in the audit but propose the established directory URL.
     "jaipuria-institute-management-noida": "jaipuria-noida",
+}
+EXPLICIT_ROUTES = {
+    # IIT Roorkee's older long-form pages are separate admission/placement/course
+    # intents, not additional college profiles.
+    "indian-institute-of-technology-roorkee": ("/mba-colleges/iit-roorkee/admission/", "college-admission", "medium"),
+    "indian-institute-of-technology-roorkee-placements": ("/mba-colleges/iit-roorkee/placements/2025/", "college-placement-year", "medium"),
+    "indian-institute-of-technology-roorkee-executive-mba": ("/mba-colleges/iit-roorkee/programmes/executive-mba/", "mba-programme", "medium"),
 }
 CHILD_PREFIXES = (
     "placements", "admission", "fees", "cutoff", "courses", "course",
@@ -205,6 +213,8 @@ def target_for(rel: Path, management: set[str], roots: set[str]) -> tuple[str, s
             return "/mba-colleges/iim-ahmedabad/fees/", "college-fees", "medium"
         return "/" + rel.parent.as_posix().strip("/") + "/", "nested-page", "review"
     stem = rel.stem
+    if stem in EXPLICIT_ROUTES:
+        return EXPLICIT_ROUTES[stem]
     if stem in HUBS:
         return HUBS[stem], "hub", "high"
     if stem in EXAM_SLUGS:
