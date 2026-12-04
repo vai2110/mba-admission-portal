@@ -175,6 +175,9 @@ def main():
 
     # Verify that every ready route now has its new canonical URL on its source
     # page, and count any residual old-path references in href attributes.
+    legacy_paths = set(mapping) | set(redirects)
+    legacy_exact = {path.lower(): path for path in legacy_paths}
+    legacy_html = {(path + ".html").lower(): path for path in legacy_paths}
     missing_canonical = []
     residual_old_hrefs = []
     for row in json.loads(ROUTE_MAP.read_text(encoding="utf-8")).get("routes", []):
@@ -204,12 +207,7 @@ def main():
             raw_path = parsed_href.path
             if not raw_path.startswith("/"):
                 continue
-            legacy_paths = set(mapping) | set(redirects)
-            legacy_match = next(
-                (old_path for old_path in legacy_paths
-                 if raw_path.lower() in {old_path.lower(), (old_path + ".html").lower()}),
-                None,
-            )
+            legacy_match = legacy_exact.get(raw_path.lower()) or legacy_html.get(raw_path.lower())
             if legacy_match:
                 residual_old_hrefs.append({
                     "source_file": row["source_file"],
