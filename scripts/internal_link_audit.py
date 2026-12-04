@@ -42,8 +42,45 @@ def extract_hrefs(html: str):
     return parser.hrefs
 
 
+def route_config():
+    candidate = ROOT / "url-migration" / "vercel.json.candidate"
+    source = candidate if candidate.is_file() else ROOT / "vercel.json"
+    try:
+        return json.loads(source.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+def normalize_route(path: str):
+    path = (path or "/").split("?", 1)[0].split("#", 1)[0]
+    path = re.sub(r"\\.html$", "", path, flags=re.I)
+    return path.rstrip("/") or "/"
+
+ROUTE_CONFIG = route_config()
+REWRITE_MAP = {
+    normalize_route(rule.get("source", "")): rule.get("destination", "")
+    for rule in ROUTE_CONFIG.get("rewrites", [])
+    if rule.get("source") and rule.get("destination")
+}
+REDIRECT_MAP = {
+    normalize_route(rule.get("source", "")): rule.get("destination", "")
+    for rule in ROUTE_CONFIG.get("redirects", [])
+    if rule.get("source") and rule.get("destination")
+}
+
+def resolve_rewrite(path: str):
+    destination = REWRITE_MAP.get(normalize_route(path))
+    if not destination:
+        return None
+    target = urlsplit(destination).path.lstrip("/")
+    file = ROOT / target
+    if file.is_file():
+        return file.relative_to(ROOT).as_posix()
+    if file.is_dir() and (file / "index.html").is_file():
+        return (file / "index.html").relative_to(ROOT).as_posix()
+    return None
+
 def local_target(href: str):
-    """Resolve relative, clean-URL and absolute same-origin links to source HTML files."""
+    """Resolve relative, legacy, and hierarchical URLs to source HTML files."""
     href = href.strip()
     if not href or href.startswith(("#", "mailto:", "tel:", "javascript:", "data:")):
         return None
@@ -56,26 +93,36 @@ def local_target(href: str):
         path = parsed.path or "/"
     else:
         path = parsed.path or href
-    if path == "/":
+        if not path.startswith("/"):
+            path = "/" + path
+    if normalize_route(path) == "/":
         return "index.html"
 
-    raw = path.lstrip("/") if path.startswith("/") else path
-    raw = raw.rstrip("/")
+    resolved = resolve_rewrite(path)
+    if resolved:
+        return resolved
+
+    # Follow one legacy redirect to the final hierarchical rewrite. This keeps
+    # old links resolvable for diagnostics while still reporting them as redirects.
+    redirected = REDIRECT_MAP.get(normalize_route(path))
+    if redirected:
+        redirected_path = urlsplit(redirected).path
+        resolved = resolve_rewrite(redirected_path)
+        if resolved:
+            return resolved
+
+    raw = path.lstrip("/").rstrip("/")
     if not raw:
         return "index.html"
-
     candidates = [raw]
-    if raw.endswith(".html"):
+    if raw.lower().endswith(".html"):
         candidates.append(raw[:-5])
     else:
-        candidates.append(raw + ".html")
-        candidates.append(raw + "/index.html")
-
+        candidates.extend([raw + ".html", raw + "/index.html"])
     for candidate in candidates:
         target = ROOT / candidate
         if target.is_file():
             return target.relative_to(ROOT).as_posix()
-
     return None
 
 
@@ -129,13 +176,12 @@ def main():
                 parsed.scheme in {"http", "https"}
                 and (parsed.netloc or "").lower() in {"collegedecoded.in", "www.collegedecoded.in"}
             )
-            if (raw_path.lower().endswith(".html") and not parsed.query and
-                    (not parsed.scheme or is_own_domain)):
-                clean_path = raw_path[:-5] or "/"
-                if (ROOT / raw_path.lstrip("/")).is_file():
-                    redirecting_internal_links.append({
-                        "source": name, "href": href, "target": clean_path
-                    })
+            normalized_raw_path = normalize_route(raw_path)
+            if ((raw_path.lower().endswith(".html") or normalized_raw_path in REDIRECT_MAP)
+                    and not parsed.query and (not parsed.scheme or is_own_domain)):
+                redirecting_internal_links.append({
+                    "source": name, "href": href, "target": normalized_raw_path
+                })
             # This audit's cluster/orphan analysis intentionally covers only root-level
             # portal pages. Generated routes (for example /news and /news/<slug>) live
             # under subdirectories, so they are valid when the resolved HTML file exists
