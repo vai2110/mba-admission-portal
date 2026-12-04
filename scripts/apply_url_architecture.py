@@ -60,11 +60,16 @@ def load_redirects():
     if not candidate.is_file():
         return {}
     config = json.loads(candidate.read_text(encoding="utf-8"))
+    rewrite_sources = {
+        clean_path(rule.get("source", ""))
+        for rule in config.get("rewrites", [])
+        if rule.get("source")
+    }
     redirects = {}
     for rule in config.get("redirects", []):
         source = clean_path(rule.get("source", ""))
         destination = urlsplit(rule.get("destination", "")).path
-        if source != "/" and destination:
+        if source != "/" and destination and clean_path(destination) in rewrite_sources:
             redirects[source] = destination
     return redirects
 
