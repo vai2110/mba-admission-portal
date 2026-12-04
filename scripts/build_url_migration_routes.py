@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 from collections import Counter
 from pathlib import Path
+from urllib.parse import urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "url-migration" / "route-audit.json"
@@ -116,11 +117,38 @@ def main():
         mapped_old = {source_key(row["old_path"]) for row in eligible}
         mapped_new = {source_key(row["new_path"]) for row in eligible}
 
-    kept_redirects = [
-        rule for rule in existing_redirects
-        if not old_source_match(rule.get("source", ""))
-        and not new_source_match(rule.get("source", ""))
-    ]
+    old_to_new = {source_key(row["old_path"]): row["new_path"] for row in eligible}
+
+    def remap_destination(destination: str) -> str:
+        parts = urlsplit(destination or "")
+        if parts.scheme and parts.netloc.lower() not in {"collegedecoded.in", "www.collegedecoded.in"}:
+            return destination
+        key = source_key(parts.path)
+        if key.endswith(".html"):
+            key = source_key(key[:-5])
+        target = old_to_new.get(key)
+        if not target:
+            return destination
+        return urlunsplit((parts.scheme, parts.netloc, target, parts.query, parts.fragment))
+
+    kept_redirects = []
+    redirect_chain_repairs = []
+    for rule in existing_redirects:
+        source = rule.get("source", "")
+        if old_source_match(source) or new_source_match(source):
+            continue
+        updated = dict(rule)
+        original_destination = updated.get("destination", "")
+        new_destination = remap_destination(original_destination)
+        if new_destination != original_destination:
+            redirect_chain_repairs.append({
+                "source": source,
+                "old_destination": original_destination,
+                "new_destination": new_destination,
+            })
+            updated["destination"] = new_destination
+        kept_redirects.append(updated)
+
     kept_rewrites = [
         rule for rule in existing_rewrites
         if not old_source_match(rule.get("source", ""))
@@ -155,6 +183,17 @@ def main():
     rewrite_sources = [source_key(x.get("source", "")) for x in rewrites]
     duplicate_redirect_sources = sorted(k for k, n in Counter(redirect_sources).items() if n > 1)
     duplicate_rewrite_sources = sorted(k for k, n in Counter(rewrite_sources).items() if n > 1)
+    redirect_map = {source_key(x.get("source", "")): x.get("destination", "") for x in redirects}
+    redirect_chains = []
+    for rule in redirects:
+        destination_path = source_key(urlsplit(rule.get("destination", "")).path)
+        source_path = source_key(rule.get("source", ""))
+        if destination_path in redirect_map and destination_path != source_path:
+            redirect_chains.append({
+                "source": rule.get("source"),
+                "destination": rule.get("destination"),
+                "next_destination": redirect_map[destination_path],
+            })
     if duplicate_redirect_sources or duplicate_rewrite_sources:
         raise SystemExit(
             "ROUTE MAP FAILED: duplicate Vercel sources: "
@@ -184,6 +223,8 @@ def main():
         "redirects_after_merge": len(redirects),
         "rewrites_after_merge": len(rewrites),
         "existing_destination_conflicts": destination_conflicts,
+        "redirect_chain_repairs": redirect_chain_repairs,
+        "redirect_chains_after_merge": redirect_chains,
         "duplicate_redirect_sources": duplicate_redirect_sources,
         "duplicate_rewrite_sources": duplicate_rewrite_sources,
         "production_config_modified": False,
