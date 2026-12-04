@@ -12,3 +12,22 @@
 .bar-track{height:10px;background:#e8eef7;border-radius:999px;overflow:hidden}
 .bar-fill{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#60a5fa);border-radius:999px}
 @media(max-width:480px){.bar-row{grid-template-columns:95px minmax(45px,1fr) 55px;gap:7px;font-size:11px}.data-visual{padding:12px}}
+
+/* JMI hero refresh: existing CollegeDecoded blue and orange palette, CSS-only */
+.cd-jmi-hero{margin:8px auto 0;width:min(1180px,calc(100% - 32px));padding:0;background:#173f82;color:#fff;border-radius:16px;overflow:hidden;border-bottom:5px solid #f59e0b}
+.cd-jmi-hero-inner{padding:27px 24px 25px}
+.cd-jmi-hero-top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:17px}
+.cd-jmi-brand{font-size:25px;line-height:1.2;font-weight:800;letter-spacing:-.45px;color:#fff!important;text-decoration:none!important}
+.cd-jmi-hero-nav{display:flex;align-items:center;gap:7px;font-size:13px;color:#fff}
+.cd-jmi-hero-nav a{color:#fff!important;text-decoration:none!important;font-weight:600}
+.cd-jmi-accent{display:block;width:54px;height:5px;border-radius:5px;background:#f59e0b;margin:0 0 17px}
+.cd-jmi-eyebrow{margin:0 0 17px!important;color:#ffbd55!important;font-size:14px!important;line-height:1.35!important;font-weight:800;letter-spacing:.1px}
+.cd-jmi-hero h1{margin:0 0 14px!important;color:#fff!important;font-size:36px!important;line-height:1.2!important;max-width:900px}
+.cd-jmi-description{margin:0 0 18px!important;max-width:1080px;color:#e6edff!important;font-size:17px!important;line-height:1.55!important}
+.cd-jmi-highlight{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.cd-jmi-highlight strong{font-size:29px;line-height:1.15;color:#fff;font-weight:800}
+.cd-jmi-highlight span{display:inline-flex;align-items:center;padding:4px 11px;border-radius:999px;background:rgba(245,158,11,.14);color:#ff9c42;font-size:14px;font-weight:700}
+.cd-jmi-brochure{display:inline-flex;align-items:center;gap:7px;color:#fff!important;font-size:14px;font-weight:700;text-decoration:none!important}
+.cd-jmi-brochure span{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:3px;background:#dbeafe;color:#173f82;font-size:13px}
+@media(max-width:760px){.cd-jmi-hero{width:calc(100% - 20px);margin-top:8px;border-radius:12px}.cd-jmi-hero-inner{padding:21px 17px 20px}.cd-jmi-brand{font-size:21px}.cd-jmi-hero-nav{font-size:11px}.cd-jmi-hero h1{font-size:27px!important}.cd-jmi-description{font-size:15px!important}.cd-jmi-highlight strong{font-size:26px}}
+@media(max-width:420px){.cd-jmi-hero-top{align-items:flex-start;flex-direction:column;gap:8px;margin-bottom:16px}.cd-jmi-hero-nav{align-self:flex-end}.cd-jmi-eyebrow{font-size:11px!important}.cd-jmi-hero h1{font-size:24px!important}}
