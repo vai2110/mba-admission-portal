@@ -290,7 +290,7 @@ def main():
             "page_type": kind,
             "confidence": confidence,
             "noindex": noindex,
-            "in_sitemap": canonical in sitemap_urls,
+            "in_sitemap": canonical in sitemap_urls and not noindex,
             "internal_outlinks": len([h for h in parser.hrefs if h and not re.match(r"^(?:#|mailto:|tel:|javascript:|data:)", h, re.I)]),
             "inlinks": 0,
         })
