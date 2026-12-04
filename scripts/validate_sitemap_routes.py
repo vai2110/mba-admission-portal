@@ -91,6 +91,8 @@ def main():
     main_entries = read_sitemap(SITEMAP)
     main_urls = [url for url, _ in main_entries]
     _, errors = validate_sitemap(SITEMAP)
+    if any(url.rstrip("/") == "https://collegedecoded.in/jmi-placements" for url in main_urls):
+        errors.append("legacy JMI placement URL must not appear in sitemap.xml; use /jamia-millia-islamia-placements")
     if not main_urls:
         errors.append("sitemap.xml contains no URLs")
     if NEWS_SITEMAP.is_file():

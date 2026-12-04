@@ -2,7 +2,7 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
-const EXCLUDED = new Set(["404.html"]);
+const EXCLUDED = new Set(["404.html", "jmi-placements.html"]);
 
 // Legacy/alternate slugs that are used by older hub pages but have a
 // canonical CollegeDecoded destination.
