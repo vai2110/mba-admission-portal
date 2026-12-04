@@ -79,20 +79,22 @@ def clean_url_for(path):
     relative = path.relative_to(ROOT).as_posix()
     public_route = PUBLIC_URL_BY_FILE.get(relative)
     if public_route:
-        return BASE + (public_route if public_route.startswith("/") else "/" + public_route)
+        route = public_route if public_route.startswith("/") else "/" + public_route
+        return BASE + (route if route.endswith("/") else route + "/")
     if relative == "index.html":
-        return BASE
-    # Directory index files are published at the directory URL (e.g. news/index.html -> /news),
-    # not at a duplicate /news/index URL.
+        return BASE + "/"
+    # Directory index files are published at their directory URL.
     if relative.endswith("/index.html"):
         directory = relative[:-len("/index.html")].strip("/")
-        return BASE + ("/" + directory if directory else "")
-    # CMS source files are implementation paths; public overview URLs use /<slug>.
+        return BASE + "/" + directory + "/"
+    # CMS source files are implementation paths; their public overview URLs use /<slug>/.
     match = re.fullmatch(r"college-cms/content/([^/]+)/overview\.html", relative)
     if match:
-        return BASE + "/" + match.group(1)
-    # Other nested files retain their path hierarchy in the public URL.
-    return BASE + "/" + relative[:-5] if relative.endswith(".html") else BASE + "/" + relative
+        return BASE + "/" + match.group(1) + "/"
+    # Other nested and root files retain their path hierarchy with a trailing slash.
+    route = relative[:-5] if relative.endswith(".html") else relative
+    return BASE + "/" + route.strip("/") + "/"
+
 
 def resolve_local(source, href):
     if not href or href.startswith(("#", "mailto:", "tel:", "javascript:", "data:")):
@@ -178,6 +180,7 @@ if not sitemap.exists():
 else:
     xml = sitemap.read_text(encoding="utf-8", errors="ignore")
     locs = re.findall(r"<loc>(.*?)</loc>", xml, re.I)
+    loc_keys = {url.rstrip("/") for url in locs}
     for url in locs:
         if ".html" in url.lower():
             critical.append(f"sitemap contains .html URL: {url}")
@@ -192,7 +195,7 @@ else:
         parser_text = re.sub(r"<(script|style|noscript|svg)\b[^>]*>.*?</\\1>", " ", raw, flags=re.I | re.S)
         words = len(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", parser_text)).strip().split())
         clean = clean_url_for(ROOT / rel).rstrip("/")
-        if words < 300 and clean in locs:
+        if words < 300 and clean in loc_keys:
             sitemap_thin.append(f"{rel} ({words} words)")
     if sitemap_thin:
         # Sitemap generation intentionally includes all public canonical/indexable pages.
@@ -204,8 +207,8 @@ else:
     # Check that no explicitly noindex root page is present in sitemap.
     for rel, ok in pages:
         if not ok:
-            clean = BASE if rel == "index.html" else BASE + "/" + Path(rel).stem
-            if clean in locs:
+            clean = clean_url_for(ROOT / rel).rstrip("/")
+            if clean in loc_keys:
                 critical.append(f"noindex page present in sitemap: {rel}")
 
 duplicate_titles = {t: v for t, v in titles.items() if len(v) > 1 and t}
