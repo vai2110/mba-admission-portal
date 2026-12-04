@@ -4,6 +4,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
 import re
+import json
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,12 +37,39 @@ def read_sitemap(path):
                         (node.findtext("s:lastmod", default="", namespaces=NS) or "").strip()))
     return entries
 
+def route_config():
+    candidate = ROOT / "url-migration" / "vercel.json.candidate"
+    source = candidate if candidate.is_file() else ROOT / "vercel.json"
+    try:
+        return json.loads(source.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+def normalize_route(path):
+    path = (path or "/").split("?", 1)[0].split("#", 1)[0]
+    return path.rstrip("/") or "/"
+
+ROUTE_REWRITES = {
+    normalize_route(rule.get("source", "")): rule.get("destination", "")
+    for rule in route_config().get("rewrites", [])
+    if rule.get("source") and rule.get("destination")
+}
+
 def route_file(url):
     parsed = urlparse(url)
     if parsed.scheme != "https" or parsed.netloc.lower() != "collegedecoded.in":
         return None
     if parsed.query or parsed.fragment or re.search(r"\.html$", parsed.path, re.I):
         return None
+    path_key = normalize_route(parsed.path)
+    destination = ROUTE_REWRITES.get(path_key)
+    if destination:
+        target = urlparse(destination).path.lstrip("/")
+        candidate = ROOT / target
+        if candidate.is_file():
+            return candidate
+        if candidate.is_dir() and (candidate / "index.html").is_file():
+            return candidate / "index.html"
     path = parsed.path.strip("/")
     if not path:
         candidates = [ROOT / "index.html"]
