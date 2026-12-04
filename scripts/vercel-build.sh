@@ -96,3 +96,22 @@ PY
 # This does not change page routes, canonicals, links, redirects, or the sitemap.
 python3 scripts/audit_url_architecture.py
 python3 scripts/build_url_migration_routes.py
+
+# Apply hierarchical canonicals and internal links in the generated build workspace.
+# Vercel's candidate rewrites resolve these new URLs to the existing static files.
+python3 scripts/apply_url_architecture.py
+python3 scripts/generate_sitemap.py
+python3 scripts/validate_sitemap_routes.py
+python3 scripts/internal_link_audit.py
+python3 - <<'PY'
+import json
+from pathlib import Path
+report = json.loads(Path("internal-link-audit.json").read_text(encoding="utf-8"))
+summary = report.get("summary", {})
+broken = summary.get("broken_local_links", 0)
+redirecting = summary.get("redirecting_internal_links", 0)
+if broken or redirecting:
+    raise SystemExit(f"POST-MIGRATION INTERNAL LINK GATE FAILED: {broken} broken, {redirecting} redirecting internal links")
+print(f"POST-MIGRATION INTERNAL LINK GATE PASSED: {summary.get('pages_checked', 0)} pages checked")
+PY
+python3 scripts/final_seo_gate.py
