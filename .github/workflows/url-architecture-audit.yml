@@ -7,6 +7,10 @@ on:
     paths:
       - "scripts/audit_url_architecture.py"
       - "scripts/build_url_migration_routes.py"
+      - "scripts/apply_url_architecture.py"
+      - "scripts/validate_sitemap_routes.py"
+      - "scripts/internal_link_audit.py"
+      - "scripts/final_seo_gate.py"
       - "scripts/vercel-build.sh"
       - "scripts/generate_sitemap.py"
       - "url-migration/**"
@@ -18,7 +22,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: url-architecture-audit-staging
@@ -58,6 +62,21 @@ jobs:
               exit 1
             fi
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit validated Vercel routes to the isolated staging branch
+        if: success()
+        shell: bash
+        run: |
+          cp url-migration/vercel.json.candidate vercel.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vercel.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Apply validated hierarchical URL routes to staging"
+            git push origin HEAD:architecture/url-structure-staging
+          else
+            echo "Staging vercel.json already matches the validated route candidate."
+          fi
 
       - name: Upload route inventory
         uses: actions/upload-artifact@v4
