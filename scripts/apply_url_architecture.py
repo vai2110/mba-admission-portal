@@ -201,11 +201,21 @@ def main():
             parsed_href = urlsplit(href)
             if parsed_href.scheme and (parsed_href.netloc or "").lower() not in {"collegedecoded.in", "www.collegedecoded.in"}:
                 continue
-            if not parsed_href.path.startswith("/"):
+            raw_path = parsed_href.path
+            if not raw_path.startswith("/"):
                 continue
-            remaining_path = clean_path(parsed_href.path)
-            if remaining_path in mapping or remaining_path in redirects:
-                residual_old_hrefs.append({"source_file": row["source_file"], "old_path": remaining_path})
+            legacy_paths = set(mapping) | set(redirects)
+            legacy_match = next(
+                (old_path for old_path in legacy_paths
+                 if raw_path.lower() in {old_path.lower(), (old_path + ".html").lower()}),
+                None,
+            )
+            if legacy_match:
+                residual_old_hrefs.append({
+                    "source_file": row["source_file"],
+                    "old_path": legacy_match,
+                    "href": href,
+                })
 
 
     report = {
