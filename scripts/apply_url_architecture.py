@@ -87,10 +87,15 @@ def rewrite_href(value: str, base_url: str, mapping: dict[str, str], redirects: 
     # For manual-review routes that stay at their current clean URL, still
     # remove .html from internal links so cleanUrls/trailingSlash do not add
     # avoidable redirects.
-    if not new_path and resolved.path.lower().endswith(".html"):
+    if not new_path:
         physical = ROOT / resolved.path.lstrip("/")
-        if physical.is_file():
+        if resolved.path.lower().endswith(".html") and physical.is_file():
             new_path = key + "/"
+        elif not resolved.path.endswith("/"):
+            html_file = ROOT / (resolved.path.lstrip("/") + ".html")
+            directory_index = ROOT / resolved.path.lstrip("/") / "index.html"
+            if html_file.is_file() or directory_index.is_file():
+                new_path = key + "/"
     if not new_path:
         return value, False
     if absolute:
