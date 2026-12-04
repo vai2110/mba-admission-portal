@@ -77,6 +77,13 @@ COLLEGE_PREFIX_ALIASES = {
     "indian-institute-of-management-nagpur-": "iim-nagpur",
     "ndim-": "ndim-delhi",
     "jaipuria-lucknow-": "jaipuria-institute-of-management-lucknow",
+    "indian-institute-of-management-visakhapatnam-": "iim-visakhapatnam",
+}
+EXTRA_MBA_PROFILES = {"iim-visakhapatnam"}
+PROFILE_ALIASES = {
+    # Two existing Jaipuria Noida files have the same H1/content intent.
+    # Keep both visible in the audit but propose the established directory URL.
+    "jaipuria-institute-management-noida": "jaipuria-noida",
 }
 CHILD_PREFIXES = (
     "placements", "admission", "fees", "cutoff", "courses", "course",
@@ -159,7 +166,7 @@ def page_files() -> list[Path]:
 
 def profile_roots(files: list[Path], management: set[str]) -> set[str]:
     stems = {p.stem for p in files if p.parent == ROOT and p.name != "index.html"}
-    candidates = set(management) | set(COLLEGE_PREFIX_ALIASES.values())
+    candidates = set(management) | EXTRA_MBA_PROFILES | set(COLLEGE_PREFIX_ALIASES.values())
     for stem in stems:
         prefix = stem + "-"
         children = [s[len(prefix):] for s in stems if s.startswith(prefix)]
@@ -209,12 +216,15 @@ def target_for(rel: Path, management: set[str], roots: set[str]) -> tuple[str, s
 
     alias_prefix = next((prefix for prefix in sorted(COLLEGE_PREFIX_ALIASES, key=len, reverse=True) if stem.startswith(prefix)), None)
     parent = COLLEGE_PREFIX_ALIASES[alias_prefix] if alias_prefix else next((r for r in sorted(roots, key=len) if stem.startswith(r + "-")), None)
+    if stem in PROFILE_ALIASES:
+        alias_target = PROFILE_ALIASES[stem]
+        return f"/mba-colleges/{alias_target}/", "duplicate-profile-alias", "collision-review"
     if stem in roots:
-        section = "mba-colleges" if stem in management else "colleges"
+        section = "mba-colleges" if stem in management or stem in EXTRA_MBA_PROFILES else "colleges"
         return f"/{section}/{stem}/", "college-profile", "high" if stem in management else "medium"
     if parent:
         tail = stem[len(alias_prefix):].strip("-") if alias_prefix else stem[len(parent) + 1:]
-        section = "mba-colleges" if parent in management else "colleges"
+        section = "mba-colleges" if parent in management or parent in EXTRA_MBA_PROFILES else "colleges"
         if tail == "placements":
             return f"/{section}/{parent}/placements/", "college-placement", "high"
         if tail.startswith("placements-"):
@@ -236,7 +246,7 @@ def target_for(rel: Path, management: set[str], roots: set[str]) -> tuple[str, s
             rest = tail[len(first):].strip("-")
             suffix = ("/" + rest + "/") if rest else "/"
             return f"/{section}/{parent}/{SECTION_TAILS[first]}{suffix}", f"college-{first}", "medium"
-        if parent in management:
+        if parent in management or parent in EXTRA_MBA_PROFILES:
             return f"/mba-colleges/{parent}/programmes/{tail}/", "mba-programme", "medium"
         return f"/colleges/{parent}/courses/{tail}/", "college-course", "medium"
 
