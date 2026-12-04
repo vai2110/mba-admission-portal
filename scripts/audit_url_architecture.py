@@ -92,6 +92,11 @@ EXPLICIT_ROUTES = {
     "indian-institute-of-technology-roorkee": ("/mba-colleges/iit-roorkee/admission/", "college-admission", "medium"),
     "indian-institute-of-technology-roorkee-placements": ("/mba-colleges/iit-roorkee/placements/2025/", "college-placement-year", "medium"),
     "indian-institute-of-technology-roorkee-executive-mba": ("/mba-colleges/iit-roorkee/programmes/executive-mba/", "mba-programme", "medium"),
+    # IIT Kanpur's current registry profile slug is itself an M.Tech programme.
+    # The three programme pages need a parent institute profile before routing.
+    "iit-kanpur-management-sciences-m-tech": ("", "manual-review", "review"),
+    "iit-kanpur-management-sciences-phd": ("", "manual-review", "review"),
+    "indian-institute-of-technology-kanpur-mba-programme": ("", "manual-review", "review"),
 }
 CHILD_PREFIXES = (
     "placements", "admission", "fees", "cutoff", "courses", "course",
@@ -354,7 +359,11 @@ def main():
     sitemap_count = len(sitemap_urls)
     orphan_count = sum(1 for p in eligible if p["inlinks"] == 0 and p["old_path"] != "/")
     collisions = sum(1 for p in eligible if p["confidence"] == "collision-review")
-    missing_sitemap = sum(1 for p in eligible if not p["in_sitemap"])
+    missing_sitemap = sum(1 for p in eligible if not p["in_sitemap"] and p["confidence"] != "exclude")
+    manual_review = sum(1 for p in eligible if p["confidence"] == "review")
+    unclassified = sum(1 for p in eligible if p["page_type"] == "unclassified-resource")
+    h1_counts = Counter(p["h1"].strip().casefold() for p in eligible if p["h1"].strip())
+    duplicate_h1_groups = sum(1 for count in h1_counts.values() if count > 1)
     report = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>CollegeDecoded URL Architecture Audit — Staging</title>
@@ -369,6 +378,9 @@ def main():
 <div class="card"><div class="num">{collisions}</div>Proposed route collisions</div>
 <div class="card"><div class="num">{missing_sitemap}</div>Indexable pages missing from sitemap</div>
 <div class="card"><div class="num">{duplicate_canonicals}</div>Duplicate canonical source paths</div>
+<div class="card"><div class="num">{manual_review}</div>Pages requiring manual routing</div>
+<div class="card"><div class="num">{unclassified}</div>Unclassified pages</div>
+<div class="card"><div class="num">{duplicate_h1_groups}</div>Duplicate H1 groups</div>
 </div>
 <p class="note"><strong>Migration safety:</strong> Proposed destinations are recommendations, not redirects. Review route-audit.csv and route-audit.json before applying any URL changes. Pages with review/collision/sitemap-review confidence require manual classification.</p>
 <h2>Page-type inventory</h2><table><thead><tr><th>Page type</th><th>Count</th></tr></thead><tbody>
@@ -380,7 +392,7 @@ def main():
     (OUT / "audit.html").write_text(report, encoding="utf-8")
     print("URL ARCHITECTURE AUDIT COMPLETE")
     print(f"HTML files: {len(rows)} | Sitemap URLs: {sitemap_count} | Indexable pages: {len(eligible)}")
-    print(f"Potential orphans: {orphan_count} | Route collisions: {collisions} | Duplicate canonical source paths: {duplicate_canonicals} | Missing sitemap: {missing_sitemap}")
+    print(f"Potential orphans: {orphan_count} | Route collisions: {collisions} | Manual review: {manual_review} | Unclassified: {unclassified} | Duplicate H1 groups: {duplicate_h1_groups} | Duplicate canonical source paths: {duplicate_canonicals} | Missing sitemap: {missing_sitemap}")
     print("Reports: url-migration/audit.html, route-audit.csv, route-audit.json")
 
 if __name__ == "__main__":
