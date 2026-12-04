@@ -55,7 +55,20 @@ def load_routes():
             mapping[old_path] = new_path
     return mapping
 
-def rewrite_href(value: str, base_url: str, mapping: dict[str, str]) -> tuple[str, bool]:
+def load_redirects():
+    candidate = ROOT / "url-migration" / "vercel.json.candidate"
+    if not candidate.is_file():
+        return {}
+    config = json.loads(candidate.read_text(encoding="utf-8"))
+    redirects = {}
+    for rule in config.get("redirects", []):
+        source = clean_path(rule.get("source", ""))
+        destination = urlsplit(rule.get("destination", "")).path
+        if source != "/" and destination:
+            redirects[source] = destination
+    return redirects
+
+def rewrite_href(value: str, base_url: str, mapping: dict[str, str], redirects: dict[str, str]) -> tuple[str, bool]:
     value = value.strip()
     if not value or value.startswith(("#", "mailto:", "tel:", "javascript:", "data:")):
         return value, False
@@ -65,21 +78,28 @@ def rewrite_href(value: str, base_url: str, mapping: dict[str, str]) -> tuple[st
         return value, False
     resolved = urlsplit(urljoin(base_url, value))
     key = clean_path(resolved.path)
-    new_path = mapping.get(key)
+    new_path = mapping.get(key) or redirects.get(key)
+    # For manual-review routes that stay at their current clean URL, still
+    # remove .html from internal links so cleanUrls/trailingSlash do not add
+    # avoidable redirects.
+    if not new_path and resolved.path.lower().endswith(".html"):
+        physical = ROOT / resolved.path.lstrip("/")
+        if physical.is_file():
+            new_path = key + "/"
     if not new_path:
         return value, False
     if absolute:
         return urlunsplit(("https", "collegedecoded.in", new_path, parts.query, parts.fragment)), True
     return urlunsplit(("", "", new_path, parts.query, parts.fragment)), True
 
-def rewrite_html(html: str, page: Path, mapping: dict[str, str]) -> tuple[str, int]:
+def rewrite_html(html: str, page: Path, mapping: dict[str, str], redirects: dict[str, str]) -> tuple[str, int]:
     base_url = page_base_url(page, html)
     changed_hrefs = 0
     href_pattern = re.compile(r'(?P<prefix>\bhref\s*=\s*)(?P<quote>["\'])(?P<value>.*?)(?P=quote)', re.I)
 
     def href_repl(match):
         nonlocal changed_hrefs
-        updated, changed = rewrite_href(match.group("value"), base_url, mapping)
+        updated, changed = rewrite_href(match.group("value"), base_url, mapping, redirects)
         if changed:
             changed_hrefs += 1
         return match.group("prefix") + match.group("quote") + updated + match.group("quote")
@@ -88,7 +108,8 @@ def rewrite_html(html: str, page: Path, mapping: dict[str, str]) -> tuple[str, i
 
     # Update canonical, Open Graph, Twitter, JSON-LD and any other absolute
     # CollegeDecoded URL references, preserving query strings and fragments.
-    for old_path, new_path in sorted(mapping.items(), key=lambda item: len(item[0]), reverse=True):
+    absolute_mapping = {**redirects, **mapping}
+    for old_path, new_path in sorted(absolute_mapping.items(), key=lambda item: len(item[0]), reverse=True):
         new_abs = BASE + new_path
         for old_base in (BASE, "https://www.collegedecoded.in", "http://collegedecoded.in", "http://www.collegedecoded.in"):
             old_abs = old_base + old_path
@@ -105,6 +126,7 @@ def main():
     if not ROUTE_MAP.is_file():
         raise SystemExit("URL APPLY FAILED: missing url-migration/route-map.json")
     mapping = load_routes()
+    redirects = load_redirects()
     if not mapping:
         raise SystemExit("URL APPLY FAILED: route map contains no ready routes")
 
@@ -117,7 +139,7 @@ def main():
         if rel.as_posix().startswith("url-migration/"):
             continue
         original = page.read_text(encoding="utf-8", errors="replace")
-        updated, count = rewrite_html(original, page, mapping)
+        updated, count = rewrite_html(original, page, mapping, redirects)
         if updated != original:
             page.write_text(updated, encoding="utf-8")
             changed_files += 1
@@ -146,7 +168,7 @@ def main():
             )
         if not canonical or canonical.group(1).rstrip("/") != (BASE + row["new_path"]).rstrip("/"):
             missing_canonical.append(row["source_file"])
-        for old_path in mapping:
+        for old_path in set(mapping) | set(redirects):
             if re.search(r'\bhref\s*=\s*["\'][^"\']*' + re.escape(old_path) + r'(?:\.html)?/?(?:[?#"\']|$)', html, re.I):
                 residual_old_hrefs.append({"source_file": row["source_file"], "old_path": old_path})
 
