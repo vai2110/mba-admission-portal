@@ -102,7 +102,27 @@ def rewrite_href(value: str, base_url: str, mapping: dict[str, str], redirects: 
         return urlunsplit(("https", "collegedecoded.in", new_path, parts.query, parts.fragment)), True
     return urlunsplit(("", "", new_path, parts.query, parts.fragment)), True
 
-def rewrite_html(html: str, page: Path, mapping: dict[str, str], redirects: dict[str, str]) -> tuple[str, int]:
+def build_absolute_url_pattern(mapping: dict[str, str]):
+    if not mapping:
+        return None
+    alternatives = "|".join(
+        re.escape(path) for path in sorted(mapping, key=len, reverse=True)
+    )
+    pattern = (
+        r'(?P<host>(?:https?:)?//(?:www\.)?collegedecoded\.in)'
+        r'(?P<old_path>' + alternatives + r')'
+        r'(?:\.html)?/?(?=[?#"\'\s]|$)'
+    )
+    return re.compile(pattern, re.I)
+
+def rewrite_html(
+    html: str,
+    page: Path,
+    mapping: dict[str, str],
+    redirects: dict[str, str],
+    absolute_pattern,
+    absolute_mapping: dict[str, str],
+) -> tuple[str, int]:
     base_url = page_base_url(page, html)
     changed_hrefs = 0
     href_pattern = re.compile(r'(?P<prefix>\bhref\s*=\s*)(?P<quote>["\'])(?P<value>.*?)(?P=quote)', re.I)
@@ -116,21 +136,14 @@ def rewrite_html(html: str, page: Path, mapping: dict[str, str], redirects: dict
 
     html = href_pattern.sub(href_repl, html)
 
-    # Update canonical, Open Graph, Twitter, JSON-LD and any other absolute
-    # CollegeDecoded URL references, preserving query strings and fragments.
-    absolute_mapping = {**redirects, **mapping}
-    for old_path, new_path in sorted(absolute_mapping.items(), key=lambda item: len(item[0]), reverse=True):
-        new_abs = BASE + new_path
-        for old_base in (BASE, "https://www.collegedecoded.in", "http://collegedecoded.in", "http://www.collegedecoded.in"):
-            old_abs = old_base + old_path
-            patterns = [
-                re.escape(old_abs) + r'\.html(?=[?#"\']|\s|$)',
-                re.escape(old_abs) + r'/(?=[?#"\']|\s|$)',
-                re.escape(old_abs) + r'(?=[?#"\']|\s|$)',
-            ]
-            for pattern in patterns:
-                html = re.sub(pattern, lambda _m, rep=new_abs: rep, html, flags=re.I)
+    if absolute_pattern:
+        def absolute_repl(match):
+            old_path = clean_path(match.group("old_path").lower())
+            new_path = absolute_mapping.get(old_path)
+            return BASE + new_path if new_path else match.group(0)
+        html = absolute_pattern.sub(absolute_repl, html)
     return html, changed_hrefs
+
 
 def main():
     if not ROUTE_MAP.is_file():
@@ -140,6 +153,8 @@ def main():
     if not mapping:
         raise SystemExit("URL APPLY FAILED: route map contains no ready routes")
 
+    absolute_mapping = {**redirects, **mapping}
+    absolute_pattern = build_absolute_url_pattern(absolute_mapping)
     changed_files = 0
     hrefs_updated = 0
     for page in sorted(ROOT.rglob("*.html")):
@@ -149,7 +164,7 @@ def main():
         if rel.as_posix().startswith("url-migration/"):
             continue
         original = page.read_text(encoding="utf-8", errors="replace")
-        updated, count = rewrite_html(original, page, mapping, redirects)
+        updated, count = rewrite_html(original, page, mapping, redirects, absolute_pattern, absolute_mapping)
         if updated != original:
             page.write_text(updated, encoding="utf-8")
             changed_files += 1
