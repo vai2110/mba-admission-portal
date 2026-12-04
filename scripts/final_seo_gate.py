@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlparse
 import re
 import sys
+import json
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://collegedecoded.in"
@@ -40,8 +41,40 @@ class PageParser(HTMLParser):
         if self._title:
             self.title += data
 
+def route_config():
+    candidate = ROOT / "url-migration" / "vercel.json.candidate"
+    source = candidate if candidate.is_file() else ROOT / "vercel.json"
+    try:
+        return json.loads(source.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+def normalize_route(path):
+    path = (path or "/").split("?", 1)[0].split("#", 1)[0]
+    return path.rstrip("/") or "/"
+
+ROUTE_CONFIG = route_config()
+REWRITE_MAP = {
+    normalize_route(rule.get("source", "")): rule.get("destination", "")
+    for rule in ROUTE_CONFIG.get("rewrites", [])
+    if rule.get("source") and rule.get("destination")
+}
+PUBLIC_URL_BY_FILE = {
+    urlparse(rule.get("destination", "")).path.lstrip("/"): rule.get("source", "")
+    for rule in ROUTE_CONFIG.get("rewrites", [])
+    if rule.get("source") and rule.get("destination")
+}
+REDIRECT_MAP = {
+    normalize_route(rule.get("source", "")): rule.get("destination", "")
+    for rule in ROUTE_CONFIG.get("redirects", [])
+    if rule.get("source") and rule.get("destination")
+}
+
 def clean_url_for(path):
     relative = path.relative_to(ROOT).as_posix()
+    public_route = PUBLIC_URL_BY_FILE.get(relative)
+    if public_route:
+        return BASE + (public_route if public_route.startswith("/") else "/" + public_route)
     if relative == "index.html":
         return BASE
     # Directory index files are published at the directory URL (e.g. news/index.html -> /news),
@@ -69,6 +102,21 @@ def resolve_local(source, href):
     target = target.split("?", 1)[0].split("#", 1)[0]
     if not target or target == "/":
         return ROOT / "index.html"
+
+    key = normalize_route(target)
+    destination = REWRITE_MAP.get(key)
+    if not destination:
+        destination = REDIRECT_MAP.get(key)
+        if destination:
+            key = normalize_route(urlparse(destination).path)
+            destination = REWRITE_MAP.get(key)
+    if destination:
+        resolved = ROOT / urlparse(destination).path.lstrip("/")
+        if resolved.is_file():
+            return resolved
+        if resolved.is_dir() and (resolved / "index.html").is_file():
+            return resolved / "index.html"
+
     if target.startswith("/"):
         candidate = ROOT / target.lstrip("/")
     else:
@@ -81,6 +129,7 @@ def resolve_local(source, href):
     if candidate.exists():
         return candidate
     return None
+
 
 pages = []
 critical = []
@@ -137,7 +186,7 @@ else:
         raw = (ROOT / rel).read_text(encoding="utf-8", errors="ignore")
         parser_text = re.sub(r"<(script|style|noscript|svg)\b[^>]*>.*?</\\1>", " ", raw, flags=re.I | re.S)
         words = len(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", parser_text)).strip().split())
-        clean = BASE if rel == "index.html" else BASE + "/" + Path(rel).stem
+        clean = clean_url_for(ROOT / rel).rstrip("/")
         if words < 300 and clean in locs:
             sitemap_thin.append(f"{rel} ({words} words)")
     if sitemap_thin:
