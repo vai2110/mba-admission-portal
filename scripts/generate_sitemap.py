@@ -58,7 +58,7 @@ class _RobotsParser(HTMLParser):
         values = dict(attrs)
         name = (values.get("name") or "").strip().lower()
         content = (values.get("content") or "").strip().lower()
-        if name in {"robots", "googlebot"} and re.search(r"\\bnoindex\\b", content):
+        if name in {"robots", "googlebot"} and re.search(r"\bnoindex\b", content):
             self.noindex = True
 
 def has_noindex_directive(html):
