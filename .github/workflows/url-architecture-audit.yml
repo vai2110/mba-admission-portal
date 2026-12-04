@@ -12,6 +12,8 @@ on:
       - "scripts/internal_link_audit.py"
       - "scripts/final_seo_gate.py"
       - "scripts/vercel-build.sh"
+      - "scripts/vercel-staging-url-build.sh"
+      - "vercel.json"
       - "scripts/generate_sitemap.py"
       - "url-migration/**"
       - ".github/workflows/url-architecture-audit.yml"
@@ -45,6 +47,8 @@ jobs:
           python-version: "3.x"
 
       - name: Run the complete Vercel build pipeline in the isolated runner
+        env:
+          COLLEGEDECODED_URL_MIGRATION_STAGING: "1"
         run: bash scripts/vercel-build.sh
 
       - name: Publish audit summary
