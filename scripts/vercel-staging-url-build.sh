@@ -16,39 +16,17 @@ fi
 echo "STAGING URL MIGRATION BUILD — branch=$EXPECTED_BRANCH; environment=preview"
 echo "Production domains, DNS, main branch and Search Console are outside this build."
 
-# Run the established site build and its read-only route audit first.
+# The established build now runs the route audit, builds the candidate,
+# applies approved canonicals/internal links, rebuilds the sitemap and runs
+# the strict post-migration internal-link and SEO gates.
+export COLLEGEDECODED_URL_MIGRATION_STAGING=1
 bash scripts/vercel-build.sh
 
-# Apply only routes that passed the existing confidence, sitemap, and collision
-# gates. The script edits the ephemeral Vercel build workspace, not Git history.
-python3 scripts/apply_url_architecture.py
-
-# Activate the generated route candidate only inside this Preview build.
+# The workflow also commits this candidate to the staging branch. Copying it
+# here ensures this deployment's output includes the approved route config.
 test -s url-migration/vercel.json.candidate
 cp url-migration/vercel.json.candidate vercel.json
-
-# Rebuild the sitemap against the migrated canonicals and validate every route.
-python3 scripts/generate_sitemap.py
 python3 scripts/validate_sitemap_routes.py
+python3 scripts/final_seo_gate.py
 
-# Fail closed on redirect loops/chains or duplicate route declarations.
-python3 - <<'PY'
-import json
-from pathlib import Path
-p = Path("url-migration/route-map.json")
-data = json.loads(p.read_text(encoding="utf-8"))
-summary = data.get("summary", {})
-checks = {
-    "ready_routes": summary.get("ready_routes", 0),
-    "redirect_chains_after_merge": summary.get("redirect_chains_after_merge", []),
-    "duplicate_redirect_sources": summary.get("duplicate_redirect_sources", []),
-    "duplicate_rewrite_sources": summary.get("duplicate_rewrite_sources", []),
-}
-print("STAGING ROUTE SAFETY CHECK:", json.dumps(checks, ensure_ascii=False))
-if not checks["ready_routes"]:
-    raise SystemExit("No approved routes were eligible for staging.")
-for key in ("redirect_chains_after_merge", "duplicate_redirect_sources", "duplicate_rewrite_sources"):
-    if checks[key]:
-        raise SystemExit(f"Unsafe route configuration: {key} is not empty.")
-print("STAGING URL MIGRATION BUILD PASSED.")
-PY
+echo "STAGING URL MIGRATION BUILD PASSED."
