@@ -37,16 +37,8 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Apply the same canonical preflight as the Vercel build
-        run: |
-          python3 scripts/repair_malformed_seo_head.py
-          node scripts/normalize-clean-urls.js
-
-      - name: Rebuild sitemap in the temporary runner workspace
-        run: python3 scripts/generate_sitemap.py
-
-      - name: Generate read-only URL audit
-        run: python3 scripts/audit_url_architecture.py
+      - name: Run the complete Vercel build pipeline in the isolated runner
+        run: bash scripts/vercel-build.sh
 
       - name: Publish audit summary
         shell: bash
