@@ -31,3 +31,19 @@
 .cd-jmi-brochure span{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:3px;background:#dbeafe;color:#173f82;font-size:13px}
 @media(max-width:760px){.cd-jmi-hero{width:calc(100% - 20px);margin-top:8px;border-radius:12px}.cd-jmi-hero-inner{padding:21px 17px 20px}.cd-jmi-brand{font-size:21px}.cd-jmi-hero-nav{font-size:11px}.cd-jmi-hero h1{font-size:27px!important}.cd-jmi-description{font-size:15px!important}.cd-jmi-highlight strong{font-size:26px}}
 @media(max-width:420px){.cd-jmi-hero-top{align-items:flex-start;flex-direction:column;gap:8px;margin-bottom:16px}.cd-jmi-hero-nav{align-self:flex-end}.cd-jmi-eyebrow{font-size:11px!important}.cd-jmi-hero h1{font-size:24px!important}}
+/* Compact JMI hero: reduce first-screen height without removing approved content */
+.cd-jmi-hero{margin-top:6px;border-radius:13px;border-bottom-width:4px}
+.cd-jmi-hero-inner{padding:18px 22px 17px}
+.cd-jmi-hero-top{margin-bottom:10px}
+.cd-jmi-brand{font-size:22px}
+.cd-jmi-hero-nav{font-size:12px}
+.cd-jmi-accent{width:42px;height:4px;margin-bottom:10px}
+.cd-jmi-eyebrow{font-size:12px!important;margin-bottom:9px!important}
+.cd-jmi-hero h1{font-size:30px!important;line-height:1.16!important;margin-bottom:8px!important}
+.cd-jmi-description{font-size:15px!important;line-height:1.4!important;margin-bottom:10px!important}
+.cd-jmi-highlight{gap:9px;margin-bottom:9px}
+.cd-jmi-highlight strong{font-size:25px}
+.cd-jmi-highlight span{font-size:12px;padding:3px 9px}
+.cd-jmi-brochure{font-size:13px}
+@media(max-width:760px){.cd-jmi-hero{width:calc(100% - 20px);margin-top:6px;border-radius:11px}.cd-jmi-hero-inner{padding:15px 15px 14px}.cd-jmi-hero-top{flex-direction:row;align-items:center;gap:8px;margin-bottom:9px}.cd-jmi-brand{font-size:19px}.cd-jmi-hero-nav{font-size:10px;gap:5px}.cd-jmi-accent{margin-bottom:9px}.cd-jmi-eyebrow{font-size:10px!important;margin-bottom:8px!important}.cd-jmi-hero h1{font-size:24px!important;line-height:1.18!important;margin-bottom:7px!important}.cd-jmi-description{font-size:13px!important;line-height:1.4!important;margin-bottom:9px!important}.cd-jmi-highlight{margin-bottom:8px}.cd-jmi-highlight strong{font-size:23px}.cd-jmi-highlight span{font-size:11px;padding:3px 8px}.cd-jmi-brochure{font-size:12px}}
+@media(max-width:390px){.cd-jmi-hero-inner{padding:13px 12px 13px}.cd-jmi-brand{font-size:18px}.cd-jmi-hero-nav{font-size:9px;gap:4px}.cd-jmi-hero h1{font-size:22px!important}.cd-jmi-description{font-size:12px!important}}
