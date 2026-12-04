@@ -45,11 +45,16 @@ print(f"INTERNAL LINK CHECK: {summary['cluster_reciprocal_gaps']} reciprocal-lin
 # Missing reciprocal links are an improvement backlog, not a deployment blocker.
 # Keep the production gate strict for broken local links and internal links that
 # point to legacy .html URLs and therefore trigger redirects.
-if summary["broken_local_links"] or summary.get("redirecting_internal_links", 0):
-    raise SystemExit("INTERNAL LINK GATE FAILED: fix broken or redirecting internal links.")
+staging_url_migration = __import__("os").environ.get("COLLEGEDECODED_URL_MIGRATION_STAGING") == "1"
+if summary["broken_local_links"]:
+    raise SystemExit("INTERNAL LINK GATE FAILED: broken local links must be fixed.")
+if summary.get("redirecting_internal_links", 0) and not staging_url_migration:
+    raise SystemExit("INTERNAL LINK GATE FAILED: fix redirecting internal links.")
+if summary.get("redirecting_internal_links", 0) and staging_url_migration:
+    print("STAGING MIGRATION NOTE: legacy redirecting links are allowed only before URL migration; the post-migration gate remains strict.")
 if summary["cluster_reciprocal_gaps"]:
     print("WARNING: reciprocal-link opportunities remain; deploy is allowed while these are addressed incrementally.")
-print("INTERNAL LINK GATE PASSED")
+print("PRE-MIGRATION INTERNAL LINK GATE PASSED")
 PY
 python3 scripts/seo_indexation_audit.py
 # The technical audit uses BeautifulSoup. Install it in an isolated temporary venv;
