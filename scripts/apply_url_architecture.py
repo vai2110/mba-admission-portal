@@ -9,6 +9,7 @@ URLs and internal hrefs in the build workspace; it does not edit vercel.json.
 from __future__ import annotations
 
 import json
+import os
 import re
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, urlunsplit
@@ -157,12 +158,14 @@ def main():
     absolute_pattern = build_absolute_url_pattern(absolute_mapping)
     changed_files = 0
     hrefs_updated = 0
-    for page in sorted(ROOT.rglob("*.html")):
-        rel = page.relative_to(ROOT)
-        if any(part in SKIP_DIRS for part in rel.parts):
-            continue
-        if rel.as_posix().startswith("url-migration/"):
-            continue
+    html_pages = []
+    for directory, subdirs, filenames in os.walk(ROOT):
+        subdirs[:] = [name for name in subdirs if name not in SKIP_DIRS and name != "url-migration"]
+        for filename in filenames:
+            if filename.lower().endswith(".html"):
+                html_pages.append(Path(directory) / filename)
+
+    for page in sorted(html_pages):
         original = page.read_text(encoding="utf-8", errors="replace")
         updated, count = rewrite_html(original, page, mapping, redirects, absolute_pattern, absolute_mapping)
         if updated != original:
