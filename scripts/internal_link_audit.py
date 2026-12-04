@@ -80,6 +80,17 @@ def resolve_rewrite(path: str):
         return (file / "index.html").relative_to(ROOT).as_posix()
     return None
 
+def resolve_physical(path: str):
+    raw = (path or "/").lstrip("/").rstrip("/")
+    if not raw:
+        return "index.html"
+    candidates = [raw, raw + ".html", raw + "/index.html"]
+    for candidate in candidates:
+        target = ROOT / candidate
+        if target.is_file():
+            return target.relative_to(ROOT).as_posix()
+    return None
+
 def local_target(href: str):
     """Resolve relative, legacy, and hierarchical URLs to source HTML files."""
     href = href.strip()
@@ -103,28 +114,14 @@ def local_target(href: str):
     if resolved:
         return resolved
 
-    # Follow one legacy redirect to the final hierarchical rewrite. This keeps
-    # old links resolvable for diagnostics while still reporting them as redirects.
     redirected = REDIRECT_MAP.get(normalize_route(path))
     if redirected:
         redirected_path = urlsplit(redirected).path
-        resolved = resolve_rewrite(redirected_path)
+        resolved = resolve_rewrite(redirected_path) or resolve_physical(redirected_path)
         if resolved:
             return resolved
 
-    raw = path.lstrip("/").rstrip("/")
-    if not raw:
-        return "index.html"
-    candidates = [raw]
-    if raw.lower().endswith(".html"):
-        candidates.append(raw[:-5])
-    else:
-        candidates.extend([raw + ".html", raw + "/index.html"])
-    for candidate in candidates:
-        target = ROOT / candidate
-        if target.is_file():
-            return target.relative_to(ROOT).as_posix()
-    return None
+    return resolve_physical(path)
 
 
 def page_role(name: str):
