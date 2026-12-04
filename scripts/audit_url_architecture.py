@@ -91,7 +91,7 @@ EXPLICIT_ROUTES = {
     # intents, not additional college profiles.
     "indian-institute-of-technology-roorkee": ("/mba-colleges/iit-roorkee/admission/", "college-admission", "medium"),
     "indian-institute-of-technology-roorkee-placements": ("/mba-colleges/iit-roorkee/placements/2025/", "college-placement-year", "medium"),
-    "indian-institute-of-technology-roorkee-executive-mba": ("/mba-colleges/iit-roorkee/programmes/executive-mba/", "mba-programme", "medium"),
+    "indian-institute-of-technology-roorkee-executive-mba": ("/mba-colleges/iit-roorkee/programmes/executive-mba/fees-curriculum/", "mba-programme-detail", "medium"),
     # IIT Kanpur's current registry profile slug is itself an M.Tech programme.
     # The three programme pages need a parent institute profile before routing.
     "iit-kanpur-management-sciences-m-tech": ("", "manual-review", "review"),
