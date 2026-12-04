@@ -58,6 +58,26 @@ SECTION_TAILS = {
     "courses": "courses", "scholarships": "scholarships",
     "rankings": "rankings", "reviews": "reviews",
 }
+# Existing institutions whose child-page slugs use a short brand/legacy prefix
+# rather than the exact profile slug. These aliases are reviewed against the
+# repository's existing profile files and are used only to propose destinations.
+COLLEGE_PREFIX_ALIASES = {
+    "amu-": "amu-aligarh",
+    "bhu-": "banaras-hindu-university",
+    "bbau-": "bbau-lucknow",
+    "cusat-": "cusat-kochi",
+    "muj-": "muj-jaipur",
+    "kiit-": "kiit-bhubaneswar",
+    "srmist-": "srm-institute-science-technology",
+    "thapar-institute-": "thapar-institute-of-engineering-technology",
+    "soa-": "soa-university-bhubaneswar",
+    "jamia-hamdard-": "jamia-hamdard",
+    "tsm-": "tsm-madurai",
+    "xim-university-": "xim-university-bhubaneswar",
+    "indian-institute-of-management-nagpur-": "iim-nagpur",
+    "ndim-": "ndim-delhi",
+    "jaipuria-lucknow-": "jaipuria-institute-of-management-lucknow",
+}
 CHILD_PREFIXES = (
     "placements", "admission", "fees", "cutoff", "courses", "course",
     "mba", "pgdm", "pgp", "pgpx", "pgpba", "epgp", "executive",
@@ -139,7 +159,7 @@ def page_files() -> list[Path]:
 
 def profile_roots(files: list[Path], management: set[str]) -> set[str]:
     stems = {p.stem for p in files if p.parent == ROOT and p.name != "index.html"}
-    candidates = set(management)
+    candidates = set(management) | set(COLLEGE_PREFIX_ALIASES.values())
     for stem in stems:
         prefix = stem + "-"
         children = [s[len(prefix):] for s in stems if s.startswith(prefix)]
@@ -158,11 +178,11 @@ def profile_roots(files: list[Path], management: set[str]) -> set[str]:
 def target_for(rel: Path, management: set[str], roots: set[str]) -> tuple[str, str, str]:
     if rel.as_posix() == "index.html":
         return "/", "homepage", "high"
+    if rel.parts[:2] == ("college-cms", "content") and rel.name == "overview.html":
+        slug = rel.parts[2]
+        return (f"/mba-colleges/{slug}/" if slug in management else f"/colleges/{slug}/"), "college-profile", "medium"
     if rel.name == "index.html":
         parts = rel.parts
-        if parts[:2] == ("college-cms", "content"):
-            slug = parts[2]
-            return (f"/mba-colleges/{slug}/" if slug in management else f"/colleges/{slug}/"), "college-profile", "medium"
         if parts[0] == "news":
             return f"/news/{rel.parent.name}/", "news", "medium"
         if parts[0] == "amity-university-kolkata":
@@ -187,18 +207,35 @@ def target_for(rel: Path, management: set[str], roots: set[str]) -> tuple[str, s
     if stem.startswith("news-"):
         return f"/news/{stem[5:]}/", "news", "medium"
 
-    parent = next((r for r in sorted(roots, key=len) if stem.startswith(r + "-")), None)
+    alias_prefix = next((prefix for prefix in sorted(COLLEGE_PREFIX_ALIASES, key=len, reverse=True) if stem.startswith(prefix)), None)
+    parent = COLLEGE_PREFIX_ALIASES[alias_prefix] if alias_prefix else next((r for r in sorted(roots, key=len) if stem.startswith(r + "-")), None)
     if stem in roots:
         section = "mba-colleges" if stem in management else "colleges"
         return f"/{section}/{stem}/", "college-profile", "high" if stem in management else "medium"
     if parent:
-        tail = stem[len(parent) + 1:]
+        tail = stem[len(alias_prefix):].strip("-") if alias_prefix else stem[len(parent) + 1:]
         section = "mba-colleges" if parent in management else "colleges"
-        if tail.startswith("placements"):
+        if tail == "placements":
             return f"/{section}/{parent}/placements/", "college-placement", "high"
+        if tail.startswith("placements-"):
+            return f"/{section}/{parent}/placements/{tail.split('-', 1)[1]}/", "college-placement-year", "medium"
+        if tail == "fees":
+            return f"/{section}/{parent}/fees/", "college-fees", "high"
+        if tail.startswith("fees-"):
+            return f"/{section}/{parent}/fees/{tail.split('-', 1)[1]}/", "college-fees-detail", "medium"
+        if tail == "hostel-campus":
+            return f"/{section}/{parent}/campus/hostel/", "college-hostel", "medium"
+        if tail == "hostel":
+            return f"/{section}/{parent}/hostel/", "college-hostel", "high"
+        if tail == "admission":
+            return f"/{section}/{parent}/admission/", "college-admission", "high"
+        if tail.startswith("admission-"):
+            return f"/{section}/{parent}/admission/{tail.split('-', 1)[1]}/", "college-admission-cycle", "medium"
         first = tail.split("-", 1)[0]
         if first in SECTION_TAILS:
-            return f"/{section}/{parent}/{SECTION_TAILS[first]}/", f"college-{first}", "medium"
+            rest = tail[len(first):].strip("-")
+            suffix = ("/" + rest + "/") if rest else "/"
+            return f"/{section}/{parent}/{SECTION_TAILS[first]}{suffix}", f"college-{first}", "medium"
         if parent in management:
             return f"/mba-colleges/{parent}/programmes/{tail}/", "mba-programme", "medium"
         return f"/colleges/{parent}/courses/{tail}/", "college-course", "medium"
@@ -292,6 +329,8 @@ def main():
     (OUT / "route-audit.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     counts = Counter(p["page_type"] for p in rows)
+    canonical_counts = Counter(p["old_path"] for p in rows if p["old_url"].startswith(BASE) and not p["noindex"])
+    duplicate_canonicals = sum(1 for count in canonical_counts.values() if count > 1)
     sitemap_count = len(sitemap_urls)
     orphan_count = sum(1 for p in eligible if p["inlinks"] == 0 and p["old_path"] != "/")
     collisions = sum(1 for p in eligible if p["confidence"] == "collision-review")
@@ -309,6 +348,7 @@ def main():
 <div class="card"><div class="num">{orphan_count}</div>Potential orphan pages</div>
 <div class="card"><div class="num">{collisions}</div>Proposed route collisions</div>
 <div class="card"><div class="num">{missing_sitemap}</div>Indexable pages missing from sitemap</div>
+<div class="card"><div class="num">{duplicate_canonicals}</div>Duplicate canonical source paths</div>
 </div>
 <p class="note"><strong>Migration safety:</strong> Proposed destinations are recommendations, not redirects. Review route-audit.csv and route-audit.json before applying any URL changes. Pages with review/collision/sitemap-review confidence require manual classification.</p>
 <h2>Page-type inventory</h2><table><thead><tr><th>Page type</th><th>Count</th></tr></thead><tbody>
@@ -320,7 +360,7 @@ def main():
     (OUT / "audit.html").write_text(report, encoding="utf-8")
     print("URL ARCHITECTURE AUDIT COMPLETE")
     print(f"HTML files: {len(rows)} | Sitemap URLs: {sitemap_count} | Indexable pages: {len(eligible)}")
-    print(f"Potential orphans: {orphan_count} | Route collisions: {collisions} | Missing sitemap: {missing_sitemap}")
+    print(f"Potential orphans: {orphan_count} | Route collisions: {collisions} | Duplicate canonical source paths: {duplicate_canonicals} | Missing sitemap: {missing_sitemap}")
     print("Reports: url-migration/audit.html, route-audit.csv, route-audit.json")
 
 if __name__ == "__main__":
