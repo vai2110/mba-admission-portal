@@ -178,9 +178,17 @@ def main():
             )
         if not canonical or canonical.group(1).rstrip("/") != (BASE + row["new_path"]).rstrip("/"):
             missing_canonical.append(row["source_file"])
-        for old_path in set(mapping) | set(redirects):
-            if re.search(r'\bhref\s*=\s*["\'][^"\']*' + re.escape(old_path) + r'(?:\.html)?/?(?:[?#"\']|$)', html, re.I):
-                residual_old_hrefs.append({"source_file": row["source_file"], "old_path": old_path})
+        for match in re.finditer(r'\\bhref\\s*=\\s*["\\']([^"\\']+)["\\']', html, re.I):
+            href = match.group(1)
+            parsed_href = urlsplit(href)
+            if parsed_href.scheme and (parsed_href.netloc or "").lower() not in {"collegedecoded.in", "www.collegedecoded.in"}:
+                continue
+            if not parsed_href.path.startswith("/"):
+                continue
+            remaining_path = clean_path(parsed_href.path)
+            if remaining_path in mapping or remaining_path in redirects:
+                residual_old_hrefs.append({"source_file": row["source_file"], "old_path": remaining_path})
+
 
     report = {
         "ready_routes": len(mapping),
