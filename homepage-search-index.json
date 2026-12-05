@@ -1,6 +1,6 @@
 {
   "source": "Authoritative live college directory registry",
-  "count": 109,
+  "count": 110,
   "colleges": [
     {
       "name": "Aligarh Muslim University",
@@ -803,7 +803,11 @@
       "aliases": [
         "department management studies nit trichy",
         "national institute of technology tiruchirappalli",
-        "nationalinstituteoftechnologytiruchirappalli"
+        "nationalinstituteoftechnologytiruchirappalli",
+        "doms nit trichy",
+        "dms nit trichy",
+        "department of management studies nit trichy",
+        "nit trichy mba"
       ],
       "url": "https://collegedecoded.in/department-management-studies-nit-trichy",
       "live": true
@@ -940,7 +944,8 @@
       "location": "",
       "aliases": [
         "sibm nagpur",
-        "sibmnagpur"
+        "sibmnagpur",
+        "sibm"
       ],
       "url": "https://collegedecoded.in/sibm-nagpur",
       "live": true
@@ -1034,7 +1039,8 @@
       "aliases": [
         "sibm pune",
         "symbiosis institute of business management",
-        "symbiosisinstituteofbusinessmanagement"
+        "symbiosisinstituteofbusinessmanagement",
+        "sibm"
       ],
       "url": "https://collegedecoded.in/sibm-pune",
       "live": true
@@ -1209,7 +1215,21 @@
         "iit roorkee mba",
         "doms iit roorkee"
       ],
-      "url": "https://collegedecoded.in/indian-institute-of-technology-roorkee",
+      "url": "https://collegedecoded.in/iit-roorkee",
+      "live": true,
+      "source": "portal-overview-page"
+    },
+    {
+      "name": "SIBM Bengaluru",
+      "location": "Bengaluru, Karnataka",
+      "aliases": [
+        "sibm bengaluru",
+        "sibm bangalore",
+        "symbiosis institute of business management bengaluru",
+        "symbiosis institute of business management bangalore",
+        "sibm b"
+      ],
+      "url": "https://collegedecoded.in/sibm-bengaluru",
       "live": true,
       "source": "portal-overview-page"
     }
