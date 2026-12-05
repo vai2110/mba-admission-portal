@@ -511,12 +511,17 @@ const STOP=new Set(['a','an','and','at','by','for','from','in','of','on','or','t
 const CITIES=new Set(['ahmedabad','amritsar','anand','bangalore','bengaluru','bhopal','bhubaneswar','chandigarh','chennai','coimbatore','dehradun','delhi','faridabad','ghaziabad','greater','gurgaon','gurugram','hyderabad','indore','jaipur','jamshedpur','kanpur','kochi','kolkata','lucknow','mumbai','mysore','nagpur','nashik','noida','patna','pune','ranchi','rohtak','shimla','surat','thane','trichy','udaipur','vadodara','varanasi','visakhapatnam']);
 const SHORT_FORMS=new Set(['iim','xlri','fms','mdi','imt','amu','siib','siom','sitm','scmhrd','glim','imi','iift','irma','bimtech','kiit','nmims','spjimr','jbims','tiss','tapmi','fore','sibm','kjsim','welingkar','nirma','ximb']);
 let recordsPromise;
+function fetchWithTimeout(url,options={},timeoutMs=7000){
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),timeoutMs);
+ return fetch(url,{...options,signal:controller.signal}).finally(()=>clearTimeout(timer));
+}
 function loadRecords(){
  if(!recordsPromise)recordsPromise=Promise.allSettled([
-  fetch('/homepage-search-index.json',{cache:'no-store'}).then(x=>{if(!x.ok)throw Error('index unavailable');return x.json()}),
-  fetch('/homepage-search-supplement.json',{cache:'no-store'}).then(x=>{if(!x.ok)throw Error('supplement unavailable');return x.json()}),
-  fetch('https://raw.githubusercontent.com/vai2110/college-cms/main/data/registry.json',{cache:'no-store'}).then(x=>{if(!x.ok)throw Error('CMS registry unavailable');return x.json()}),
-  fetch('/sitemap.xml',{cache:'no-store'}).then(x=>{if(!x.ok)throw Error('sitemap unavailable');return x.text()})
+  fetchWithTimeout('/homepage-search-index.json',{cache:'no-store'}).then(x=>{if(!x.ok)throw Error('index unavailable');return x.json()}),
+  fetchWithTimeout('/homepage-search-supplement.json',{cache:'no-store'}).then(x=>{if(!x.ok)throw Error('supplement unavailable');return x.json()}),
+  fetchWithTimeout('https://raw.githubusercontent.com/vai2110/college-cms/main/data/registry.json',{cache:'no-store'},4000).then(x=>{if(!x.ok)throw Error('CMS registry unavailable');return x.json()}),
+  fetchWithTimeout('/sitemap.xml',{cache:'no-store'}).then(x=>{if(!x.ok)throw Error('sitemap unavailable');return x.text()})
  ]).then(results=>{
   const primary=results[0].status==='fulfilled'?results[0].value.colleges||[]:[];
   const supplemental=results[1].status==='fulfilled'?results[1].value.colleges||[]:[];
