@@ -1,6 +1,6 @@
 {
   "source": "Authoritative live college directory registry",
-  "count": 103,
+  "count": 109,
   "colleges": [
     {
       "name": "Aligarh Muslim University",
@@ -1128,6 +1128,89 @@
         "au kolkata"
       ],
       "url": "https://collegedecoded.in/amity-university-kolkata",
+      "live": true,
+      "source": "portal-overview-page"
+    },
+    {
+      "name": "ABV-IIITM Gwalior",
+      "location": "Gwalior, Madhya Pradesh",
+      "aliases": [
+        "abv iiitm gwalior",
+        "abv-iiitm gwalior",
+        "abv iiitm",
+        "atal bihari vajpayee indian institute of information technology and management",
+        "atal bihari vajpayee iiitm",
+        "iiitm gwalior"
+      ],
+      "url": "https://collegedecoded.in/abv-iiitm-gwalior",
+      "live": true,
+      "source": "portal-overview-page"
+    },
+    {
+      "name": "Bharathidasan Institute of Management Trichy",
+      "location": "Tiruchirappalli, Tamil Nadu",
+      "aliases": [
+        "bharathidasan institute of management",
+        "bharathidasan institute of management trichy",
+        "bim trichy",
+        "bim trichy mba",
+        "bimt trichy"
+      ],
+      "url": "https://collegedecoded.in/bim-trichy",
+      "live": true,
+      "source": "portal-overview-page"
+    },
+    {
+      "name": "Institute of Management Technology Ghaziabad",
+      "location": "Ghaziabad, Uttar Pradesh",
+      "aliases": [
+        "imt ghaziabad",
+        "imt g",
+        "institute of management technology ghaziabad",
+        "imt ghaziabad mba"
+      ],
+      "url": "https://collegedecoded.in/imt-ghaziabad",
+      "live": true,
+      "source": "portal-overview-page"
+    },
+    {
+      "name": "National Institute of Agricultural Extension Management",
+      "location": "Hyderabad, Telangana",
+      "aliases": [
+        "manage hyderabad",
+        "manage",
+        "national institute of agricultural extension management",
+        "niam hyderabad"
+      ],
+      "url": "https://collegedecoded.in/manage-hyderabad",
+      "live": true,
+      "source": "portal-overview-page"
+    },
+    {
+      "name": "Indian Institute of Management Visakhapatnam",
+      "location": "Visakhapatnam, Andhra Pradesh",
+      "aliases": [
+        "iim visakhapatnam",
+        "iim vizag",
+        "iimv",
+        "indian institute of management visakhapatnam",
+        "indian institute of management vizag"
+      ],
+      "url": "https://collegedecoded.in/iim-visakhapatnam",
+      "live": true,
+      "source": "portal-overview-page"
+    },
+    {
+      "name": "Indian Institute of Technology Roorkee",
+      "location": "Roorkee, Uttarakhand",
+      "aliases": [
+        "iit roorkee",
+        "iitr",
+        "indian institute of technology roorkee",
+        "iit roorkee mba",
+        "doms iit roorkee"
+      ],
+      "url": "https://collegedecoded.in/indian-institute-of-technology-roorkee",
       "live": true,
       "source": "portal-overview-page"
     }
