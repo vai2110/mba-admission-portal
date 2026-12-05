@@ -1,6 +1,6 @@
 {
   "source": "Authoritative live college directory registry",
-  "count": 102,
+  "count": 103,
   "colleges": [
     {
       "name": "Aligarh Muslim University",
@@ -207,25 +207,27 @@
       "live": true
     },
     {
-      "name": "Great Lakes Institute of Management",
+      "name": "Great Lakes Institute of Management Chennai",
       "location": "",
       "aliases": [
         "glim chennai",
-        "great lakes",
-        "great lakes institute of management",
-        "greatlakesinstituteofmanagement"
+        "greatlakesinstituteofmanagement",
+        "great lakes chennai",
+        "great lakes institute of management chennai",
+        "glim"
       ],
       "url": "https://collegedecoded.in/glim-chennai",
       "live": true
     },
     {
-      "name": "Great Lakes Institute of Management",
+      "name": "Great Lakes Institute of Management Gurgaon",
       "location": "",
       "aliases": [
-        "great lakes",
         "great lakes gurgaon",
-        "great lakes institute of management",
-        "greatlakesinstituteofmanagement"
+        "greatlakesinstituteofmanagement",
+        "great lakes institute of management gurgaon",
+        "great lakes gurugram",
+        "great lakes institute of management gurugram"
       ],
       "url": "https://collegedecoded.in/great-lakes-gurgaon",
       "live": true
@@ -304,13 +306,15 @@
       "live": true
     },
     {
-      "name": "Indian Institute of Management",
+      "name": "Indian Institute of Management Nagpur",
       "location": "",
       "aliases": [
-        "iim",
         "iim nagpur",
         "indian institute of management",
-        "indianinstituteofmanagement"
+        "indianinstituteofmanagement",
+        "iimn",
+        "iim nagpur iimn",
+        "indian institute of management nagpur"
       ],
       "url": "https://collegedecoded.in/iim-nagpur",
       "live": true
@@ -1110,6 +1114,22 @@
       ],
       "url": "https://collegedecoded.in/xlri-jamshedpur",
       "live": true
+    },
+    {
+      "name": "Amity University Kolkata",
+      "location": "Kolkata, West Bengal",
+      "aliases": [
+        "amity university kolkata",
+        "amity kolkata",
+        "amity kolkata campus",
+        "amity university kolkata campus",
+        "amity kolkata mba",
+        "amity kolkata btech",
+        "au kolkata"
+      ],
+      "url": "https://collegedecoded.in/amity-university-kolkata",
+      "live": true,
+      "source": "portal-overview-page"
     }
   ]
 }
