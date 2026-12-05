@@ -530,13 +530,9 @@ function loadRecords(){
 }
 function tokens(s){return norm(s).split(' ').filter(Boolean)}
 function acronymVariants(name){
- const n=norm(name),out=[];
- const prefix='indian institute of management ';
- if(n.startsWith(prefix)){
-  const campus=n.slice(prefix.length).trim().split(' ')[0];
-  if(campus){out.push('iim '+campus[0]);out.push('iim'+campus[0]);}
- }
- return out;
+ const n=norm(name);
+ if(n==='indian institute of management ahmedabad')return ['iim a','iima'];
+ return [];
 }
 function scoreRecord(c,x,all){
  const name=norm(c.name),aliases=(c.aliases||[]).map(norm).filter(Boolean),acronyms=acronymVariants(c.name);
@@ -567,7 +563,8 @@ function scoreRecord(c,x,all){
  const identityMatches=meaningful.filter(t=>identityTokens.has(t));
  const locationMatches=meaningful.filter(t=>locationTokens.has(t));
  if(identityMatches.length===meaningful.length)return 760+identityMatches.length*10;
- if(identityMatches.length>0&&identityMatches.length+locationMatches.length===meaningful.length){
+ const matchedTokens=new Set([...identityMatches,...locationMatches]);
+ if(identityMatches.length>0&&matchedTokens.size===meaningful.length){
   return 820+identityMatches.length*12+locationMatches.length*8;
  }
  return 0;
