@@ -617,7 +617,7 @@ async function search(){
  r.style.display='block';r.textContent='Searching…';
  try{
   const colleges=await loadRecords();
-  const ranked=colleges.map(c=>({college:c,score:scoreRecord(c,x,colleges)})).filter(v=>v.score>0).sort((a,b)=>b.score-a.score||(a.college.kind==='page'?1:0)-(b.college.kind==='page'?1:0)||String(a.college.name).localeCompare(String(b.college.name)));
+  const ranked=colleges.filter(c=>c.kind!=='page').map(c=>({college:c,score:scoreRecord(c,x,colleges)})).filter(v=>v.score>0).sort((a,b)=>b.score-a.score||String(a.college.name).localeCompare(String(b.college.name)));
   const results=ranked.slice(0,8);
   r.innerHTML='';
   if(!results.length){
