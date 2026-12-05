@@ -310,8 +310,6 @@
       "location": "",
       "aliases": [
         "iim nagpur",
-        "indian institute of management",
-        "indianinstituteofmanagement",
         "iimn",
         "iim nagpur iimn",
         "indian institute of management nagpur"
@@ -394,7 +392,9 @@
       "aliases": [
         "iim kashipur",
         "indian institute of management kashipur",
-        "indianinstituteofmanagementkashipur"
+        "indianinstituteofmanagementkashipur",
+        "iim kashi",
+        "iim kashipur iimk"
       ],
       "url": "https://collegedecoded.in/indian-institute-of-management-kashipur",
       "live": true
@@ -1032,7 +1032,6 @@
       "name": "Symbiosis Institute of Business Management",
       "location": "",
       "aliases": [
-        "sibm",
         "sibm pune",
         "symbiosis institute of business management",
         "symbiosisinstituteofbusinessmanagement"
