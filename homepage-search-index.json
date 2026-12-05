@@ -1,6 +1,6 @@
 {
   "source": "Authoritative live college directory registry",
-  "count": 110,
+  "count": 109,
   "colleges": [
     {
       "name": "Aligarh Muslim University",
@@ -601,14 +601,18 @@
     },
     {
       "name": "Indian Institute of Technology Roorkee",
-      "location": "",
+      "location": "Roorkee, Uttarakhand",
       "aliases": [
         "iit roorkee",
         "indian institute of technology roorkee",
-        "indianinstituteoftechnologyroorkee"
+        "indianinstituteoftechnologyroorkee",
+        "iitr",
+        "iit roorkee mba",
+        "doms iit roorkee"
       ],
       "url": "https://collegedecoded.in/iit-roorkee",
-      "live": true
+      "live": true,
+      "source": "portal-overview-page"
     },
     {
       "name": "Institute of Management Technology, Nagpur",
@@ -1206,20 +1210,6 @@
       "source": "portal-overview-page"
     },
     {
-      "name": "Indian Institute of Technology Roorkee",
-      "location": "Roorkee, Uttarakhand",
-      "aliases": [
-        "iit roorkee",
-        "iitr",
-        "indian institute of technology roorkee",
-        "iit roorkee mba",
-        "doms iit roorkee"
-      ],
-      "url": "https://collegedecoded.in/iit-roorkee",
-      "live": true,
-      "source": "portal-overview-page"
-    },
-    {
       "name": "SIBM Bengaluru",
       "location": "Bengaluru, Karnataka",
       "aliases": [
@@ -1227,7 +1217,8 @@
         "sibm bangalore",
         "symbiosis institute of business management bengaluru",
         "symbiosis institute of business management bangalore",
-        "sibm b"
+        "sibm b",
+        "sibm"
       ],
       "url": "https://collegedecoded.in/sibm-bengaluru",
       "live": true,
