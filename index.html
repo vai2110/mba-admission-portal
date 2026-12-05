@@ -536,10 +536,16 @@ function loadRecords(){
   const liveUrls=[...sitemapText.matchAll(/<loc>\s*(https:\/\/collegedecoded\.in\/[^<]+)\s*<\/loc>/gi)].map(m=>m[1].trim().replace(/\/$/,''));
   const parents=[...byUrl.values()];
   cms.filter(c=>c&&c.slug&&c.name).forEach(c=>{
+   const overview=(c.pages||[]).find(p=>p&&p.type==='overview'&&p.status==='live');
+   if(!overview)return;
    const url='https://collegedecoded.in/'+c.slug;
-   if(liveUrls.includes(url)&&!byUrl.has(url)){
-    const pages=(c.pages||[]).filter(p=>p.status==='live');
-    byUrl.set(url,{name:c.name,location:'',aliases:[c.name,c.slug,...pages.map(p=>c.name+' '+p.name)],url,live:true,source:'cms-registry'});
+   const aliases=[c.name,c.slug,c.slug.replace(/-/g,' ')];
+   const prior=byUrl.get(url);
+   if(prior){
+    prior.aliases=[...new Set([...(prior.aliases||[]),...aliases])];
+    prior.source=prior.source||'primary-index+cms-registry';
+   }else{
+    byUrl.set(url,{name:c.name,location:'',aliases:[...new Set(aliases)],url,live:true,source:'cms-registry'});
    }
   });
   const collegeRecords=[...byUrl.values()];
