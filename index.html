@@ -549,7 +549,7 @@ function loadRecords(){
    const base=parent.url.replace(/^https:\/\/collegedecoded\.in\//,'').replace(/\/$/,'');
    const suffix=slug.slice(base.length+1);
    const pageTitle=suffix.split('-').map(w=>w==='mba'?'MBA':w==='bba'?'BBA':w==='btech'?'B.Tech':w==='bca'?'BCA':w==='mca'?'MCA':w==='mbbs'?'MBBS':w.charAt(0).toUpperCase()+w.slice(1)).join(' ');
-   pageRecords.push({name:parent.name+' '+pageTitle,location:parent.location||'',aliases:[parent.name+' '+pageTitle,parent.name+' '+suffix.replace(/-/g,' ')],url,live:true,kind:'page',pageTitle,parentName:parent.name,parentUrl:parent.url});
+   pageRecords.push({name:parent.name+' '+pageTitle,location:parent.location||'',aliases:[...(parent.aliases||[]).map(a=>a+' '+pageTitle),parent.name+' '+pageTitle,parent.name+' '+suffix.replace(/-/g,' ')],url,live:true,kind:'page',pageTitle,parentName:parent.name,parentUrl:parent.url});
   });
   const all=[...collegeRecords,...pageRecords];
   if(!collegeRecords.length)throw Error('college index unavailable');
