@@ -514,17 +514,46 @@ let recordsPromise;
 function loadRecords(){
  if(!recordsPromise)recordsPromise=Promise.allSettled([
   fetch('/homepage-search-index.json',{cache:'no-store'}).then(x=>{if(!x.ok)throw Error('index unavailable');return x.json()}),
-  fetch('/homepage-search-supplement.json',{cache:'no-store'}).then(x=>{if(!x.ok)throw Error('supplement unavailable');return x.json()})
+  fetch('/homepage-search-supplement.json',{cache:'no-store'}).then(x=>{if(!x.ok)throw Error('supplement unavailable');return x.json()}),
+  fetch('https://raw.githubusercontent.com/vai2110/college-cms/main/data/registry.json',{cache:'no-store'}).then(x=>{if(!x.ok)throw Error('CMS registry unavailable');return x.json()}),
+  fetch('/sitemap.xml',{cache:'no-store'}).then(x=>{if(!x.ok)throw Error('sitemap unavailable');return x.text()})
  ]).then(results=>{
-  const all=results.filter(x=>x.status==='fulfilled').flatMap(x=>x.value.colleges||[]);
+  const primary=results[0].status==='fulfilled'?results[0].value.colleges||[]:[];
+  const supplemental=results[1].status==='fulfilled'?results[1].value.colleges||[]:[];
+  const cms=results[2].status==='fulfilled'?results[2].value.colleges||[]:[];
+  const sitemapText=results[3].status==='fulfilled'?results[3].value:'';
   const byUrl=new Map();
-  all.filter(c=>c&&c.live!==false&&c.url).forEach(c=>{
-   const key=c.url;const prior=byUrl.get(key);
+  [...primary,...supplemental].filter(c=>c&&c.live!==false&&c.url).forEach(c=>{
+   const key=c.url.replace(/\/$/,'');const prior=byUrl.get(key);
    if(prior)prior.aliases=[...new Set([...(prior.aliases||[]),...(c.aliases||[])])];
-   else byUrl.set(key,{...c,aliases:[...(c.aliases||[])]});
+   else byUrl.set(key,{...c,url:key,aliases:[...(c.aliases||[])]});
   });
-  if(!byUrl.size)throw Error('college index unavailable');
-  return [...byUrl.values()];
+  const liveUrls=[...sitemapText.matchAll(/<loc>\s*(https:\/\/collegedecoded\.in\/[^<]+)\s*<\/loc>/gi)].map(m=>m[1].trim().replace(/\/$/,''));
+  const parents=[...byUrl.values()];
+  cms.filter(c=>c&&c.slug&&c.name).forEach(c=>{
+   const url='https://collegedecoded.in/'+c.slug;
+   if(liveUrls.includes(url)&&!byUrl.has(url)){
+    const pages=(c.pages||[]).filter(p=>p.status==='live');
+    byUrl.set(url,{name:c.name,location:'',aliases:[c.name,c.slug,...pages.map(p=>c.name+' '+p.name)],url,live:true,source:'cms-registry'});
+   }
+  });
+  const collegeRecords=[...byUrl.values()];
+  const pageRecords=[];
+  liveUrls.forEach(url=>{
+   const slug=url.replace(/^https:\/\/collegedecoded\.in\//,'').replace(/\/$/,'');
+   const parent=collegeRecords.filter(c=>{
+    const base=String(c.url||'').replace(/^https:\/\/collegedecoded\.in\//,'').replace(/\/$/,'');
+    return slug.startsWith(base+'-');
+   }).sort((a,b)=>String(b.url).length-String(a.url).length)[0];
+   if(!parent)return;
+   const base=parent.url.replace(/^https:\/\/collegedecoded\.in\//,'').replace(/\/$/,'');
+   const suffix=slug.slice(base.length+1);
+   const pageTitle=suffix.split('-').map(w=>w==='mba'?'MBA':w==='bba'?'BBA':w==='btech'?'B.Tech':w==='bca'?'BCA':w==='mca'?'MCA':w==='mbbs'?'MBBS':w.charAt(0).toUpperCase()+w.slice(1)).join(' ');
+   pageRecords.push({name:parent.name+' '+pageTitle,location:parent.location||'',aliases:[parent.name+' '+pageTitle,parent.name+' '+suffix.replace(/-/g,' ')],url,live:true,kind:'page',pageTitle,parentName:parent.name,parentUrl:parent.url});
+  });
+  const all=[...collegeRecords,...pageRecords];
+  if(!collegeRecords.length)throw Error('college index unavailable');
+  return all;
  });
  return recordsPromise;
 }
@@ -580,8 +609,8 @@ async function search(){
  r.style.display='block';r.textContent='Searching…';
  try{
   const colleges=await loadRecords();
-  const ranked=colleges.map(c=>({college:c,score:scoreRecord(c,x,colleges)})).filter(v=>v.score>0).sort((a,b)=>b.score-a.score||String(a.college.name).localeCompare(String(b.college.name)));
-  const results=ranked.slice(0,7);
+  const ranked=colleges.map(c=>({college:c,score:scoreRecord(c,x,colleges)})).filter(v=>v.score>0).sort((a,b)=>b.score-a.score||(a.college.kind==='page'?1:0)-(b.college.kind==='page'?1:0)||String(a.college.name).localeCompare(String(b.college.name)));
+  const results=ranked.slice(0,8);
   r.innerHTML='';
   if(!results.length){
    r.innerHTML='<b>No relevant college match found.</b><small>Try a recognised college name, abbreviation, or a college name with its campus.</small>';
@@ -593,8 +622,8 @@ async function search(){
   const list=document.createElement('div');list.className='search-results';
   results.forEach(({college})=>{
    const link=document.createElement('a');link.className='search-result';link.href=college.url;
-   const title=document.createElement('span');title.className='search-result-name';title.textContent=college.name;
-   const meta=document.createElement('small');meta.textContent=college.location||'View college profile';
+   const title=document.createElement('span');title.className='search-result-name';title.textContent=college.kind==='page'?college.parentName+' — '+college.pageTitle:college.name;
+   const meta=document.createElement('small');meta.textContent=college.kind==='page'?'College page · '+(college.location||''):'College overview · '+(college.location||'');
    const arrow=document.createElement('span');arrow.className='search-result-arrow';arrow.textContent='→';
    link.append(title,meta,arrow);list.appendChild(link);
   });
