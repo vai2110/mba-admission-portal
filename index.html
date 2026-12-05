@@ -146,7 +146,7 @@ header{background:rgba(255,255,255,.94);border-bottom:1px solid #eeeaf8}
   .section{padding:38px 0}
   .exam-box,.score,.compare,.final{padding:20px}
 }
-</style>
+.result .search-results{display:grid;gap:7px;margin-top:10px}.result .search-result{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1px 12px;padding:10px 12px;border:1px solid #e3eaf3;border-radius:9px;background:#fff}.result .search-result:hover{border-color:#9bb8e8;background:#f8fbff}.result .search-result-name{font-weight:850;color:var(--blue)}.result .search-result small{grid-column:1;color:var(--muted);margin:0}.result .search-result-arrow{grid-column:2;grid-row:1/3;color:var(--blue2);font-size:17px;font-weight:900}</style>
 <style id="homepage-hide-on-this-page-fix">
 /* Homepage only: suppress every known version of the floating section navigator. */
 html body .cd-mobile-on-page-v2,
@@ -506,17 +506,114 @@ html body [aria-label="Page section navigation"] {
 (function(){
 const q=document.getElementById('q'),r=document.getElementById('result'),b=document.getElementById('searchBtn');
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').replace(/\s+/g,' ').trim();
+const compact=s=>norm(s).replace(/ /g,'');
+const STOP=new Set(['a','an','and','at','by','for','from','in','of','on','or','the','to','with','college','colleges','institute','institutes','university','universities','school','schools','management','mba','business']);
+const CITIES=new Set(['ahmedabad','amritsar','anand','bangalore','bengaluru','bhopal','bhubaneswar','chandigarh','chennai','coimbatore','dehradun','delhi','faridabad','ghaziabad','greater','gurgaon','gurugram','hyderabad','indore','jaipur','jamshedpur','kanpur','kochi','kolkata','lucknow','mumbai','mysore','nagpur','nashik','noida','patna','pune','ranchi','rohtak','shimla','surat','thane','trichy','udaipur','vadodara','varanasi','visakhapatnam']);
+const SHORT_FORMS=new Set(['iim','xlri','fms','mdi','imt','amu','siib','siom','sitm','scmhrd','glim','imi','iift','irma','bimtech','kiit','nmims','spjimr','jbims','tiss','tapmi','fore','sibm','kjsim','welingkar','nirma','ximb']);
+let recordsPromise;
+function loadRecords(){
+ if(!recordsPromise)recordsPromise=Promise.allSettled([
+  fetch('/homepage-search-index.json',{cache:'no-store'}).then(x=>{if(!x.ok)throw Error('index unavailable');return x.json()}),
+  fetch('/homepage-search-supplement.json',{cache:'no-store'}).then(x=>{if(!x.ok)throw Error('supplement unavailable');return x.json()})
+ ]).then(results=>{
+  const all=results.filter(x=>x.status==='fulfilled').flatMap(x=>x.value.colleges||[]);
+  const byUrl=new Map();
+  all.filter(c=>c&&c.live!==false&&c.url).forEach(c=>{
+   const key=c.url;const prior=byUrl.get(key);
+   if(prior)prior.aliases=[...new Set([...(prior.aliases||[]),...(c.aliases||[])])];
+   else byUrl.set(key,{...c,aliases:[...(c.aliases||[])]});
+  });
+  if(!byUrl.size)throw Error('college index unavailable');
+  return [...byUrl.values()];
+ });
+ return recordsPromise;
+}
+function tokens(s){return norm(s).split(' ').filter(Boolean)}
+function acronymVariants(name){
+ const n=norm(name);
+ if(n==='indian institute of management ahmedabad')return ['iim a','iima'];
+ return [];
+}
+function scoreRecord(c,x,all){
+ const name=norm(c.name),aliases=(c.aliases||[]).map(norm).filter(Boolean),acronyms=acronymVariants(c.name);
+ const identity=[name,...aliases,...acronyms];
+ if(x==='iim a'||x==='iima')return name==='indian institute of management ahmedabad'?1300:0;
+ if(identity.includes(x))return 1200;
+ if(identity.some(a=>compact(a)===compact(x)))return 1150;
+ const aliasTokens=new Set(aliases.flatMap(tokens));
+ const queryTokens=tokens(x);
+ if(queryTokens.length===1){
+  const term=queryTokens[0];
+  if(STOP.has(term)||CITIES.has(term))return 0;
+  if(SHORT_FORMS.has(term)&&aliasTokens.has(term))return 1080;
+  const nameTokens=new Set(identity.flatMap(tokens));
+  if(nameTokens.has(term))return 620;
+  return 0;
+ }
+ const identityTokens=new Set(identity.flatMap(tokens).filter(t=>!STOP.has(t)));
+ const slugTokens=tokens(String(c.url||'').split('?')[0].split('/').filter(Boolean).pop()||'').filter(t=>!STOP.has(t));
+ const locationTokens=new Set([...tokens(c.location||''),...slugTokens].filter(t=>CITIES.has(t)));
+ const meaningful=queryTokens.filter(t=>!STOP.has(t));
+ if(!meaningful.length)return 0;
+ if(meaningful.length===1){
+  const term=meaningful[0];
+  if(CITIES.has(term))return 0;
+  if(SHORT_FORMS.has(term)&&aliasTokens.has(term))return 1080;
+  return identityTokens.has(term)?620:0;
+ }
+ const identityMatches=meaningful.filter(t=>identityTokens.has(t));
+ const locationMatches=meaningful.filter(t=>locationTokens.has(t));
+ if(identityMatches.length===meaningful.length)return 760+identityMatches.length*10;
+ const matchedTokens=new Set([...identityMatches,...locationMatches]);
+ if(identityMatches.length>0&&matchedTokens.size===meaningful.length){
+  return 820+identityMatches.length*12+locationMatches.length*8;
+ }
+ return 0;
+}
+function escapeHtml(s){
+ return String(s||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
 async function search(){
- const x=norm(q.value); if(!x){r.style.display='none';return}
+ const x=norm(q.value);
+ if(!x){r.style.display='none';r.innerHTML='';return}
+ if(x.length<2){r.style.display='none';return}
  r.style.display='block';r.textContent='Searching…';
  try{
-  const z=await fetch('homepage-search-index.json?v='+Date.now(),{cache:'no-store'}),d=await z.json();
-  const hit=(d.colleges||[]).find(c=>c&&c.live!==false&&c.url&&([norm(c.name),...(c.aliases||[]).map(norm)].some(a=>a===x||a.replace(/ /g,'')===x.replace(/ /g,''))));
-  if(!hit){r.innerHTML='<b>No exact college match found.</b><small>Type the complete college name or abbreviation.</small>';return}
-  r.innerHTML='<div class="result-title">'+hit.name+'</div><small>'+(hit.location||'')+'</small><a class="btn" href="'+hit.url+'">View College Page →</a>';
- }catch(e){r.textContent='Search is temporarily unavailable. Please try again.'}
+  const colleges=await loadRecords();
+  const ranked=colleges.map(c=>({college:c,score:scoreRecord(c,x,colleges)})).filter(v=>v.score>0).sort((a,b)=>b.score-a.score||String(a.college.name).localeCompare(String(b.college.name)));
+  const results=ranked.slice(0,7);
+  r.innerHTML='';
+  if(!results.length){
+   r.innerHTML='<b>No relevant college match found.</b><small>Try a recognised college name, abbreviation, or a college name with its campus.</small>';
+   return;
+  }
+  const heading=document.createElement('div');heading.className='result-title';
+  heading.textContent=results.length===1?'College match':'Relevant college matches';
+  r.appendChild(heading);
+  const list=document.createElement('div');list.className='search-results';
+  results.forEach(({college})=>{
+   const link=document.createElement('a');link.className='search-result';link.href=college.url;
+   const title=document.createElement('span');title.className='search-result-name';title.textContent=college.name;
+   const meta=document.createElement('small');meta.textContent=college.location||'View college profile';
+   const arrow=document.createElement('span');arrow.className='search-result-arrow';arrow.textContent='→';
+   link.append(title,meta,arrow);list.appendChild(link);
+  });
+  r.appendChild(list);
+ }catch(e){
+  r.textContent='Search is temporarily unavailable. Please try again.';
+ }
 }
-b.addEventListener('click',search);q.addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+let inputTimer;
+q.addEventListener('input',()=>{
+ clearTimeout(inputTimer);
+ inputTimer=setTimeout(search,120);
+});
+b.addEventListener('click',search);
+q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();search();}});
+r.addEventListener('click',e=>{
+ const link=e.target.closest('a.search-result');
+ if(link&&link.href)window.location.href=link.href;
+});
 const score=document.getElementById('score'),range=document.getElementById('scoreRange'),find=document.getElementById('findScore'),scoreColleges=document.getElementById('scoreColleges');
 const scoreBuckets=[
  {min:95,label:'95+ percentile',colleges:[
