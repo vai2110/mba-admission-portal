@@ -558,6 +558,12 @@ function scoreRecord(c,x,all){
  const locationTokens=new Set([...tokens(c.location||''),...slugTokens].filter(t=>CITIES.has(t)));
  const meaningful=queryTokens.filter(t=>!STOP.has(t));
  if(!meaningful.length)return 0;
+ if(meaningful.length===1){
+  const term=meaningful[0];
+  if(CITIES.has(term))return 0;
+  if(SHORT_FORMS.has(term)&&aliasTokens.has(term))return 1080;
+  return identityTokens.has(term)?620:0;
+ }
  const identityMatches=meaningful.filter(t=>identityTokens.has(t));
  const locationMatches=meaningful.filter(t=>locationTokens.has(t));
  if(identityMatches.length===meaningful.length)return 760+identityMatches.length*10;
