@@ -535,18 +535,44 @@ function loadRecords(){
   });
   const liveUrls=[...sitemapText.matchAll(/<loc>\s*(https:\/\/collegedecoded\.in\/[^<]+)\s*<\/loc>/gi)].map(m=>m[1].trim().replace(/\/$/,''));
   const parents=[...byUrl.values()];
+  const cmsAliases={
+   'iit-delhi-dms':['iit delhi dms','dms iit delhi','department of management studies iit delhi','doms iit delhi'],
+   'soa-bhubaneswar':['soa','soa university','soa bhubaneswar','siksha o anusandhan','soa deemed university'],
+   'sibm-nagpur':['sibm nagpur','sibm nagpur mba','symbiosis nagpur'],
+   'sicsr-pune':['sicsr','sicsr pune','symbiosis institute of computer studies and research'],
+   'sims-pune':['sims','sims pune','symbiosis institute of management studies'],
+   'scit-pune':['scit','scit pune','symbiosis centre for information technology'],
+   'ssmc-bangalore':['ssmc','ssmc bangalore','ssmc bengaluru'],
+   'asia-pacific-institute-management-new-delhi':['apim','apim delhi','asia pacific institute of management delhi'],
+   'pumba-pune':['pumba','pumba pune','department of management sciences pune'],
+   'vjim-hyderabad':['vjim','vjim hyderabad','vignana jyothi institute of management'],
+   'xime-bangalore':['xime','xime bangalore','xime bengaluru'],
+   'ims-ghaziabad':['ims ghaziabad','ims ghaziabad mba','institute of management studies ghaziabad'],
+   'ipe-hyderabad':['ipe','ipe hyderabad','institute of public enterprise hyderabad'],
+   'ibs-hyderabad':['ibs hyderabad','icfai business school hyderabad','ibs hyderabad mba'],
+   'sdmimd-mysore':['sdmimd','sdmimd mysore','sdm institute for management development'],
+   'siescoms-navi-mumbai':['siescoms','siescoms navi mumbai','sies college of management studies','sies mumbai']
+  };
   cms.filter(c=>c&&c.slug&&c.name).forEach(c=>{
    const overview=(c.pages||[]).find(p=>p&&p.type==='overview'&&p.status==='live');
    if(!overview)return;
    const url='https://collegedecoded.in/'+c.slug;
-   const aliases=[c.name,c.slug,c.slug.replace(/-/g,' ')];
+   const aliases=[c.name,c.slug,c.slug.replace(/-/g,' '),...(cmsAliases[c.slug]||[])];
    const prior=byUrl.get(url);
    if(prior){
     prior.aliases=[...new Set([...(prior.aliases||[]),...aliases])];
     prior.source=prior.source||'primary-index+cms-registry';
-   }else{
-    byUrl.set(url,{name:c.name,location:'',aliases:[...new Set(aliases)],url,live:true,source:'cms-registry'});
+    return;
    }
+   const sameInstitution=c.slug==='soa-bhubaneswar'?[...byUrl.values()].find(existing=>
+    /siksha\s*o\s*anusandhan/i.test(String(existing.name||''))||
+    (existing.aliases||[]).some(a=>norm(a).includes('soa university bhubaneswar'))
+   ):null;
+   if(sameInstitution){
+    sameInstitution.aliases=[...new Set([...(sameInstitution.aliases||[]),...aliases])];
+    return;
+   }
+   byUrl.set(url,{name:c.name,location:'',aliases:[...new Set(aliases)],url,live:true,source:'cms-registry'});
   });
   const collegeRecords=[...byUrl.values()];
   const pageRecords=[];
