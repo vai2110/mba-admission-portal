@@ -82,7 +82,16 @@ module.exports = function handler(req, res) {
   const password = process.env.SEO_AGENT_ADMIN_PASSWORD;
   const secret = process.env.SEO_AGENT_SESSION_SECRET;
 
-  if (!password || password.length < 16 || !secret || secret.length < 32) {
+  const passwordConfigured = typeof password === "string" && password.length >= 16;
+  const sessionSecretConfigured = typeof secret === "string" && secret.length >= 32;
+
+  if (!passwordConfigured || !sessionSecretConfigured) {
+    // Safe diagnostics only: never log secret values or their exact lengths.
+    console.error("[SEO Agent config]", {
+      passwordConfigured,
+      sessionSecretConfigured,
+      nodeEnv: process.env.NODE_ENV || "unknown"
+    });
     return send(res, 503, {
       ok: false,
       authenticated: false,
