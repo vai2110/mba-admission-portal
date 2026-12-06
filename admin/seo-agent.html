@@ -42,29 +42,34 @@
       </div>
 
       <div class="notice">
-        <strong>Foundation stage</strong>
-        <span>The secure admin shell is connected. Website crawling, Search Console data and AI diagnosis are not connected yet.</span>
+        <strong>Stage 2 · Read-only crawler</strong>
+        <span>Authentication is active. The crawler discovers URLs from robots.txt, XML sitemaps and homepage links, then inspects a limited batch of pages for technical SEO signals. No website files are changed.</span>
       </div>
 
       <div class="metrics">
-        <article class="metric"><span>Latest crawl</span><strong>Not run</strong><small>Awaiting crawler module</small></article>
-        <article class="metric"><span>Open SEO issues</span><strong>—</strong><small>No audit data connected</small></article>
-        <article class="metric"><span>Indexed pages</span><strong>—</strong><small>Awaiting Search Console</small></article>
+        <article class="metric"><span>Latest crawl</span><strong id="latest-crawl">Not run</strong><small id="crawl-time">Awaiting first crawl</small></article>
+        <article class="metric"><span>Open SEO issues</span><strong id="open-issues">—</strong><small id="issue-summary">No audit data yet</small></article>
+        <article class="metric"><span>Indexed pages</span><strong id="discovered-pages">—</strong><small>URLs discovered by crawler</small></article>
         <article class="metric"><span>Agent mode</span><strong class="status">Read-only</strong><small>Remediation disabled</small></article>
       </div>
 
-      <section class="section-card">
+      <section class="section-card" id="crawler-module">
         <div class="section-title">
-          <div><div class="eyebrow">NEXT MODULE</div><h2>Website discovery & crawler</h2></div>
-          <span class="tag">Stage 2</span>
+          <div><div class="eyebrow">STAGE 2 · LIVE MODULE</div><h2>Website discovery & crawler</h2></div>
+          <span class="tag">Read-only</span>
         </div>
-        <p class="muted">The crawler will discover live pages from internal links, sitemap entries and known URL sources, then record HTTP status, canonical URL, indexability and link relationships.</p>
-        <ul>
-          <li>Discover live URLs even when absent from the sitemap</li>
-          <li>Respect robots.txt and crawl-rate limits</li>
-          <li>Store crawl evidence and timestamps</li>
-          <li>Never modify website pages during an audit</li>
-        </ul>
+        <p class="muted">Discover URLs from the homepage, robots.txt and XML sitemaps. Then inspect page status, redirects, title, meta description, canonical, robots directives and H1 structure.</p>
+        <div class="crawler-actions">
+          <button id="run-crawl" type="button">Run website discovery & audit</button>
+          <button id="download-report" class="button-secondary" type="button" disabled>Download crawl report</button>
+        </div>
+        <p id="crawl-status" class="crawl-status" role="status" aria-live="polite">Ready. The crawler will make read-only requests to collegedecoded.in.</p>
+        <div id="crawl-progress-wrap" class="progress-wrap" hidden><div class="progress-track"><div id="crawl-progress" class="progress-fill"></div></div><small id="crawl-progress-label">0 / 0 pages inspected</small></div>
+        <div id="crawl-results" class="crawl-results" hidden>
+          <div class="crawl-summary" id="crawl-summary"></div>
+          <div class="table-scroll"><table class="crawl-table"><thead><tr><th>URL</th><th>HTTP</th><th>Title</th><th>Canonical</th><th>Issues</th></tr></thead><tbody id="crawl-rows"></tbody></table></div>
+        </div>
+        <p class="fine-print">Initial crawler limits: up to 5,000 discovered URLs, inspected in batches of 10. Findings remain in this browser session and can be exported as JSON; persistent database storage and Search Console integration are not connected yet.</p>
       </section>
 
       <section class="section-card safety-card">
@@ -72,7 +77,7 @@
         <h2>Production changes require approval</h2>
         <p class="muted">The agent will not push to <code>main</code>, merge pull requests or deploy production automatically. Proposed fixes will be tested on a dedicated branch and Vercel Preview first.</p>
       </section>
-      <p class="footer-note">CollegeDecoded Technical SEO Agent · Stage 1 foundation</p>
+      <p class="footer-note">CollegeDecoded Technical SEO Agent · Stage 2 crawler preview</p>
     </section>
   </main>
   <script src="/assets/seo-agent.js" defer></script>
