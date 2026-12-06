@@ -536,22 +536,22 @@ function loadRecords(){
   const liveUrls=[...sitemapText.matchAll(/<loc>\s*(https:\/\/collegedecoded\.in\/[^<]+)\s*<\/loc>/gi)].map(m=>m[1].trim().replace(/\/$/,''));
   const parents=[...byUrl.values()];
   const cmsAliases={
-   'iit-delhi-dms':['iit delhi dms','dms iit delhi','department of management studies iit delhi','doms iit delhi'],
-   'soa-bhubaneswar':['soa','soa university','soa bhubaneswar','siksha o anusandhan','soa deemed university'],
-   'sibm-nagpur':['sibm nagpur','sibm nagpur mba','symbiosis nagpur'],
-   'sicsr-pune':['sicsr','sicsr pune','symbiosis institute of computer studies and research'],
-   'sims-pune':['sims','sims pune','symbiosis institute of management studies'],
-   'scit-pune':['scit','scit pune','symbiosis centre for information technology'],
-   'ssmc-bangalore':['ssmc','ssmc bangalore','ssmc bengaluru'],
-   'asia-pacific-institute-management-new-delhi':['apim','apim delhi','asia pacific institute of management delhi'],
-   'pumba-pune':['pumba','pumba pune','department of management sciences pune'],
-   'vjim-hyderabad':['vjim','vjim hyderabad','vignana jyothi institute of management'],
-   'xime-bangalore':['xime','xime bangalore','xime bengaluru'],
-   'ims-ghaziabad':['ims ghaziabad','ims ghaziabad mba','institute of management studies ghaziabad'],
-   'ipe-hyderabad':['ipe','ipe hyderabad','institute of public enterprise hyderabad'],
-   'ibs-hyderabad':['ibs hyderabad','icfai business school hyderabad','ibs hyderabad mba'],
-   'sdmimd-mysore':['sdmimd','sdmimd mysore','sdm institute for management development'],
-   'siescoms-navi-mumbai':['siescoms','siescoms navi mumbai','sies college of management studies','sies mumbai']
+   'iit-delhi-dms':['iit delhi dms','dms iit delhi','department of management studies iit delhi','doms iit delhi','iitd dms','dms iitd'],
+   'soa-bhubaneswar':['soa','soa university','soa bhubaneswar','siksha o anusandhan','soa deemed university','siksha o anusandhan university','soa university bhubaneswar'],
+   'sibm-nagpur':['sibm nagpur','sibm nagpur mba','symbiosis nagpur','symbiosis institute of business management nagpur'],
+   'sicsr-pune':['sicsr','sicsr pune','symbiosis institute of computer studies and research','symbiosis computer studies pune'],
+   'sims-pune':['sims','sims pune','symbiosis institute of management studies','symbiosis management studies pune'],
+   'scit-pune':['scit','scit pune','symbiosis centre for information technology','symbiosis information technology pune'],
+   'ssmc-bangalore':['ssmc','ssmc bangalore','ssmc bengaluru','symbiosis school of media and communication bangalore'],
+   'asia-pacific-institute-management-new-delhi':['apim','apim delhi','asia pacific institute of management delhi','asia pacific institute of management new delhi','apim new delhi'],
+   'pumba-pune':['pumba','pumba pune','department of management sciences pune','pune university mba','pumba savitribai phule pune university'],
+   'vjim-hyderabad':['vjim','vjim hyderabad','vignana jyothi institute of management','vignana jyothi hyderabad'],
+   'xime-bangalore':['xime','xime bangalore','xime bengaluru','xavier institute of management and entrepreneurship','xavier institute of management and entrepreneurship bangalore'],
+   'ims-ghaziabad':['ims ghaziabad','ims ghaziabad mba','institute of management studies ghaziabad','ims ghaziabad delhi ncr'],
+   'ipe-hyderabad':['ipe','ipe hyderabad','institute of public enterprise hyderabad','institute of public enterprise'],
+   'ibs-hyderabad':['ibs hyderabad','icfai business school hyderabad','ibs hyderabad mba','icfai business school','ibs hyderabad campus'],
+   'sdmimd-mysore':['sdmimd','sdmimd mysore','sdm institute for management development','sdm institute mysore'],
+   'siescoms-navi-mumbai':['siescoms','siescoms navi mumbai','sies college of management studies','sies mumbai','sies school of business studies']
   };
   cms.filter(c=>c&&c.slug&&c.name).forEach(c=>{
    const overview=(c.pages||[]).find(p=>p&&p.type==='overview'&&p.status==='live');
