@@ -1,6 +1,6 @@
 {
   "source": "Authoritative live college directory registry",
-  "count": 102,
+  "count": 109,
   "colleges": [
     {
       "name": "Aligarh Muslim University",
@@ -8,7 +8,11 @@
       "aliases": [
         "aligarh muslim university",
         "aligarhmuslimuniversity",
-        "amu aligarh"
+        "amu aligarh",
+        "amualigarh",
+        "aligarh muslim university aligarh",
+        "aligarh aligarh muslim university",
+        "amu"
       ],
       "url": "https://collegedecoded.in/amu-aligarh",
       "live": true
@@ -29,7 +33,10 @@
       "aliases": [
         "amity university",
         "amity university noida",
-        "amityuniversity"
+        "amityuniversity",
+        "amityuniversitynoida",
+        "au noida",
+        "noida amity university"
       ],
       "url": "https://collegedecoded.in/amity-university-noida",
       "live": true
@@ -39,7 +46,8 @@
       "location": "",
       "aliases": [
         "amrita vishwa vidyapeetham",
-        "amritavishwavidyapeetham"
+        "amritavishwavidyapeetham",
+        "avv"
       ],
       "url": "https://collegedecoded.in/amrita-vishwa-vidyapeetham",
       "live": true
@@ -59,7 +67,13 @@
       "location": "",
       "aliases": [
         "asia pacific institute management new delhi",
-        "asiapacificinstituteofmanagementnewdelhi"
+        "asiapacificinstituteofmanagementnewdelhi",
+        "asia pacific institute of management new delhi",
+        "asiapacificinstitutemanagementnewdelhi",
+        "asia pacific institute of management new delhi delhi",
+        "apimnd delhi",
+        "delhi asia pacific institute of management new delhi",
+        "apimnd"
       ],
       "url": "https://collegedecoded.in/asia-pacific-institute-management-new-delhi",
       "live": true
@@ -70,7 +84,11 @@
       "aliases": [
         "babasheb bhimrao ambedkar university",
         "babashebbhimraoambedkaruniversity",
-        "bbau lucknow"
+        "bbau lucknow",
+        "bbaulucknow",
+        "babasheb bhimrao ambedkar university lucknow",
+        "lucknow babasheb bhimrao ambedkar university",
+        "bbau"
       ],
       "url": "https://collegedecoded.in/bbau-lucknow",
       "live": true
@@ -80,7 +98,8 @@
       "location": "",
       "aliases": [
         "banaras hindu university",
-        "banarashinduuniversity"
+        "banarashinduuniversity",
+        "bhu"
       ],
       "url": "https://collegedecoded.in/banaras-hindu-university",
       "live": true
@@ -92,7 +111,8 @@
         "bimtech",
         "birla institute management technology",
         "birla institute of management technology",
-        "birlainstituteofmanagementtechnology"
+        "birlainstituteofmanagementtechnology",
+        "birlainstitutemanagementtechnology"
       ],
       "url": "https://collegedecoded.in/birla-institute-management-technology",
       "live": true
@@ -103,7 +123,9 @@
       "aliases": [
         "birla institute of technology",
         "birlainstituteoftechnology",
-        "bit mesra"
+        "bit mesra",
+        "bitmesra",
+        "bit"
       ],
       "url": "https://collegedecoded.in/bit-mesra",
       "live": true
@@ -113,7 +135,8 @@
       "location": "",
       "aliases": [
         "bml munjal university",
-        "bmlmunjaluniversity"
+        "bmlmunjaluniversity",
+        "bmu"
       ],
       "url": "https://collegedecoded.in/bml-munjal-university",
       "live": true
@@ -123,7 +146,10 @@
       "location": "",
       "aliases": [
         "chandigarh university",
-        "chandigarhuniversity"
+        "chandigarhuniversity",
+        "chandigarh university chandigarh",
+        "cu chandigarh",
+        "chandigarh chandigarh university"
       ],
       "url": "https://collegedecoded.in/chandigarh-university",
       "live": true
@@ -155,7 +181,13 @@
       "aliases": [
         "cochin university of science and technology",
         "cochinuniversityofscienceandtechnology",
-        "cusat kochi"
+        "cusat kochi",
+        "cochin university of science  technology",
+        "cusatkochi",
+        "cochin university of science and technology kochi",
+        "cust kochi",
+        "kochi cochin university of science and technology",
+        "cust"
       ],
       "url": "https://collegedecoded.in/cusat-kochi",
       "live": true
@@ -168,7 +200,11 @@
         "faculty of management studies delhi",
         "fms",
         "fms delhi",
-        "fmsdelhi"
+        "fmsdelhi",
+        "fms delhi delhi",
+        "fd delhi",
+        "delhi fms delhi",
+        "fd"
       ],
       "url": "https://collegedecoded.in/fms-delhi",
       "live": true
@@ -179,7 +215,9 @@
       "aliases": [
         "fore school management",
         "fore school of management",
-        "foreschoolofmanagement"
+        "foreschoolofmanagement",
+        "foreschoolmanagement",
+        "fsm"
       ],
       "url": "https://collegedecoded.in/fore-school-management",
       "live": true
@@ -191,7 +229,8 @@
         "gim",
         "goa institute management",
         "goa institute of management",
-        "goainstituteofmanagement"
+        "goainstituteofmanagement",
+        "goainstitutemanagement"
       ],
       "url": "https://collegedecoded.in/goa-institute-management",
       "live": true
@@ -201,31 +240,46 @@
       "location": "",
       "aliases": [
         "graphic era university",
-        "graphicerauniversity"
+        "graphicerauniversity",
+        "geu"
       ],
       "url": "https://collegedecoded.in/graphic-era-university",
       "live": true
     },
     {
-      "name": "Great Lakes Institute of Management",
+      "name": "Great Lakes Institute of Management Chennai",
       "location": "",
       "aliases": [
         "glim chennai",
-        "great lakes",
-        "great lakes institute of management",
-        "greatlakesinstituteofmanagement"
+        "greatlakesinstituteofmanagement",
+        "great lakes chennai",
+        "great lakes institute of management chennai",
+        "glim",
+        "greatlakesinstituteofmanagementchennai",
+        "glimchennai",
+        "great lakes institute of management chennai chennai",
+        "glimc chennai",
+        "chennai great lakes institute of management chennai",
+        "glimc"
       ],
       "url": "https://collegedecoded.in/glim-chennai",
       "live": true
     },
     {
-      "name": "Great Lakes Institute of Management",
+      "name": "Great Lakes Institute of Management Gurgaon",
       "location": "",
       "aliases": [
-        "great lakes",
         "great lakes gurgaon",
-        "great lakes institute of management",
-        "greatlakesinstituteofmanagement"
+        "greatlakesinstituteofmanagement",
+        "great lakes institute of management gurgaon",
+        "great lakes gurugram",
+        "great lakes institute of management gurugram",
+        "greatlakesinstituteofmanagementgurgaon",
+        "greatlakesgurgaon",
+        "great lakes institute of management gurgaon gurgaon",
+        "glimg gurgaon",
+        "gurgaon great lakes institute of management gurgaon",
+        "glimg"
       ],
       "url": "https://collegedecoded.in/great-lakes-gurgaon",
       "live": true
@@ -236,7 +290,8 @@
       "aliases": [
         "ggsipu",
         "guru gobind singh indraprastha university",
-        "gurugobindsinghindraprasthauniversity"
+        "gurugobindsinghindraprasthauniversity",
+        "ggsiu"
       ],
       "url": "https://collegedecoded.in/ggsipu",
       "live": true
@@ -246,7 +301,10 @@
       "location": "",
       "aliases": [
         "ibs hyderabad",
-        "ibshyderabad"
+        "ibshyderabad",
+        "ibs hyderabad hyderabad",
+        "ih hyderabad",
+        "hyderabad ibs hyderabad"
       ],
       "url": "https://collegedecoded.in/ibs-hyderabad",
       "live": true
@@ -257,7 +315,12 @@
       "aliases": [
         "icfai foundation for higher education hyderabad",
         "icfai university hyderabad",
-        "icfaifoundationforhighereducationhyderabad"
+        "icfaifoundationforhighereducationhyderabad",
+        "icfaiuniversityhyderabad",
+        "icfai foundation for higher education hyderabad hyderabad",
+        "ifheh hyderabad",
+        "hyderabad icfai foundation for higher education hyderabad",
+        "ifheh"
       ],
       "url": "https://collegedecoded.in/icfai-university-hyderabad",
       "live": true
@@ -267,7 +330,11 @@
       "location": "",
       "aliases": [
         "imi bhubaneswar",
-        "imibhubaneswar"
+        "imibhubaneswar",
+        "imi bhubaneswar bhubaneswar",
+        "ib bhubaneswar",
+        "bhubaneswar imi bhubaneswar",
+        "ib"
       ],
       "url": "https://collegedecoded.in/imi-bhubaneswar",
       "live": true
@@ -277,7 +344,11 @@
       "location": "",
       "aliases": [
         "imi delhi",
-        "imidelhi"
+        "imidelhi",
+        "imi delhi delhi",
+        "id delhi",
+        "delhi imi delhi",
+        "id"
       ],
       "url": "https://collegedecoded.in/imi-delhi",
       "live": true
@@ -287,7 +358,11 @@
       "location": "",
       "aliases": [
         "imi kolkata",
-        "imikolkata"
+        "imikolkata",
+        "imi kolkata kolkata",
+        "ik kolkata",
+        "kolkata imi kolkata",
+        "ik"
       ],
       "url": "https://collegedecoded.in/imi-kolkata",
       "live": true
@@ -304,13 +379,18 @@
       "live": true
     },
     {
-      "name": "Indian Institute of Management",
+      "name": "Indian Institute of Management Nagpur",
       "location": "",
       "aliases": [
-        "iim",
         "iim nagpur",
-        "indian institute of management",
-        "indianinstituteofmanagement"
+        "iimn",
+        "iim nagpur iimn",
+        "indian institute of management nagpur",
+        "indianinstituteofmanagementnagpur",
+        "iimnagpur",
+        "indian institute of management nagpur nagpur",
+        "iimn nagpur",
+        "nagpur indian institute of management nagpur"
       ],
       "url": "https://collegedecoded.in/iim-nagpur",
       "live": true
@@ -321,7 +401,11 @@
       "aliases": [
         "iim ahmedabad",
         "indian institute of management ahmedabad",
-        "indianinstituteofmanagementahmedabad"
+        "indianinstituteofmanagementahmedabad",
+        "iimahmedabad",
+        "indian institute of management ahmedabad ahmedabad",
+        "iima ahmedabad",
+        "ahmedabad indian institute of management ahmedabad"
       ],
       "url": "https://collegedecoded.in/iim-ahmedabad",
       "live": true
@@ -332,7 +416,12 @@
       "aliases": [
         "iim bangalore",
         "indian institute of management bangalore",
-        "indianinstituteofmanagementbangalore"
+        "indianinstituteofmanagementbangalore",
+        "iimbangalore",
+        "indian institute of management bangalore bangalore",
+        "iimb bangalore",
+        "bangalore indian institute of management bangalore",
+        "iimb"
       ],
       "url": "https://collegedecoded.in/iim-bangalore",
       "live": true
@@ -344,7 +433,9 @@
         "iim bodh gaya",
         "iim bodhgaya",
         "indian institute of management bodh gaya",
-        "indianinstituteofmanagementbodhgaya"
+        "indianinstituteofmanagementbodhgaya",
+        "iimbodhgaya",
+        "iimbg"
       ],
       "url": "https://collegedecoded.in/iim-bodhgaya",
       "live": true
@@ -356,7 +447,9 @@
         "iim calcutta",
         "iim kolkata",
         "indian institute of management calcutta",
-        "indianinstituteofmanagementcalcutta"
+        "indianinstituteofmanagementcalcutta",
+        "iimcalcutta",
+        "iimc"
       ],
       "url": "https://collegedecoded.in/iim-calcutta",
       "live": true
@@ -367,7 +460,12 @@
       "aliases": [
         "iim indore",
         "indian institute of management indore",
-        "indianinstituteofmanagementindore"
+        "indianinstituteofmanagementindore",
+        "iimindore",
+        "indian institute of management indore indore",
+        "iimi indore",
+        "indore indian institute of management indore",
+        "iimi"
       ],
       "url": "https://collegedecoded.in/iim-indore",
       "live": true
@@ -379,7 +477,9 @@
         "iim jammu",
         "iim jammu iimj",
         "indian institute of management jammu iimj",
-        "indianinstituteofmanagementjammuiimj"
+        "indianinstituteofmanagementjammuiimj",
+        "iimjammu",
+        "iimji"
       ],
       "url": "https://collegedecoded.in/iim-jammu",
       "live": true
@@ -390,7 +490,9 @@
       "aliases": [
         "iim kashipur",
         "indian institute of management kashipur",
-        "indianinstituteofmanagementkashipur"
+        "indianinstituteofmanagementkashipur",
+        "iim kashi",
+        "iim kashipur iimk"
       ],
       "url": "https://collegedecoded.in/indian-institute-of-management-kashipur",
       "live": true
@@ -401,7 +503,8 @@
       "aliases": [
         "iim kozhikode",
         "indian institute of management kozhikode",
-        "indianinstituteofmanagementkozhikode"
+        "indianinstituteofmanagementkozhikode",
+        "iimkozhikode"
       ],
       "url": "https://collegedecoded.in/iim-kozhikode",
       "live": true
@@ -412,7 +515,12 @@
       "aliases": [
         "iim lucknow",
         "indian institute of management lucknow",
-        "indianinstituteofmanagementlucknow"
+        "indianinstituteofmanagementlucknow",
+        "iimlucknow",
+        "indian institute of management lucknow lucknow",
+        "iiml lucknow",
+        "lucknow indian institute of management lucknow",
+        "iiml"
       ],
       "url": "https://collegedecoded.in/iim-lucknow",
       "live": true
@@ -423,7 +531,8 @@
       "aliases": [
         "iim raipur",
         "indian institute of management raipur",
-        "indianinstituteofmanagementraipur"
+        "indianinstituteofmanagementraipur",
+        "iimraipur"
       ],
       "url": "https://collegedecoded.in/iim-raipur",
       "live": true
@@ -434,7 +543,11 @@
       "aliases": [
         "iim ranchi",
         "indian institute of management ranchi",
-        "indianinstituteofmanagementranchi"
+        "indianinstituteofmanagementranchi",
+        "iimranchi",
+        "indian institute of management ranchi ranchi",
+        "iimr ranchi",
+        "ranchi indian institute of management ranchi"
       ],
       "url": "https://collegedecoded.in/iim-ranchi",
       "live": true
@@ -445,7 +558,11 @@
       "aliases": [
         "iim rohtak",
         "indian institute of management rohtak",
-        "indianinstituteofmanagementrohtak"
+        "indianinstituteofmanagementrohtak",
+        "iimrohtak",
+        "indian institute of management rohtak rohtak",
+        "iimr rohtak",
+        "rohtak indian institute of management rohtak"
       ],
       "url": "https://collegedecoded.in/iim-rohtak",
       "live": true
@@ -456,7 +573,8 @@
       "aliases": [
         "iim sambalpur",
         "indian institute of management sambalpur",
-        "indianinstituteofmanagementsambalpur"
+        "indianinstituteofmanagementsambalpur",
+        "iimsambalpur"
       ],
       "url": "https://collegedecoded.in/iim-sambalpur",
       "live": true
@@ -467,7 +585,8 @@
       "aliases": [
         "iim shillong",
         "indian institute of management shillong",
-        "indianinstituteofmanagementshillong"
+        "indianinstituteofmanagementshillong",
+        "iimshillong"
       ],
       "url": "https://collegedecoded.in/iim-shillong",
       "live": true
@@ -478,7 +597,8 @@
       "aliases": [
         "iim sirmaur",
         "indian institute of management sirmaur",
-        "indianinstituteofmanagementsirmaur"
+        "indianinstituteofmanagementsirmaur",
+        "iimsirmaur"
       ],
       "url": "https://collegedecoded.in/iim-sirmaur",
       "live": true
@@ -490,7 +610,12 @@
         "iim tiruchirappalli",
         "iim trichy",
         "indian institute of management tiruchirappalli",
-        "indianinstituteofmanagementtiruchirappalli"
+        "indianinstituteofmanagementtiruchirappalli",
+        "iimtrichy",
+        "indian institute of management tiruchirappalli trichy",
+        "iimt trichy",
+        "trichy indian institute of management tiruchirappalli",
+        "iimt"
       ],
       "url": "https://collegedecoded.in/iim-trichy",
       "live": true
@@ -501,7 +626,12 @@
       "aliases": [
         "iim udaipur",
         "indian institute of management udaipur",
-        "indianinstituteofmanagementudaipur"
+        "indianinstituteofmanagementudaipur",
+        "iimudaipur",
+        "indian institute of management udaipur udaipur",
+        "iimu udaipur",
+        "udaipur indian institute of management udaipur",
+        "iimu"
       ],
       "url": "https://collegedecoded.in/iim-udaipur",
       "live": true
@@ -512,7 +642,11 @@
       "aliases": [
         "iim amritsar",
         "indian institute of management amritsar",
-        "indianinstituteofmanagementamritsar"
+        "indianinstituteofmanagementamritsar",
+        "iimamritsar",
+        "indian institute of management amritsar amritsar",
+        "iima amritsar",
+        "amritsar indian institute of management amritsar"
       ],
       "url": "https://collegedecoded.in/iim-amritsar",
       "live": true
@@ -523,7 +657,12 @@
       "aliases": [
         "iim mumbai",
         "indian institute of management mumbai",
-        "indianinstituteofmanagementmumbai"
+        "indianinstituteofmanagementmumbai",
+        "iimmumbai",
+        "indian institute of management mumbai mumbai",
+        "iimm mumbai",
+        "mumbai indian institute of management mumbai",
+        "iimm"
       ],
       "url": "https://collegedecoded.in/iim-mumbai",
       "live": true
@@ -535,7 +674,9 @@
         "iit indian school of mines",
         "iit ism dhanbad",
         "indian institute of technology indian school of mines",
-        "indianinstituteoftechnologyindianschoolofmines"
+        "indianinstituteoftechnologyindianschoolofmines",
+        "iitismdhanbad",
+        "iitism"
       ],
       "url": "https://collegedecoded.in/iit-ism-dhanbad",
       "live": true
@@ -546,7 +687,9 @@
       "aliases": [
         "iit bombay",
         "indian institute of technology bombay",
-        "indianinstituteoftechnologybombay"
+        "indianinstituteoftechnologybombay",
+        "iitbombay",
+        "iitb"
       ],
       "url": "https://collegedecoded.in/iit-bombay",
       "live": true
@@ -558,7 +701,12 @@
         "iit delhi",
         "iit delhi dms",
         "indian institute of technology delhi",
-        "indianinstituteoftechnologydelhi"
+        "indianinstituteoftechnologydelhi",
+        "iitdelhidms",
+        "indian institute of technology delhi delhi",
+        "iitd delhi",
+        "delhi indian institute of technology delhi",
+        "iitd"
       ],
       "url": "https://collegedecoded.in/iit-delhi-dms",
       "live": true
@@ -568,7 +716,12 @@
       "location": "",
       "aliases": [
         "iit kanpur management sciences m tech",
-        "indianinstituteoftechnologykanpur"
+        "indianinstituteoftechnologykanpur",
+        "indian institute of technology kanpur",
+        "iitkanpurmanagementsciencesmtech",
+        "indian institute of technology kanpur kanpur",
+        "iitk kanpur",
+        "kanpur indian institute of technology kanpur"
       ],
       "url": "https://collegedecoded.in/iit-kanpur-management-sciences-m-tech",
       "live": true
@@ -579,7 +732,8 @@
       "aliases": [
         "iit kharagpur",
         "indian institute of technology kharagpur",
-        "indianinstituteoftechnologykharagpur"
+        "indianinstituteoftechnologykharagpur",
+        "iitkharagpur"
       ],
       "url": "https://collegedecoded.in/iit-kharagpur",
       "live": true
@@ -590,21 +744,28 @@
       "aliases": [
         "iit madras",
         "indian institute of technology madras",
-        "indianinstituteoftechnologymadras"
+        "indianinstituteoftechnologymadras",
+        "iitmadras",
+        "iitm"
       ],
       "url": "https://collegedecoded.in/iit-madras",
       "live": true
     },
     {
       "name": "Indian Institute of Technology Roorkee",
-      "location": "",
+      "location": "Roorkee, Uttarakhand",
       "aliases": [
         "iit roorkee",
         "indian institute of technology roorkee",
-        "indianinstituteoftechnologyroorkee"
+        "indianinstituteoftechnologyroorkee",
+        "iitr",
+        "iit roorkee mba",
+        "doms iit roorkee",
+        "iitroorkee"
       ],
       "url": "https://collegedecoded.in/iit-roorkee",
-      "live": true
+      "live": true,
+      "source": "portal-overview-page"
     },
     {
       "name": "Institute of Management Technology, Nagpur",
@@ -614,7 +775,12 @@
         "imt nagpur",
         "institute of management technology",
         "institute of management technology nagpur",
-        "instituteofmanagementtechnologynagpur"
+        "instituteofmanagementtechnologynagpur",
+        "imtnagpur",
+        "institute of management technology nagpur nagpur",
+        "imtn nagpur",
+        "nagpur institute of management technology nagpur",
+        "imtn"
       ],
       "url": "https://collegedecoded.in/imt-nagpur",
       "live": true
@@ -625,7 +791,12 @@
       "aliases": [
         "institute of rural management anand",
         "institute rural management anand",
-        "instituteofruralmanagementanand"
+        "instituteofruralmanagementanand",
+        "instituteruralmanagementanand",
+        "institute of rural management anand anand",
+        "irma anand",
+        "anand institute of rural management anand",
+        "irma"
       ],
       "url": "https://collegedecoded.in/institute-rural-management-anand",
       "live": true
@@ -635,7 +806,10 @@
       "location": "",
       "aliases": [
         "ipe hyderabad",
-        "ipehyderabad"
+        "ipehyderabad",
+        "ipe hyderabad hyderabad",
+        "ih hyderabad",
+        "hyderabad ipe hyderabad"
       ],
       "url": "https://collegedecoded.in/ipe-hyderabad",
       "live": true
@@ -647,7 +821,8 @@
         "jagan institute of management studies",
         "jaganinstituteofmanagementstudies",
         "jims",
-        "jims rohini"
+        "jims rohini",
+        "jimsrohini"
       ],
       "url": "https://collegedecoded.in/jims-rohini",
       "live": true
@@ -658,7 +833,9 @@
       "aliases": [
         "jain university",
         "jain university bangalore",
-        "jainuniversitybangalore"
+        "jainuniversitybangalore",
+        "jainuniversity",
+        "jub"
       ],
       "url": "https://collegedecoded.in/jain-university",
       "live": true
@@ -669,7 +846,12 @@
       "aliases": [
         "jaipuria institute of management",
         "jaipuria noida",
-        "jaipuriainstituteofmanagement"
+        "jaipuriainstituteofmanagement",
+        "jaipurianoida",
+        "jaipuria institute of management noida",
+        "jim noida",
+        "noida jaipuria institute of management",
+        "jim"
       ],
       "url": "https://collegedecoded.in/jaipuria-noida",
       "live": true
@@ -679,7 +861,11 @@
       "location": "",
       "aliases": [
         "jaipuria institute of management lucknow",
-        "jaipuriainstituteofmanagementlucknow"
+        "jaipuriainstituteofmanagementlucknow",
+        "jaipuria institute of management lucknow lucknow",
+        "jiml lucknow",
+        "lucknow jaipuria institute of management lucknow",
+        "jiml"
       ],
       "url": "https://collegedecoded.in/jaipuria-institute-of-management-lucknow",
       "live": true
@@ -689,7 +875,8 @@
       "location": "",
       "aliases": [
         "jamia hamdard",
-        "jamiahamdard"
+        "jamiahamdard",
+        "jh"
       ],
       "url": "https://collegedecoded.in/jamia-hamdard",
       "live": true
@@ -699,7 +886,23 @@
       "location": "",
       "aliases": [
         "jamia millia islamia",
-        "jamiamilliaislamia"
+        "jamiamilliaislamia",
+        "jamia islamia university",
+        "jamia millia",
+        "jamia millia islamia university",
+        "jmi",
+        "jamia",
+        "jamia islamia",
+        "jamia millia university delhi",
+        "jmi ac in",
+        "jamia millia islamia delhi",
+        "jamia millia islamia new delhi",
+        "jmi delhi",
+        "jmi new delhi",
+        "jamia university",
+        "jamia delhi",
+        "jamia new delhi",
+        "jamia university delhi"
       ],
       "url": "https://collegedecoded.in/jamia-millia-islamia",
       "live": true
@@ -711,7 +914,8 @@
         "k j somaiya institute of management",
         "kj somaiya",
         "kj somaiya institute of management",
-        "kjsomaiyainstituteofmanagement"
+        "kjsomaiyainstituteofmanagement",
+        "kjsim"
       ],
       "url": "https://collegedecoded.in/kj-somaiya-institute-of-management",
       "live": true
@@ -723,7 +927,10 @@
         "kalinga institute of industrial technology",
         "kalingainstituteofindustrialtechnology",
         "kiit",
-        "kiit bhubaneswar"
+        "kiit bhubaneswar",
+        "kiitbhubaneswar",
+        "kalinga institute of industrial technology bhubaneswar",
+        "bhubaneswar kalinga institute of industrial technology"
       ],
       "url": "https://collegedecoded.in/kiit-bhubaneswar",
       "live": true
@@ -734,7 +941,8 @@
       "aliases": [
         "kl university",
         "koneru lakshmaiah education foundation university k l college of engineering",
-        "konerulakshmaiaheducationfoundationuniversityklcollegeofengineering"
+        "konerulakshmaiaheducationfoundationuniversityklcollegeofengineering",
+        "kluniversity"
       ],
       "url": "https://collegedecoded.in/kl-university",
       "live": true
@@ -756,7 +964,9 @@
       "aliases": [
         "loyola institute business administration",
         "loyola institute of business administration",
-        "loyolainstituteofbusinessadministration"
+        "loyolainstituteofbusinessadministration",
+        "loyolainstitutebusinessadministration",
+        "liba"
       ],
       "url": "https://collegedecoded.in/loyola-institute-business-administration",
       "live": true
@@ -768,7 +978,10 @@
         "management development institute",
         "managementdevelopmentinstitute",
         "mdi",
-        "mdi gurugram"
+        "mdi gurugram",
+        "mdigurugram",
+        "management development institute gurugram",
+        "gurugram management development institute"
       ],
       "url": "https://collegedecoded.in/mdi-gurugram",
       "live": true
@@ -779,7 +992,11 @@
       "aliases": [
         "manipal university jaipur",
         "manipaluniversityjaipur",
-        "muj jaipur"
+        "muj jaipur",
+        "mujjaipur",
+        "manipal university jaipur jaipur",
+        "jaipur manipal university jaipur",
+        "muj"
       ],
       "url": "https://collegedecoded.in/muj-jaipur",
       "live": true
@@ -799,7 +1016,16 @@
       "aliases": [
         "department management studies nit trichy",
         "national institute of technology tiruchirappalli",
-        "nationalinstituteoftechnologytiruchirappalli"
+        "nationalinstituteoftechnologytiruchirappalli",
+        "doms nit trichy",
+        "dms nit trichy",
+        "department of management studies nit trichy",
+        "nit trichy mba",
+        "departmentmanagementstudiesnittrichy",
+        "national institute of technology tiruchirappalli trichy",
+        "nitt trichy",
+        "trichy national institute of technology tiruchirappalli",
+        "nitt"
       ],
       "url": "https://collegedecoded.in/department-management-studies-nit-trichy",
       "live": true
@@ -810,7 +1036,11 @@
       "aliases": [
         "ndim delhi",
         "new delhi institute of management",
-        "newdelhiinstituteofmanagement"
+        "newdelhiinstituteofmanagement",
+        "ndimdelhi",
+        "new delhi institute of management delhi",
+        "delhi new delhi institute of management",
+        "ndim"
       ],
       "url": "https://collegedecoded.in/ndim-delhi",
       "live": true
@@ -820,7 +1050,8 @@
       "location": "",
       "aliases": [
         "nirma university",
-        "nirmauniversity"
+        "nirmauniversity",
+        "nu"
       ],
       "url": "https://collegedecoded.in/nirma-university",
       "live": true
@@ -841,7 +1072,8 @@
       "location": "",
       "aliases": [
         "panjab university",
-        "panjabuniversity"
+        "panjabuniversity",
+        "pu"
       ],
       "url": "https://collegedecoded.in/panjab-university",
       "live": true
@@ -854,7 +1086,12 @@
         "prinlnwelingkarinstituteofmanagementdevelopmentandresearchpgdm",
         "welingkar",
         "welingkar mumbai",
-        "weschool"
+        "weschool",
+        "prin l n welingkar institute of management development  research pgdm",
+        "welingkarmumbai",
+        "prin l n welingkar institute of management development and research pgdm mumbai",
+        "plnwimdrp mumbai",
+        "mumbai prin l n welingkar institute of management development and research pgdm"
       ],
       "url": "https://collegedecoded.in/welingkar-mumbai",
       "live": true
@@ -864,7 +1101,10 @@
       "location": "",
       "aliases": [
         "pumba",
-        "pumba pune"
+        "pumba pune",
+        "pumbapune",
+        "p pune",
+        "pune pumba"
       ],
       "url": "https://collegedecoded.in/pumba-pune",
       "live": true
@@ -874,7 +1114,8 @@
       "location": "",
       "aliases": [
         "rajagiri business school",
-        "rajagiribusinessschool"
+        "rajagiribusinessschool",
+        "rbs"
       ],
       "url": "https://collegedecoded.in/rajagiri-business-school",
       "live": true
@@ -885,7 +1126,8 @@
       "aliases": [
         "s p jain institute of management and research",
         "spjaininstituteofmanagementandresearch",
-        "spjimr"
+        "spjimr",
+        "s p jain institute of management  research"
       ],
       "url": "https://collegedecoded.in/spjimr",
       "live": true
@@ -896,7 +1138,10 @@
       "aliases": [
         "s r m institute of science and technology",
         "srm institute science technology",
-        "srminstituteofscienceandtechnology"
+        "srminstituteofscienceandtechnology",
+        "s r m institute of science  technology",
+        "srminstitutesciencetechnology",
+        "srmist"
       ],
       "url": "https://collegedecoded.in/srm-institute-science-technology",
       "live": true
@@ -906,7 +1151,10 @@
       "location": "",
       "aliases": [
         "scit pune",
-        "scitpune"
+        "scitpune",
+        "scit pune pune",
+        "sp pune",
+        "pune scit pune"
       ],
       "url": "https://collegedecoded.in/scit-pune",
       "live": true
@@ -916,7 +1164,10 @@
       "location": "",
       "aliases": [
         "scmhrd pune",
-        "scmhrdpune"
+        "scmhrdpune",
+        "scmhrd pune pune",
+        "sp pune",
+        "pune scmhrd pune"
       ],
       "url": "https://collegedecoded.in/scmhrd-pune",
       "live": true
@@ -926,7 +1177,11 @@
       "location": "",
       "aliases": [
         "sdmimd mysore",
-        "sdmimdmysore"
+        "sdmimdmysore",
+        "sdmimd mysore mysore",
+        "sm mysore",
+        "mysore sdmimd mysore",
+        "sm"
       ],
       "url": "https://collegedecoded.in/sdmimd-mysore",
       "live": true
@@ -936,7 +1191,11 @@
       "location": "",
       "aliases": [
         "sibm nagpur",
-        "sibmnagpur"
+        "sibmnagpur",
+        "sibm",
+        "sibm nagpur nagpur",
+        "sn nagpur",
+        "nagpur sibm nagpur"
       ],
       "url": "https://collegedecoded.in/sibm-nagpur",
       "live": true
@@ -946,7 +1205,10 @@
       "location": "",
       "aliases": [
         "sicsr pune",
-        "sicsrpune"
+        "sicsrpune",
+        "sicsr pune pune",
+        "sp pune",
+        "pune sicsr pune"
       ],
       "url": "https://collegedecoded.in/sicsr-pune",
       "live": true
@@ -956,7 +1218,10 @@
       "location": "",
       "aliases": [
         "siib pune",
-        "siibpune"
+        "siibpune",
+        "siib pune pune",
+        "sp pune",
+        "pune siib pune"
       ],
       "url": "https://collegedecoded.in/siib-pune",
       "live": true
@@ -967,7 +1232,12 @@
       "aliases": [
         "siksha o anusandhan",
         "sikshaoanusandhan",
-        "soa university bhubaneswar"
+        "soa university bhubaneswar",
+        "soauniversitybhubaneswar",
+        "siksha o anusandhan bhubaneswar",
+        "soa bhubaneswar",
+        "bhubaneswar siksha o anusandhan",
+        "soa"
       ],
       "url": "https://collegedecoded.in/soa-university-bhubaneswar",
       "live": true
@@ -977,7 +1247,10 @@
       "location": "",
       "aliases": [
         "sims pune",
-        "simspune"
+        "simspune",
+        "sims pune pune",
+        "sp pune",
+        "pune sims pune"
       ],
       "url": "https://collegedecoded.in/sims-pune",
       "live": true
@@ -997,7 +1270,10 @@
       "location": "",
       "aliases": [
         "sitm pune",
-        "sitmpune"
+        "sitmpune",
+        "sitm pune pune",
+        "sp pune",
+        "pune sitm pune"
       ],
       "url": "https://collegedecoded.in/sitm-pune",
       "live": true
@@ -1007,7 +1283,10 @@
       "location": "",
       "aliases": [
         "ssmc bangalore",
-        "ssmcbangalore"
+        "ssmcbangalore",
+        "ssmc bangalore bangalore",
+        "sb bangalore",
+        "bangalore ssmc bangalore"
       ],
       "url": "https://collegedecoded.in/ssmc-bangalore",
       "live": true
@@ -1028,10 +1307,13 @@
       "name": "Symbiosis Institute of Business Management",
       "location": "",
       "aliases": [
-        "sibm",
         "sibm pune",
         "symbiosis institute of business management",
-        "symbiosisinstituteofbusinessmanagement"
+        "symbiosisinstituteofbusinessmanagement",
+        "sibm",
+        "sibmpune",
+        "symbiosis institute of business management pune",
+        "pune symbiosis institute of business management"
       ],
       "url": "https://collegedecoded.in/sibm-pune",
       "live": true
@@ -1042,7 +1324,9 @@
       "aliases": [
         "t a pai management institute manipal",
         "tapaimanagementinstitutemanipal",
-        "tapmi manipal"
+        "tapmi manipal",
+        "tapmimanipal",
+        "tpmim"
       ],
       "url": "https://collegedecoded.in/tapmi-manipal",
       "live": true
@@ -1053,7 +1337,9 @@
       "aliases": [
         "thapar institute of engineering and technology deemed to be university",
         "thapar institute of engineering technology",
-        "thaparinstituteofengineeringandtechnologydeemedtobeuniversity"
+        "thaparinstituteofengineeringandtechnologydeemedtobeuniversity",
+        "thapar institute of engineering  technology deemed to be university",
+        "thaparinstituteofengineeringtechnology"
       ],
       "url": "https://collegedecoded.in/thapar-institute-of-engineering-technology",
       "live": true
@@ -1064,7 +1350,9 @@
       "aliases": [
         "thiagarajar school of management",
         "thiagarajarschoolofmanagement",
-        "tsm madurai"
+        "tsm madurai",
+        "tsmmadurai",
+        "tsm"
       ],
       "url": "https://collegedecoded.in/tsm-madurai",
       "live": true
@@ -1074,7 +1362,10 @@
       "location": "",
       "aliases": [
         "upes",
-        "upes dehradun"
+        "upes dehradun",
+        "upesdehradun",
+        "u dehradun",
+        "dehradun upes"
       ],
       "url": "https://collegedecoded.in/upes-dehradun",
       "live": true
@@ -1085,7 +1376,11 @@
       "aliases": [
         "xim university",
         "xim university bhubaneswar",
-        "ximuniversity"
+        "ximuniversity",
+        "ximuniversitybhubaneswar",
+        "xu bhubaneswar",
+        "bhubaneswar xim university",
+        "xu"
       ],
       "url": "https://collegedecoded.in/xim-university-bhubaneswar",
       "live": true
@@ -1095,7 +1390,11 @@
       "location": "",
       "aliases": [
         "xime bangalore",
-        "ximebangalore"
+        "ximebangalore",
+        "xime bangalore bangalore",
+        "xb bangalore",
+        "bangalore xime bangalore",
+        "xb"
       ],
       "url": "https://collegedecoded.in/xime-bangalore",
       "live": true
@@ -1106,10 +1405,144 @@
       "aliases": [
         "xlri jamshedpur",
         "xlri xavier school of management",
-        "xlrixavierschoolofmanagement"
+        "xlrixavierschoolofmanagement",
+        "xlrijamshedpur",
+        "xxsm"
       ],
       "url": "https://collegedecoded.in/xlri-jamshedpur",
       "live": true
+    },
+    {
+      "name": "Amity University Kolkata",
+      "location": "Kolkata, West Bengal",
+      "aliases": [
+        "amity university kolkata",
+        "amity kolkata",
+        "amity kolkata campus",
+        "amity university kolkata campus",
+        "amity kolkata mba",
+        "amity kolkata btech",
+        "au kolkata",
+        "amityuniversitykolkata",
+        "amity university kolkata kolkata",
+        "auk kolkata",
+        "kolkata amity university kolkata",
+        "auk"
+      ],
+      "url": "https://collegedecoded.in/amity-university-kolkata",
+      "live": true,
+      "source": "portal-overview-page"
+    },
+    {
+      "name": "ABV-IIITM Gwalior",
+      "location": "Gwalior, Madhya Pradesh",
+      "aliases": [
+        "abv iiitm gwalior",
+        "abv-iiitm gwalior",
+        "abv iiitm",
+        "atal bihari vajpayee indian institute of information technology and management",
+        "atal bihari vajpayee iiitm",
+        "iiitm gwalior",
+        "abviiitmgwalior",
+        "aig"
+      ],
+      "url": "https://collegedecoded.in/abv-iiitm-gwalior",
+      "live": true,
+      "source": "portal-overview-page"
+    },
+    {
+      "name": "Bharathidasan Institute of Management Trichy",
+      "location": "Tiruchirappalli, Tamil Nadu",
+      "aliases": [
+        "bharathidasan institute of management",
+        "bharathidasan institute of management trichy",
+        "bim trichy",
+        "bim trichy mba",
+        "bimt trichy",
+        "bharathidasaninstituteofmanagementtrichy",
+        "bimtrichy",
+        "bharathidasan institute of management trichy trichy",
+        "trichy bharathidasan institute of management trichy"
+      ],
+      "url": "https://collegedecoded.in/bim-trichy",
+      "live": true,
+      "source": "portal-overview-page"
+    },
+    {
+      "name": "Institute of Management Technology Ghaziabad",
+      "location": "Ghaziabad, Uttar Pradesh",
+      "aliases": [
+        "imt ghaziabad",
+        "imt g",
+        "institute of management technology ghaziabad",
+        "imt ghaziabad mba",
+        "instituteofmanagementtechnologyghaziabad",
+        "imtghaziabad",
+        "institute of management technology ghaziabad ghaziabad",
+        "imtg ghaziabad",
+        "ghaziabad institute of management technology ghaziabad",
+        "imtg"
+      ],
+      "url": "https://collegedecoded.in/imt-ghaziabad",
+      "live": true,
+      "source": "portal-overview-page"
+    },
+    {
+      "name": "National Institute of Agricultural Extension Management",
+      "location": "Hyderabad, Telangana",
+      "aliases": [
+        "manage hyderabad",
+        "manage",
+        "national institute of agricultural extension management",
+        "niam hyderabad",
+        "nationalinstituteofagriculturalextensionmanagement",
+        "managehyderabad",
+        "national institute of agricultural extension management hyderabad",
+        "niaem hyderabad",
+        "hyderabad national institute of agricultural extension management",
+        "niaem"
+      ],
+      "url": "https://collegedecoded.in/manage-hyderabad",
+      "live": true,
+      "source": "portal-overview-page"
+    },
+    {
+      "name": "Indian Institute of Management Visakhapatnam",
+      "location": "Visakhapatnam, Andhra Pradesh",
+      "aliases": [
+        "iim visakhapatnam",
+        "iim vizag",
+        "iimv",
+        "indian institute of management visakhapatnam",
+        "indian institute of management vizag",
+        "indianinstituteofmanagementvisakhapatnam",
+        "iimvisakhapatnam",
+        "indian institute of management visakhapatnam visakhapatnam",
+        "iimv visakhapatnam",
+        "visakhapatnam indian institute of management visakhapatnam"
+      ],
+      "url": "https://collegedecoded.in/iim-visakhapatnam",
+      "live": true,
+      "source": "portal-overview-page"
+    },
+    {
+      "name": "SIBM Bengaluru",
+      "location": "Bengaluru, Karnataka",
+      "aliases": [
+        "sibm bengaluru",
+        "sibm bangalore",
+        "symbiosis institute of business management bengaluru",
+        "symbiosis institute of business management bangalore",
+        "sibm b",
+        "sibm",
+        "sibmbengaluru",
+        "sibm bengaluru bengaluru",
+        "sb bengaluru",
+        "bengaluru sibm bengaluru"
+      ],
+      "url": "https://collegedecoded.in/sibm-bengaluru",
+      "live": true,
+      "source": "portal-overview-page"
     }
   ]
 }
