@@ -7,68 +7,143 @@
   const loginButton = document.getElementById("login-button");
   const logoutButton = document.getElementById("logout-button");
   const endpoint = "/api/seo-agent/session";
+  const crawlEndpoint = "/api/seo-agent/crawl";
+  const runButton = document.getElementById("run-crawl");
+  const downloadButton = document.getElementById("download-report");
+  const crawlStatus = document.getElementById("crawl-status");
+  const progressWrap = document.getElementById("crawl-progress-wrap");
+  const progress = document.getElementById("crawl-progress");
+  const progressLabel = document.getElementById("crawl-progress-label");
+  const resultsPanel = document.getElementById("crawl-results");
+  const rows = document.getElementById("crawl-rows");
+  let latestReport = null;
 
   async function request(action, value) {
     const response = await fetch(endpoint, {
       method: action === "status" ? "GET" : "POST",
       credentials: "same-origin",
       headers: action === "status" ? {} : { "Content-Type": "application/json" },
-      body: action === "status" ? undefined : JSON.stringify(
-        action === "login" ? { action, password: value } : { action }
-      )
+      body: action === "status" ? undefined : JSON.stringify(action === "login" ? { action, password: value } : { action })
     });
     let data = {};
     try { data = await response.json(); } catch (_) {}
     if (!response.ok) throw new Error(data.error || "Request failed. Please try again.");
     return data;
   }
-
+  async function crawlRequest(payload) {
+    const response = await fetch(crawlEndpoint, {
+      method: "POST", credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    let data = {};
+    try { data = await response.json(); } catch (_) {}
+    if (!response.ok) throw new Error(data.error || "Crawler request failed (" + response.status + ").");
+    return data;
+  }
   function show(authenticated) {
     loginPanel.hidden = authenticated;
     workspace.hidden = !authenticated;
     if (!authenticated) password.focus();
   }
-
-  async function initialise() {
+  function escapeHtml(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+  }
+  function renderReport(report) {
+    const allIssues = report.results.flatMap(page => (page.issues || []).map(issue => Object.assign({ url: page.url }, issue)));
+    document.getElementById("latest-crawl").textContent = "Complete";
+    document.getElementById("crawl-time").textContent = new Date(report.completedAt).toLocaleString();
+    document.getElementById("open-issues").textContent = String(allIssues.length);
+    document.getElementById("issue-summary").textContent = "Across " + report.results.length + " inspected pages";
+    document.getElementById("discovered-pages").textContent = String(report.totalDiscovered);
+    document.getElementById("crawl-summary").innerHTML =
+      "<span><strong>" + report.totalDiscovered + "</strong> discovered</span>" +
+      "<span><strong>" + report.results.length + "</strong> inspected</span>" +
+      "<span><strong>" + allIssues.length + "</strong> findings</span>" +
+      "<span><strong>" + report.results.filter(x => x.status >= 400 || x.status === 0).length + "</strong> fetch/HTTP errors</span>";
+    rows.innerHTML = report.results.map(page => {
+      const issueCount = (page.issues || []).length;
+      return "<tr><td><a href='" + escapeHtml(page.url) + "' target='_blank' rel='noopener noreferrer'>" + escapeHtml(new URL(page.url).pathname || "/") + "</a></td>" +
+        "<td>" + escapeHtml(page.status || "—") + "</td><td>" + escapeHtml(page.title || page.error || "—") + "</td>" +
+        "<td>" + escapeHtml(page.canonical ? new URL(page.canonical, page.url).pathname : "Missing") + "</td><td>" + issueCount + "</td></tr>";
+    }).join("");
+    resultsPanel.hidden = false;
+    downloadButton.disabled = false;
+  }
+  async function runCrawl() {
+    runButton.disabled = true;
+    downloadButton.disabled = true;
+    latestReport = null;
+    resultsPanel.hidden = true;
+    progressWrap.hidden = false;
+    progress.style.width = "0%";
+    crawlStatus.textContent = "Discovering URLs from robots.txt, XML sitemaps and homepage links…";
     try {
-      const state = await request("status");
-      show(state.authenticated === true);
-    } catch (_) {
-      show(false);
-      error.textContent = "Admin access is temporarily unavailable. Please try again later.";
+      const discovery = await crawlRequest({ action: "discover" });
+      const candidates = discovery.urls.filter(x => x.robotsAllowed !== false);
+      const inspectLimit = Math.min(candidates.length, 100);
+      const selected = candidates.slice(0, inspectLimit);
+      const inspected = [];
+      const batchSize = 10;
+      for (let i = 0; i < selected.length; i += batchSize) {
+        const batch = selected.slice(i, i + batchSize);
+        crawlStatus.textContent = "Inspecting pages " + (i + 1) + "–" + (i + batch.length) + " of " + inspectLimit + "…";
+        const result = await crawlRequest({ action: "inspect", urls: batch });
+        inspected.push(...result.results);
+        const done = inspected.length;
+        const percent = inspectLimit ? Math.round(done / inspectLimit * 100) : 100;
+        progress.style.width = percent + "%";
+        progressLabel.textContent = done + " / " + inspectLimit + " pages inspected";
+      }
+      latestReport = {
+        site: "https://collegedecoded.in",
+        startedAt: new Date().toISOString(),
+        completedAt: new Date().toISOString(),
+        totalDiscovered: discovery.totalDiscovered,
+        truncated: discovery.truncated,
+        sourceCounts: discovery.sourceCounts,
+        discoveredUrls: discovery.urls,
+        inspectedCount: inspected.length,
+        inspectionLimit: 100,
+        results: inspected
+      };
+      renderReport(latestReport);
+      crawlStatus.textContent = "Audit complete. " + discovery.totalDiscovered + " URLs discovered; " + inspected.length + " pages inspected. Download the JSON report to retain the findings.";
+    } catch (err) {
+      crawlStatus.textContent = "Crawler stopped: " + err.message;
+    } finally {
+      runButton.disabled = false;
     }
   }
-
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    error.textContent = "";
-    loginButton.disabled = true;
-    loginButton.textContent = "Verifying…";
+  function downloadReport() {
+    if (!latestReport) return;
+    const blob = new Blob([JSON.stringify(latestReport, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "collegedecoded-seo-crawl-" + new Date().toISOString().slice(0, 10) + ".json";
+    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  }
+  form.addEventListener("submit", async event => {
+    event.preventDefault(); error.textContent = ""; loginButton.disabled = true; loginButton.textContent = "Verifying…";
     try {
       const result = await request("login", password.value);
       if (!result.authenticated) throw new Error("Sign-in could not be verified.");
-      password.value = "";
-      show(true);
-    } catch (err) {
-      error.textContent = err.message;
-      password.select();
-    } finally {
-      loginButton.disabled = false;
-      loginButton.textContent = "Sign in securely";
-    }
+      password.value = ""; show(true);
+    } catch (err) { error.textContent = err.message; password.select(); }
+    finally { loginButton.disabled = false; loginButton.textContent = "Sign in securely"; }
   });
-
   logoutButton.addEventListener("click", async () => {
     logoutButton.disabled = true;
-    try {
-      await request("logout");
-      show(false);
-    } catch (_) {
-      window.location.reload();
-    } finally {
-      logoutButton.disabled = false;
-    }
+    try { await request("logout"); show(false); }
+    catch (_) { window.location.reload(); }
+    finally { logoutButton.disabled = false; }
   });
-
+  runButton.addEventListener("click", runCrawl);
+  downloadButton.addEventListener("click", downloadReport);
+  async function initialise() {
+    try { const state = await request("status"); show(state.authenticated === true); }
+    catch (_) { show(false); error.textContent = "Admin access is temporarily unavailable. Please sign in again."; }
+  }
   initialise();
 })();
