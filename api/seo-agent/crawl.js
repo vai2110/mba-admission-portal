@@ -145,10 +145,17 @@ async function discover() {
   return { urls, totalDiscovered: discovered.size, truncated: discovered.size > MAX_DISCOVERED, sourceCounts };
 }
 function getMeta(html, name) {
-  const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const m = html.match(new RegExp('<meta\\b(?=[^>]*(?:name|property)=["\\']' + escaped + '["\\'])[^>]*content=["\\']([^"\\']*)["\\'][^>]*>', "i")) ||
-    html.match(new RegExp('<meta\\b[^>]*content=["\\']([^"\\']*)["\\'][^>]*(?:name|property)=["\\']' + escaped + '["\\']', "i"));
-  return m ? m[1].replace(/&amp;/g, "&").trim() : "";
+  const tags = html.match(/<meta\\b[^>]*>/gi) || [];
+  for (const tag of tags) {
+    const attrs = {};
+    for (const match of tag.matchAll(/([a-zA-Z:-]+)\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))/g)) {
+      attrs[match[1].toLowerCase()] = match[2] ?? match[3] ?? match[4] ?? "";
+    }
+    if (String(attrs.name || attrs.property || "").toLowerCase() === name.toLowerCase()) {
+      return String(attrs.content || "").replace(/&amp;/g, "&").trim();
+    }
+  }
+  return "";
 }
 function inspectHtml(html, requestedUrl, finalUrl, status) {
   const title = ((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
