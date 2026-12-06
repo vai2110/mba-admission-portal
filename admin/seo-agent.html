@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#10233f">
+  <title>Technical SEO Agent | CollegeDecoded</title>
+  <link rel="stylesheet" href="/assets/seo-agent.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="CollegeDecoded home">
+        <span class="brand-mark">CD</span>
+        <span>CollegeDecoded <small>TECHNICAL SEO</small></span>
+      </a>
+      <span class="environment">ADMIN WORKSPACE</span>
+    </header>
+
+    <section id="login-panel" class="panel login-panel" hidden>
+      <div class="eyebrow">RESTRICTED ACCESS</div>
+      <h1>Technical SEO Agent</h1>
+      <p class="muted">Sign in to access the CollegeDecoded technical SEO workspace.</p>
+      <form id="login-form">
+        <label for="admin-password">Admin password</label>
+        <input id="admin-password" name="password" type="password" autocomplete="current-password" minlength="16" required>
+        <button type="submit" id="login-button">Sign in securely</button>
+        <p id="login-error" class="error" role="alert" aria-live="polite"></p>
+      </form>
+      <p class="fine-print">Access is restricted to authorised administrators. Sessions expire after 8 hours.</p>
+    </section>
+
+    <section id="workspace" hidden>
+      <div class="page-heading">
+        <div>
+          <div class="eyebrow">SEO COMMAND CENTRE</div>
+          <h1>Technical SEO Agent</h1>
+          <p class="muted">Monitor, diagnose and validate technical SEO issues across CollegeDecoded.</p>
+        </div>
+        <button class="button-secondary" id="logout-button" type="button">Sign out</button>
+      </div>
+
+      <div class="notice">
+        <strong>Foundation stage</strong>
+        <span>The secure admin shell is connected. Website crawling, Search Console data and AI diagnosis are not connected yet.</span>
+      </div>
+
+      <div class="metrics">
+        <article class="metric"><span>Latest crawl</span><strong>Not run</strong><small>Awaiting crawler module</small></article>
+        <article class="metric"><span>Open SEO issues</span><strong>—</strong><small>No audit data connected</small></article>
+        <article class="metric"><span>Indexed pages</span><strong>—</strong><small>Awaiting Search Console</small></article>
+        <article class="metric"><span>Agent mode</span><strong class="status">Read-only</strong><small>Remediation disabled</small></article>
+      </div>
+
+      <section class="section-card">
+        <div class="section-title">
+          <div><div class="eyebrow">NEXT MODULE</div><h2>Website discovery & crawler</h2></div>
+          <span class="tag">Stage 2</span>
+        </div>
+        <p class="muted">The crawler will discover live pages from internal links, sitemap entries and known URL sources, then record HTTP status, canonical URL, indexability and link relationships.</p>
+        <ul>
+          <li>Discover live URLs even when absent from the sitemap</li>
+          <li>Respect robots.txt and crawl-rate limits</li>
+          <li>Store crawl evidence and timestamps</li>
+          <li>Never modify website pages during an audit</li>
+        </ul>
+      </section>
+
+      <section class="section-card safety-card">
+        <div class="eyebrow">SAFETY POLICY</div>
+        <h2>Production changes require approval</h2>
+        <p class="muted">The agent will not push to <code>main</code>, merge pull requests or deploy production automatically. Proposed fixes will be tested on a dedicated branch and Vercel Preview first.</p>
+      </section>
+      <p class="footer-note">CollegeDecoded Technical SEO Agent · Stage 1 foundation</p>
+    </section>
+  </main>
+  <script src="/assets/seo-agent.js" defer></script>
+</body>
+</html>
