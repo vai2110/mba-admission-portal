@@ -196,11 +196,22 @@ function inspectHtml(html, requestedUrl, finalUrl, status) {
   if (h1Count > 1) issues.push({ code: "multiple_h1", severity: "low", detail: h1Count + " H1 headings found" });
   return { title, description, canonical, robots, h1Count, internalLinks: links.length, discoveredLinks: [...new Set(links)], issues };
 }
+let robotsRulesPromise;
+async function getRobotsRules() {
+  if (!robotsRulesPromise) {
+    robotsRulesPromise = (async () => {
+      try { const r = await fetchText(SITE + "/robots.txt", 4000); return r.response.ok ? parseRobots(r.text) : []; }
+      catch (_) { return []; }
+    })();
+  }
+  return robotsRulesPromise;
+}
 async function inspectOne(item) {
   const url = normalise(item.url);
   if (!url) return { url: String(item.url || ""), status: 0, error: "URL is outside the allowed site host." };
-  if (item.robotsAllowed === false) return { url, status: 0, skipped: true, error: "Disallowed by robots.txt" };
   try {
+    const rules = await getRobotsRules();
+    if (item.robotsAllowed === false || !robotsAllowed(new URL(url).pathname, rules)) return { url, status: 0, skipped: true, error: "Disallowed by robots.txt" };
     const r = await fetchText(url);
     const finalUrl = r.finalUrl || url;
     const contentType = r.response.headers.get("content-type") || "";
