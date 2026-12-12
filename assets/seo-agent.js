@@ -77,40 +77,65 @@
     resultsPanel.hidden = true;
     progressWrap.hidden = false;
     progress.style.width = "0%";
-    crawlStatus.textContent = "Discovering URLs from robots.txt, XML sitemaps and homepage links…";
+    progressLabel.textContent = "Preparing crawl…";
+    const startedAt = new Date().toISOString();
+    crawlStatus.textContent = "Discovering homepage, robots.txt and nested XML sitemaps…";
     try {
       const discovery = await crawlRequest({ action: "discover" });
-      const candidates = discovery.urls.filter(x => x.robotsAllowed !== false);
-      const inspectLimit = Math.min(candidates.length, 100);
-      const selected = candidates.slice(0, inspectLimit);
-      const inspected = [];
-      const batchSize = 10;
-      for (let i = 0; i < selected.length; i += batchSize) {
-        const batch = selected.slice(i, i + batchSize);
-        crawlStatus.textContent = "Inspecting pages " + (i + 1) + "–" + (i + batch.length) + " of " + inspectLimit + "…";
-        const result = await crawlRequest({ action: "inspect", urls: batch });
-        inspected.push(...result.results);
-        const done = inspected.length;
-        const percent = inspectLimit ? Math.round(done / inspectLimit * 100) : 100;
+      const seen = new Set();
+      const queue = [];
+      discovery.urls.forEach(item => {
+        if (item.url && !seen.has(item.url)) {
+          seen.add(item.url);
+          if (item.robotsAllowed !== false) queue.push({ url: item.url, robotsAllowed: true, sources: item.sources || [] });
+        }
+      });
+      const results = [];
+      const MAX_PAGES = 500;
+      let cursor = 0;
+      while (cursor < queue.length && results.length < MAX_PAGES) {
+        const batch = queue.slice(cursor, Math.min(cursor + 10, MAX_PAGES));
+        cursor += batch.length;
+        crawlStatus.textContent = "Recursively inspecting " + results.length + " pages; " + queue.length + " URLs discovered so far…";
+        const response = await crawlRequest({ action: "inspect", urls: batch });
+        for (const page of response.results || []) {
+          results.push(page);
+          for (const link of page.discoveredLinks || []) {
+            if (!seen.has(link) && seen.size < 5000) {
+              seen.add(link);
+              queue.push({ url: link, sources: ["internalLink"] });
+            }
+          }
+        }
+        const done = results.length;
+        const percent = Math.min(100, Math.round(done / MAX_PAGES * 100));
         progress.style.width = percent + "%";
-        progressLabel.textContent = done + " / " + inspectLimit + " pages inspected";
+        progressLabel.textContent = done + " inspected · " + queue.length + " discovered · cap " + MAX_PAGES;
       }
+      const allIssues = results.flatMap(page => (page.issues || []).map(issue => Object.assign({ url: page.url }, issue)));
       latestReport = {
         site: "https://collegedecoded.in",
-        startedAt: new Date().toISOString(),
+        startedAt,
         completedAt: new Date().toISOString(),
-        totalDiscovered: discovery.totalDiscovered,
-        truncated: discovery.truncated,
-        sourceCounts: discovery.sourceCounts,
-        discoveredUrls: discovery.urls,
-        inspectedCount: inspected.length,
-        inspectionLimit: 100,
-        results: inspected
+        totalDiscovered: Math.max(discovery.totalDiscovered || 0, seen.size),
+        discoveredDuringRecursiveCrawl: Math.max(0, seen.size - (discovery.urls || []).length),
+        truncated: !!discovery.truncated || cursor < queue.length || seen.size >= 5000,
+        discoveryComplete: !!discovery.discoveryComplete && cursor >= queue.length,
+        crawlPageLimit: MAX_PAGES,
+        crawlLimitReached: results.length >= MAX_PAGES && cursor < queue.length,
+        sitemapErrors: discovery.sitemapErrors || 0,
+        sourceCounts: discovery.sourceCounts || {},
+        discoveredUrls: [...seen],
+        inspectedCount: results.length,
+        results
       };
       renderReport(latestReport);
-      crawlStatus.textContent = "Audit complete. " + discovery.totalDiscovered + " URLs discovered; " + inspected.length + " pages inspected. Download the JSON report to retain the findings.";
+      const suffix = latestReport.crawlLimitReached ? " Crawl limit reached; run another pass for remaining URLs." : " All URLs reachable within the configured discovery scope were processed.";
+      crawlStatus.textContent = "Audit finished: " + seen.size + " URLs discovered; " + results.length + " inspected; " + allIssues.length + " findings." + suffix;
+      progressLabel.textContent = results.length + " inspected · " + seen.size + " discovered";
+      progress.style.width = "100%";
     } catch (err) {
-      crawlStatus.textContent = "Crawler stopped: " + err.message;
+      crawlStatus.textContent = "Crawler stopped: " + err.message + ". You can retry; no website files were changed.";
     } finally {
       runButton.disabled = false;
     }
