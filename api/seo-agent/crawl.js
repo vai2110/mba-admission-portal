@@ -97,58 +97,75 @@ function parseRobots(text) {
   return rules;
 }
 async function discover() {
-  const sourceCounts = { homepage: 1, sitemap: 0, internalLinks: 0, robotsSitemaps: 0 };
   const discovered = new Map();
-  const add = (url, source) => {
-    const clean = normalise(url);
+  const add = (url, source, base = SITE) => {
+    const clean = normalise(url, base);
     if (!clean) return;
     if (!discovered.has(clean)) discovered.set(clean, new Set());
     discovered.get(clean).add(source);
   };
   add(SITE, "homepage");
   let robotsText = "";
-  try {
-    const r = await fetchText(SITE + "/robots.txt");
-    if (r.response.ok) robotsText = r.text;
-  } catch (_) {}
-  const sitemapUrls = new Set([SITE + "/sitemap.xml"]);
+  try { const r = await fetchText(SITE + "/robots.txt", 5000); if (r.response.ok) robotsText = r.text; } catch (_) {}
+  const sitemapQueue = [], queued = new Set();
+  const queueSitemap = value => {
+    try {
+      const u = new URL(value, SITE);
+      if (u.protocol !== "https:" || ![HOST, "www." + HOST].includes(u.hostname.toLowerCase())) return;
+      if (!queued.has(u.href) && queued.size < 50) { queued.add(u.href); sitemapQueue.push(u.href); }
+    } catch (_) {}
+  };
+  queueSitemap(SITE + "/sitemap.xml");
   for (const line of robotsText.split(/\r?\n/)) {
     const m = line.match(/^\s*sitemap:\s*(\S+)/i);
-    if (m) sitemapUrls.add(m[1]);
+    if (m) queueSitemap(m[1]);
   }
-  const robotsRules = parseRobots(robotsText);
-  for (const sitemapUrl of [...sitemapUrls].slice(0, 10)) {
+  let sitemapErrors = 0, cursor = 0;
+  while (cursor < sitemapQueue.length && cursor < 50 && discovered.size < MAX_DISCOVERED) {
+    const sitemapUrl = sitemapQueue[cursor++];
     try {
       const r = await fetchText(sitemapUrl, 5000);
-      if (!r.response.ok) continue;
-      const locs = extractLocs(r.text);
+      if (!r.response.ok) { sitemapErrors++; continue; }
+      const locs = [...r.text.matchAll(/<loc\b[^>]*>\s*([\s\S]*?)\s*<\/loc>/gi)].map(m => m[1].trim().replace(/&amp;/g, "&"));
       for (const loc of locs) {
-        if (/\.xml(?:\.gz)?(?:\?|$)/i.test(loc)) {
-          if (sitemapUrls.size < 25) sitemapUrls.add(loc);
-        } else add(loc, "sitemap");
+        if (/\.xml(?:\.gz)?(?:$|\?)/i.test(loc)) queueSitemap(loc);
+        else add(loc, "sitemap");
+        if (discovered.size >= MAX_DISCOVERED) break;
       }
-    } catch (_) {}
+    } catch (_) { sitemapErrors++; }
   }
-  sourceCounts.sitemap = [...discovered.values()].filter(s => s.has("sitemap")).length;
-  sourceCounts.robotsSitemaps = sitemapUrls.size;
+  const sourceCounts = {
+    homepage: 1,
+    sitemap: [...discovered.values()].filter(s => s.has("sitemap")).length,
+    internalLinks: 0,
+    robotsSitemaps: queued.size
+  };
   try {
     const home = await fetchText(SITE, 5000);
     if (home.response.ok) {
-      const hrefs = [...home.text.matchAll(/\bhref\s*=\s*["']([^"'#]+)["']/gi)].map(m => m[1]);
-      for (const href of hrefs) add(href, "internalLink");
+      const hrefs = [...home.text.matchAll(/<a\b[^>]*href\s*=\s*["']([^"']+)["']/gi)].map(m => m[1]);
+      for (const href of hrefs) {
+        const before = discovered.size;
+        add(href, "internalLink", home.finalUrl || SITE);
+        if (discovered.size > before) sourceCounts.internalLinks++;
+      }
     }
   } catch (_) {}
-  sourceCounts.internalLinks = [...discovered.values()].filter(s => s.has("internalLink")).length;
+  const robotsRules = parseRobots(robotsText);
   const urls = [...discovered.entries()].slice(0, MAX_DISCOVERED).map(([url, sources]) => ({
     url, sources: [...sources], robotsAllowed: robotsAllowed(new URL(url).pathname, robotsRules)
   }));
-  return { urls, totalDiscovered: discovered.size, truncated: discovered.size > MAX_DISCOVERED, sourceCounts };
+  return {
+    urls, totalDiscovered: discovered.size, truncated: discovered.size > MAX_DISCOVERED,
+    sourceCounts, sitemapErrors, sitemapCount: queued.size,
+    discoveryComplete: cursor >= sitemapQueue.length && discovered.size < MAX_DISCOVERED
+  };
 }
 function getMeta(html, name) {
-  const tags = html.match(/<meta\\b[^>]*>/gi) || [];
+  const tags = html.match(/<meta\b[^>]*>/gi) || [];
   for (const tag of tags) {
     const attrs = {};
-    for (const match of tag.matchAll(/([a-zA-Z:-]+)\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))/g)) {
+    for (const match of tag.matchAll(/([a-zA-Z:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)) {
       attrs[match[1].toLowerCase()] = match[2] ?? match[3] ?? match[4] ?? "";
     }
     if (String(attrs.name || attrs.property || "").toLowerCase() === name.toLowerCase()) {
@@ -177,7 +194,7 @@ function inspectHtml(html, requestedUrl, finalUrl, status) {
   if (/noindex/i.test(robots)) issues.push({ code: "noindex", severity: "high", detail: "Robots meta contains noindex" });
   if (h1Count === 0) issues.push({ code: "missing_h1", severity: "low", detail: "No H1 heading found" });
   if (h1Count > 1) issues.push({ code: "multiple_h1", severity: "low", detail: h1Count + " H1 headings found" });
-  return { title, description, canonical, robots, h1Count, internalLinks: links.length, issues };
+  return { title, description, canonical, robots, h1Count, internalLinks: links.length, discoveredLinks: [...new Set(links)], issues };
 }
 async function inspectOne(item) {
   const url = normalise(item.url);
