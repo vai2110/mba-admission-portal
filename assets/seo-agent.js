@@ -84,7 +84,12 @@
       const discovery = await crawlRequest({ action: "discover" });
       const seen = new Set();
       const queue = [];
-      discovery.urls.forEach(item => {
+      const seedUrls = [...(discovery.urls || [])].sort((a, b) => {
+        const priority = item => item.sources && item.sources.includes("homepage") ? 0 :
+          item.sources && item.sources.includes("internalLink") ? 1 : 2;
+        return priority(a) - priority(b);
+      });
+      seedUrls.forEach(item => {
         if (item.url && !seen.has(item.url)) {
           seen.add(item.url);
           if (item.robotsAllowed !== false) queue.push({ url: item.url, robotsAllowed: true, sources: item.sources || [] });
