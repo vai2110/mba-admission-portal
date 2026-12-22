@@ -1,4 +1,5 @@
 from pathlib import Path
+import json
 import re
 import subprocess
 from datetime import datetime, timezone
@@ -23,6 +24,25 @@ EXCLUDED_PATHS = {
     # Legacy JMI placement alias; permanently redirected to the descriptive canonical route.
     "jmi-placements.html",
 }
+
+def load_redirected_paths():
+    paths = set()
+    vj = ROOT / "vercel.json"
+    if not vj.exists():
+        return paths
+    try:
+        data = json.loads(vj.read_text(encoding="utf-8"))
+        for r in data.get("redirects", []):
+            src = (r.get("source") or "").strip().lstrip("/")
+            if src:
+                paths.add(src.lower())
+                if not src.lower().endswith(".html"):
+                    paths.add((src + ".html").lower())
+    except Exception:
+        pass
+    return paths
+
+EXCLUDED_PATHS.update(load_redirected_paths())
 
 # URL -> latest source modification date.
 url_dates = {}

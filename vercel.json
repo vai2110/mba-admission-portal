@@ -1,525 +1,630 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": true,
-  "trailingSlash": false,
-  "buildCommand": "bash scripts/vercel-build.sh",
-  "outputDirectory": ".",
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
-      ]
-    },
-    {
-      "source": "/assets/(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
-      ]
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/welingkar-mumbai-links.html",
-      "destination": "/api/gone?slug=welingkar-mumbai-links"
-    },
-    {
-      "source": "/welingkar-mumbai-links",
-      "destination": "/api/gone?slug=welingkar-mumbai-links"
-    },
-    {
-      "source": "/mba-colleges-in-kolkata.html",
-      "destination": "/api/gone?slug=mba-colleges-in-kolkata"
-    },
-    {
-      "source": "/mba-colleges-in-kolkata",
-      "destination": "/api/gone?slug=mba-colleges-in-kolkata"
-    },
-    {
-      "source": "/mba-colleges-in-ahmedabad.html",
-      "destination": "/api/gone?slug=mba-colleges-in-ahmedabad"
-    },
-    {
-      "source": "/mba-colleges-in-ahmedabad",
-      "destination": "/api/gone?slug=mba-colleges-in-ahmedabad"
-    },
-    {
-      "source": "/mba-colleges-in-hyderabad.html",
-      "destination": "/api/gone?slug=mba-colleges-in-hyderabad"
-    },
-    {
-      "source": "/mba-colleges-in-hyderabad",
-      "destination": "/api/gone?slug=mba-colleges-in-hyderabad"
-    },
-    {
-      "source": "/mba-colleges-in-pune.html",
-      "destination": "/api/gone?slug=mba-colleges-in-pune"
-    },
-    {
-      "source": "/mba-colleges-in-pune",
-      "destination": "/api/gone?slug=mba-colleges-in-pune"
-    },
-    {
-      "source": "/mba-colleges-in-bengaluru.html",
-      "destination": "/api/gone?slug=mba-colleges-in-bengaluru"
-    },
-    {
-      "source": "/mba-colleges-in-bengaluru",
-      "destination": "/api/gone?slug=mba-colleges-in-bengaluru"
-    },
-    {
-      "source": "/indian-institute-of-technology-roorkee-mba.html",
-      "destination": "/api/gone?slug=indian-institute-of-technology-roorkee-mba"
-    },
-    {
-      "source": "/indian-institute-of-technology-roorkee-mba",
-      "destination": "/api/gone?slug=indian-institute-of-technology-roorkee-mba"
-    },
-    {
-      "source": "/mba-colleges-in-chennai.html",
-      "destination": "/api/gone?slug=mba-colleges-in-chennai"
-    },
-    {
-      "source": "/mba-colleges-in-chennai",
-      "destination": "/api/gone?slug=mba-colleges-in-chennai"
-    },
-    {
-      "source": "/contact",
-      "destination": "/contact.html"
-    },
-    {
-      "source": "/privacy",
-      "destination": "/privacy.html"
-    },
-    {
-      "source": "/terms",
-      "destination": "/terms.html"
-    },
-    {
-      "source": "/mba-colleges-best-roi",
-      "destination": "/mba-colleges-best-roi.html"
-    },
-    {
-      "source": "/mba-colleges-under-10-lakhs",
-      "destination": "/mba-colleges-under-10-lakhs.html"
-    },
-    {
-      "source": "/mba-colleges-under-15-lakhs",
-      "destination": "/mba-colleges-under-15-lakhs.html"
-    },
-    {
-      "source": "/mba-colleges-without-cat",
-      "destination": "/mba-colleges-without-cat.html"
-    },
-    {
-      "source": "/mba-colleges-accepting-cat",
-      "destination": "/mba-colleges-accepting-cat.html"
-    },
-    {
-      "source": "/mba-colleges-accepting-xat",
-      "destination": "/mba-colleges-accepting-xat.html"
-    },
-    {
-      "source": "/mba-colleges-accepting-cmat",
-      "destination": "/mba-colleges-accepting-cmat.html"
-    },
-    {
-      "source": "/mba-colleges-accepting-mat",
-      "destination": "/mba-colleges-accepting-mat.html"
-    },
-    {
-      "source": "/mba-colleges-accepting-snap",
-      "destination": "/mba-colleges-accepting-snap.html"
-    }
-  ],
-  "redirects": [
-    {
-      "source": "/jmi-placements.html",
-      "destination": "/jamia-millia-islamia-placements",
-      "permanent": true
-    },
-    {
-      "source": "/jmi-placements",
-      "destination": "/jamia-millia-islamia-placements",
-      "permanent": true
-    },
-    {
-      "source": "/favicon.ico",
-      "destination": "/assets/collegedecoded-favicon.png",
-      "permanent": true
-    },
-    {
-      "source": "/apple-touch-icon.png",
-      "destination": "/assets/collegedecoded-favicon.png",
-      "permanent": true
-    },
-    {
-      "source": "/iift-delhi.html",
-      "destination": "/iift",
-      "permanent": true
-    },
-    {
-      "source": "/iift-delhi",
-      "destination": "/iift",
-      "permanent": true
-    },
-    {
-      "source": "/college",
-      "destination": "/iim-ahmedabad",
-      "permanent": true
-    },
-    {
-      "source": "/college.html",
-      "destination": "/iim-ahmedabad",
-      "permanent": true
-    },
-    {
-      "source": "/iim-bangalore-mba-business-analytics",
-      "destination": "/iim-bangalore-pgpba",
-      "permanent": true
-    },
-    {
-      "source": "/iim-bangalore-mba-business-analytics.html",
-      "destination": "/iim-bangalore-pgpba",
-      "permanent": true
-    },
-    {
-      "source": "/mba-colleges-best-roi.html",
-      "destination": "/mba-colleges-best-roi",
-      "permanent": true
-    },
-    {
-      "source": "/mba-colleges-under-10-lakhs.html",
-      "destination": "/mba-colleges-under-10-lakhs",
-      "permanent": true
-    },
-    {
-      "source": "/mba-colleges-under-15-lakhs.html",
-      "destination": "/mba-colleges-under-15-lakhs",
-      "permanent": true
-    },
-    {
-      "source": "/mba-colleges-without-cat.html",
-      "destination": "/mba-colleges-without-cat",
-      "permanent": true
-    },
-    {
-      "source": "/mba-colleges-accepting-cat.html",
-      "destination": "/mba-colleges-accepting-cat",
-      "permanent": true
-    },
-    {
-      "source": "/mba-colleges-accepting-xat.html",
-      "destination": "/mba-colleges-accepting-xat",
-      "permanent": true
-    },
-    {
-      "source": "/mba-colleges-accepting-cmat.html",
-      "destination": "/mba-colleges-accepting-cmat",
-      "permanent": true
-    },
-    {
-      "source": "/mba-colleges-accepting-mat.html",
-      "destination": "/mba-colleges-accepting-mat",
-      "permanent": true
-    },
-    {
-      "source": "/mba-colleges-accepting-snap.html",
-      "destination": "/mba-colleges-accepting-snap",
-      "permanent": true
-    },
-    {
-      "source": "/sibm-nagpur.html",
-      "destination": "/sibm-nagpur",
-      "permanent": true
-    },
-    {
-      "source": "/sicsr-pune.html",
-      "destination": "/sicsr-pune",
-      "permanent": true
-    },
-    {
-      "source": "/sims-pune.html",
-      "destination": "/sims-pune",
-      "permanent": true
-    },
-    {
-      "source": "/scit-pune.html",
-      "destination": "/scit-pune",
-      "permanent": true
-    },
-    {
-      "source": "/ssmc-bangalore.html",
-      "destination": "/ssmc-bangalore",
-      "permanent": true
-    },
-    {
-      "source": "/pumba-pune.html",
-      "destination": "/pumba-pune",
-      "permanent": true
-    },
-    {
-      "source": "/xime-bangalore.html",
-      "destination": "/xime-bangalore",
-      "permanent": true
-    },
-    {
-      "source": "/ipe-hyderabad.html",
-      "destination": "/ipe-hyderabad",
-      "permanent": true
-    },
-    {
-      "source": "/ibs-hyderabad.html",
-      "destination": "/ibs-hyderabad",
-      "permanent": true
-    },
-    {
-      "source": "/sdmimd-mysore.html",
-      "destination": "/sdmimd-mysore",
-      "permanent": true
-    },
-    {
-      "source": "/iit-ism-dhanbad-fees.html",
-      "destination": "/iit-ism-dhanbad-fees",
-      "permanent": true
-    },
-    {
-      "source": "/alliance-university.html",
-      "destination": "/alliance-university",
-      "permanent": true
-    },
-    {
-      "source": "/iit-ism-dhanbad.html",
-      "destination": "/iit-ism-dhanbad",
-      "permanent": true
-    },
-    {
-      "source": "/iim-kozhikode-pgp-bl.html",
-      "destination": "/iim-kozhikode-pgp-bl",
-      "permanent": true
-    },
-    {
-      "source": "/mdi-gurugram.html",
-      "destination": "/mdi-gurugram",
-      "permanent": true
-    },
-    {
-      "source": "/colleges.html",
-      "destination": "/colleges",
-      "permanent": true
-    },
-    {
-      "source": "/iim-ahmedabad-mba.html",
-      "destination": "/iim-ahmedabad-mba-pgp",
-      "permanent": true
-    },
-    {
-      "source": "/graphic-era-university-mba.html",
-      "destination": "/graphic-era-university-mba",
-      "permanent": true
-    },
-    {
-      "source": "/jain-university-bca.html",
-      "destination": "/jain-university-bca",
-      "permanent": true
-    },
-    {
-      "source": "/dms-nit-trichy.html",
-      "destination": "/dms-nit-trichy",
-      "permanent": true
-    },
-    {
-      "source": "/iim-kozhikode.html",
-      "destination": "/iim-kozhikode",
-      "permanent": true
-    },
-    {
-      "source": "/mba-colleges-by-exam.html",
-      "destination": "/mba-colleges-by-exam",
-      "permanent": true
-    },
-    {
-      "source": "/amu-barch.html",
-      "destination": "/amu-barch",
-      "permanent": true
-    },
-    {
-      "source": "/bbau-lucknow.html",
-      "destination": "/bbau-lucknow",
-      "permanent": true
-    },
-    {
-      "source": "/graphic-era-university-bcom-hons.html",
-      "destination": "/graphic-era-university-bcom-hons",
-      "permanent": true
-    },
-    {
-      "source": "/xlri-jamshedpur-placements.html",
-      "destination": "/xlri-jamshedpur-placements",
-      "permanent": true
-    },
-    {
-      "source": "/mba-colleges-by-location.html",
-      "destination": "/mba-colleges-by-location",
-      "permanent": true
-    },
-    {
-      "source": "/chitkara-university-mba-2026.html",
-      "destination": "/chitkara-university-mba-2026",
-      "permanent": true
-    },
-    {
-      "source": "/bbau-mca-2026.html",
-      "destination": "/bbau-mca-2026",
-      "permanent": true
-    },
-    {
-      "source": "/jims-rohini-pgdm-ib.html",
-      "destination": "/jims-rohini-pgdm-ib",
-      "permanent": true
-    },
-    {
-      "source": "/kiit-bhubaneswar-placements.html",
-      "destination": "/kiit-bhubaneswar-placements",
-      "permanent": true
-    },
-    {
-      "source": "/amu-btech.html",
-      "destination": "/amu-btech",
-      "permanent": true
-    },
-    {
-      "source": "/bbau-placements-2026.html",
-      "destination": "/bbau-placements-2026",
-      "permanent": true
-    },
-    {
-      "source": "/mnit-jaipur-mba",
-      "destination": "/mba-colleges-by-location",
-      "permanent": true
-    },
-    {
-      "source": "/mnit-jaipur-mba.html",
-      "destination": "/mba-colleges-by-location",
-      "permanent": true
-    },
-    {
-      "source": "/jaipuria-jaipur-mba",
-      "destination": "/mba-colleges-by-location",
-      "permanent": true
-    },
-    {
-      "source": "/jaipuria-jaipur-mba.html",
-      "destination": "/mba-colleges-by-location",
-      "permanent": true
-    },
-    {
-      "source": "/iiswbm-kolkata",
-      "destination": "/mba-colleges-in-kolkata",
-      "permanent": true
-    },
-    {
-      "source": "/iiswbm-kolkata.html",
-      "destination": "/mba-colleges-in-kolkata",
-      "permanent": true
-    },
-    {
-      "source": "/globsyn-business-school-kolkata",
-      "destination": "/mba-colleges-in-kolkata",
-      "permanent": true
-    },
-    {
-      "source": "/globsyn-business-school-kolkata.html",
-      "destination": "/mba-colleges-in-kolkata",
-      "permanent": true
-    },
-    {
-      "source": "/edii-ahmedabad",
-      "destination": "/mba-colleges-in-ahmedabad",
-      "permanent": true
-    },
-    {
-      "source": "/edii-ahmedabad.html",
-      "destination": "/mba-colleges-in-ahmedabad",
-      "permanent": true
-    },
-    {
-      "source": "/mba-college-comparison.html",
-      "destination": "/mba-college-comparison",
-      "permanent": true
-    },
-    {
-      "source": "/iim-bangalore-mba.html",
-      "destination": "/iim-bangalore-mba",
-      "permanent": true
-    },
-    {
-      "source": "/cat.html",
-      "destination": "/cat",
-      "permanent": true
-    },
-    {
-      "source": "/mba-admission-guide.html",
-      "destination": "/mba-admission-guide",
-      "permanent": true
-    },
-    {
-      "source": "/mba-college-fees.html",
-      "destination": "/mba-college-fees",
-      "permanent": true
-    },
-    {
-      "source": "/iim-ahmedabad-placements.html",
-      "destination": "/iim-ahmedabad-placements",
-      "permanent": true
-    },
-    {
-      "source": "/cusat-law-2026.html",
-      "destination": "/cusat-law-2026",
-      "permanent": true
-    },
-    {
-      "source": "/thapar-institute-mba.html",
-      "destination": "/thapar-institute-mba",
-      "permanent": true
-    },
-    {
-      "source": "/iim-ahmedabad-mba",
-      "destination": "/iim-ahmedabad-mba-pgp",
-      "permanent": true
-    },
-    {
-      "source": "/iim-ahmedabad-mba-pgpx",
-      "destination": "/iim-ahmedabad-pgpx",
-      "permanent": true
-    },
-    {
-      "source": "/iim-ahmedabad/courses-fees",
-      "destination": "/iim-ahmedabad-courses-fees",
-      "permanent": true
-    },
-    {
-      "source": "/iim-ahmedabad/courses-fees.html",
-      "destination": "/iim-ahmedabad-courses-fees",
-      "permanent": true
-    },
-    {
-      "source": "/iim-ahmedabad/placements",
-      "destination": "/iim-ahmedabad-placements",
-      "permanent": true
-    },
-    {
-      "source": "/iim-ahmedabad/placements.html",
-      "destination": "/iim-ahmedabad-placements",
-      "permanent": true
-    },
-    {
-      "source": "/iim-ahmedabad-mba-pgpx.html",
-      "destination": "/iim-ahmedabad-pgpx",
-      "permanent": true
-    }
-  ]
+    "$schema":  "https://openapi.vercel.sh/vercel.json",
+    "cleanUrls":  true,
+    "trailingSlash":  false,
+    "buildCommand":  "bash scripts/vercel-build.sh",
+    "outputDirectory":  ".",
+    "headers":  [
+                    {
+                        "source":  "/(.*)",
+                        "headers":  [
+                                        {
+                                            "key":  "X-Content-Type-Options",
+                                            "value":  "nosniff"
+                                        },
+                                        {
+                                            "key":  "X-Frame-Options",
+                                            "value":  "SAMEORIGIN"
+                                        },
+                                        {
+                                            "key":  "Referrer-Policy",
+                                            "value":  "strict-origin-when-cross-origin"
+                                        },
+                                        {
+                                            "key":  "Permissions-Policy",
+                                            "value":  "camera=(), microphone=(), geolocation=()"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/assets/(.*)",
+                        "headers":  [
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "public, max-age=31536000, immutable"
+                                        }
+                                    ]
+                    }
+                ],
+    "rewrites":  [
+                     {
+                         "source":  "/welingkar-mumbai-links.html",
+                         "destination":  "/api/gone?slug=welingkar-mumbai-links"
+                     },
+                     {
+                         "source":  "/welingkar-mumbai-links",
+                         "destination":  "/api/gone?slug=welingkar-mumbai-links"
+                     },
+                     {
+                         "source":  "/mba-colleges-in-kolkata.html",
+                         "destination":  "/api/gone?slug=mba-colleges-in-kolkata"
+                     },
+                     {
+                         "source":  "/mba-colleges-in-kolkata",
+                         "destination":  "/api/gone?slug=mba-colleges-in-kolkata"
+                     },
+                     {
+                         "source":  "/mba-colleges-in-ahmedabad.html",
+                         "destination":  "/api/gone?slug=mba-colleges-in-ahmedabad"
+                     },
+                     {
+                         "source":  "/mba-colleges-in-ahmedabad",
+                         "destination":  "/api/gone?slug=mba-colleges-in-ahmedabad"
+                     },
+                     {
+                         "source":  "/mba-colleges-in-hyderabad.html",
+                         "destination":  "/api/gone?slug=mba-colleges-in-hyderabad"
+                     },
+                     {
+                         "source":  "/mba-colleges-in-hyderabad",
+                         "destination":  "/api/gone?slug=mba-colleges-in-hyderabad"
+                     },
+                     {
+                         "source":  "/mba-colleges-in-pune.html",
+                         "destination":  "/api/gone?slug=mba-colleges-in-pune"
+                     },
+                     {
+                         "source":  "/mba-colleges-in-pune",
+                         "destination":  "/api/gone?slug=mba-colleges-in-pune"
+                     },
+                     {
+                         "source":  "/mba-colleges-in-bengaluru.html",
+                         "destination":  "/api/gone?slug=mba-colleges-in-bengaluru"
+                     },
+                     {
+                         "source":  "/mba-colleges-in-bengaluru",
+                         "destination":  "/api/gone?slug=mba-colleges-in-bengaluru"
+                     },
+                     {
+                         "source":  "/indian-institute-of-technology-roorkee-mba.html",
+                         "destination":  "/api/gone?slug=indian-institute-of-technology-roorkee-mba"
+                     },
+                     {
+                         "source":  "/indian-institute-of-technology-roorkee-mba",
+                         "destination":  "/api/gone?slug=indian-institute-of-technology-roorkee-mba"
+                     },
+                     {
+                         "source":  "/mba-colleges-in-chennai.html",
+                         "destination":  "/api/gone?slug=mba-colleges-in-chennai"
+                     },
+                     {
+                         "source":  "/mba-colleges-in-chennai",
+                         "destination":  "/api/gone?slug=mba-colleges-in-chennai"
+                     },
+                     {
+                         "source":  "/contact",
+                         "destination":  "/contact.html"
+                     },
+                     {
+                         "source":  "/privacy",
+                         "destination":  "/privacy.html"
+                     },
+                     {
+                         "source":  "/terms",
+                         "destination":  "/terms.html"
+                     },
+                     {
+                         "source":  "/mba-colleges-best-roi",
+                         "destination":  "/mba-colleges-best-roi.html"
+                     },
+                     {
+                         "source":  "/mba-colleges-under-10-lakhs",
+                         "destination":  "/mba-colleges-under-10-lakhs.html"
+                     },
+                     {
+                         "source":  "/mba-colleges-under-15-lakhs",
+                         "destination":  "/mba-colleges-under-15-lakhs.html"
+                     },
+                     {
+                         "source":  "/mba-colleges-without-cat",
+                         "destination":  "/mba-colleges-without-cat.html"
+                     },
+                     {
+                         "source":  "/mba-colleges-accepting-cat",
+                         "destination":  "/mba-colleges-accepting-cat.html"
+                     },
+                     {
+                         "source":  "/mba-colleges-accepting-xat",
+                         "destination":  "/mba-colleges-accepting-xat.html"
+                     },
+                     {
+                         "source":  "/mba-colleges-accepting-cmat",
+                         "destination":  "/mba-colleges-accepting-cmat.html"
+                     },
+                     {
+                         "source":  "/mba-colleges-accepting-mat",
+                         "destination":  "/mba-colleges-accepting-mat.html"
+                     },
+                     {
+                         "source":  "/mba-colleges-accepting-snap",
+                         "destination":  "/mba-colleges-accepting-snap.html"
+                     }
+                 ],
+    "redirects":  [
+                      {
+                          "source":  "/jmi-placements.html",
+                          "destination":  "/jamia-millia-islamia-placements",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jmi-placements",
+                          "destination":  "/jamia-millia-islamia-placements",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/favicon.ico",
+                          "destination":  "/assets/collegedecoded-favicon.png",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/apple-touch-icon.png",
+                          "destination":  "/assets/collegedecoded-favicon.png",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/iift-delhi.html",
+                          "destination":  "/iift",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/iift-delhi",
+                          "destination":  "/iift",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/college",
+                          "destination":  "/iim-ahmedabad",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/college.html",
+                          "destination":  "/iim-ahmedabad",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/iim-bangalore-mba-business-analytics",
+                          "destination":  "/iim-bangalore-pgpba",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/iim-bangalore-mba-business-analytics.html",
+                          "destination":  "/iim-bangalore-pgpba",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/mba-colleges-best-roi.html",
+                          "destination":  "/mba-colleges-best-roi",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/mba-colleges-under-10-lakhs.html",
+                          "destination":  "/mba-colleges-under-10-lakhs",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/mba-colleges-under-15-lakhs.html",
+                          "destination":  "/mba-colleges-under-15-lakhs",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/mba-colleges-without-cat.html",
+                          "destination":  "/mba-colleges-without-cat",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/mba-colleges-accepting-cat.html",
+                          "destination":  "/mba-colleges-accepting-cat",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/mba-colleges-accepting-xat.html",
+                          "destination":  "/mba-colleges-accepting-xat",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/mba-colleges-accepting-cmat.html",
+                          "destination":  "/mba-colleges-accepting-cmat",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/mba-colleges-accepting-mat.html",
+                          "destination":  "/mba-colleges-accepting-mat",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/mba-colleges-accepting-snap.html",
+                          "destination":  "/mba-colleges-accepting-snap",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/sibm-nagpur.html",
+                          "destination":  "/sibm-nagpur",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/sicsr-pune.html",
+                          "destination":  "/sicsr-pune",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/sims-pune.html",
+                          "destination":  "/sims-pune",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/scit-pune.html",
+                          "destination":  "/scit-pune",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/ssmc-bangalore.html",
+                          "destination":  "/ssmc-bangalore",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/pumba-pune.html",
+                          "destination":  "/pumba-pune",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/xime-bangalore.html",
+                          "destination":  "/xime-bangalore",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/ipe-hyderabad.html",
+                          "destination":  "/ipe-hyderabad",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/ibs-hyderabad.html",
+                          "destination":  "/ibs-hyderabad",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/sdmimd-mysore.html",
+                          "destination":  "/sdmimd-mysore",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/iit-ism-dhanbad-fees.html",
+                          "destination":  "/iit-ism-dhanbad-fees",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/alliance-university.html",
+                          "destination":  "/alliance-university",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/iit-ism-dhanbad.html",
+                          "destination":  "/iit-ism-dhanbad",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/iim-kozhikode-pgp-bl.html",
+                          "destination":  "/iim-kozhikode-pgp-bl",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/mdi-gurugram.html",
+                          "destination":  "/mdi-gurugram",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/colleges.html",
+                          "destination":  "/colleges",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/iim-ahmedabad-mba.html",
+                          "destination":  "/iim-ahmedabad-mba-pgp",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/graphic-era-university-mba.html",
+                          "destination":  "/graphic-era-university-mba",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jain-university-bca.html",
+                          "destination":  "/jain-university-bca",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/dms-nit-trichy.html",
+                          "destination":  "/dms-nit-trichy",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/iim-kozhikode.html",
+                          "destination":  "/iim-kozhikode",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/mba-colleges-by-exam.html",
+                          "destination":  "/mba-colleges-by-exam",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/amu-barch.html",
+                          "destination":  "/amu-barch",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/bbau-lucknow.html",
+                          "destination":  "/bbau-lucknow",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/graphic-era-university-bcom-hons.html",
+                          "destination":  "/graphic-era-university-bcom-hons",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/xlri-jamshedpur-placements.html",
+                          "destination":  "/xlri-jamshedpur-placements",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/mba-colleges-by-location.html",
+                          "destination":  "/mba-colleges-by-location",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/chitkara-university-mba-2026.html",
+                          "destination":  "/chitkara-university-mba-2026",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/bbau-mca-2026.html",
+                          "destination":  "/bbau-mca-2026",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jims-rohini-pgdm-ib.html",
+                          "destination":  "/jims-rohini-pgdm-ib",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/kiit-bhubaneswar-placements.html",
+                          "destination":  "/kiit-bhubaneswar-placements",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/amu-btech.html",
+                          "destination":  "/amu-btech",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/bbau-placements-2026.html",
+                          "destination":  "/bbau-placements-2026",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/mnit-jaipur-mba",
+                          "destination":  "/mba-colleges-by-location",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/mnit-jaipur-mba.html",
+                          "destination":  "/mba-colleges-by-location",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jaipuria-jaipur-mba",
+                          "destination":  "/mba-colleges-by-location",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/jaipuria-jaipur-mba.html",
+                          "destination":  "/mba-colleges-by-location",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/iiswbm-kolkata",
+                          "destination":  "/mba-colleges-in-kolkata",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/iiswbm-kolkata.html",
+                          "destination":  "/mba-colleges-in-kolkata",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/globsyn-business-school-kolkata",
+                          "destination":  "/mba-colleges-in-kolkata",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/globsyn-business-school-kolkata.html",
+                          "destination":  "/mba-colleges-in-kolkata",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/edii-ahmedabad",
+                          "destination":  "/mba-colleges-in-ahmedabad",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/edii-ahmedabad.html",
+                          "destination":  "/mba-colleges-in-ahmedabad",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/mba-college-comparison.html",
+                          "destination":  "/mba-college-comparison",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/iim-bangalore-mba.html",
+                          "destination":  "/iim-bangalore-mba",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/cat.html",
+                          "destination":  "/cat",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/mba-admission-guide.html",
+                          "destination":  "/mba-admission-guide",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/mba-college-fees.html",
+                          "destination":  "/mba-college-fees",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/iim-ahmedabad-placements.html",
+                          "destination":  "/iim-ahmedabad-placements",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/cusat-law-2026.html",
+                          "destination":  "/cusat-law-2026",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/thapar-institute-mba.html",
+                          "destination":  "/thapar-institute-mba",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/iim-ahmedabad-mba",
+                          "destination":  "/iim-ahmedabad-mba-pgp",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/iim-ahmedabad-mba-pgpx",
+                          "destination":  "/iim-ahmedabad-pgpx",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/iim-ahmedabad/courses-fees",
+                          "destination":  "/iim-ahmedabad-courses-fees",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/iim-ahmedabad/courses-fees.html",
+                          "destination":  "/iim-ahmedabad-courses-fees",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/iim-ahmedabad/placements",
+                          "destination":  "/iim-ahmedabad-placements",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/iim-ahmedabad/placements.html",
+                          "destination":  "/iim-ahmedabad-placements",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/iim-ahmedabad-mba-pgpx.html",
+                          "destination":  "/iim-ahmedabad-pgpx",
+                          "permanent":  true
+                      },
+                      {
+                          "destination":  "/chitkara-university-admission",
+                          "permanent":  true,
+                          "source":  "/chitkara-university-admission-2026"
+                      },
+                      {
+                          "destination":  "/chitkara-university-bba-bcom",
+                          "permanent":  true,
+                          "source":  "/chitkara-university-bba-bcom-2026"
+                      },
+                      {
+                          "destination":  "/chitkara-university-btech",
+                          "permanent":  true,
+                          "source":  "/chitkara-university-btech-2026"
+                      },
+                      {
+                          "destination":  "/chitkara-university-mba",
+                          "permanent":  true,
+                          "source":  "/chitkara-university-mba-2026"
+                      },
+                      {
+                          "destination":  "/chitkara-university-placements",
+                          "permanent":  true,
+                          "source":  "/chitkara-university-placements-2026"
+                      },
+                      {
+                          "destination":  "/chitkara-university",
+                          "permanent":  true,
+                          "source":  "/chitkara-university-punjab"
+                      },
+                      {
+                          "destination":  "/chitkara-university-hostel",
+                          "permanent":  true,
+                          "source":  "/chitkara-university-hostel-campus"
+                      },
+                      {
+                          "destination":  "/chitkara-university-fees",
+                          "permanent":  true,
+                          "source":  "/chitkara-university-courses-fees-2026"
+                      },
+                      {
+                          "destination":  "/dms-nit-trichy",
+                          "permanent":  true,
+                          "source":  "/department-management-studies-nit-trichy"
+                      },
+                      {
+                          "destination":  "/dms-nit-trichy-mba",
+                          "permanent":  true,
+                          "source":  "/department-management-studies-nit-trichy-mba"
+                      },
+                      {
+                          "destination":  "/dms-nit-trichy-placements",
+                          "permanent":  true,
+                          "source":  "/department-management-studies-nit-trichy-placements"
+                      },
+                      {
+                          "destination":  "/jaipuria-noida",
+                          "permanent":  true,
+                          "source":  "/jaipuria-institute-management-noida"
+                      },
+                      {
+                          "destination":  "/iit-roorkee",
+                          "permanent":  true,
+                          "source":  "/indian-institute-of-technology-roorkee"
+                      },
+                      {
+                          "destination":  "/iit-roorkee-executive-mba",
+                          "permanent":  true,
+                          "source":  "/indian-institute-of-technology-roorkee-executive-mba"
+                      },
+                      {
+                          "destination":  "/iit-roorkee-placements",
+                          "permanent":  true,
+                          "source":  "/indian-institute-of-technology-roorkee-placements"
+                      },
+                      {
+                          "destination":  "/iim-nagpur",
+                          "permanent":  true,
+                          "source":  "/indian-institute-of-management-nagpur-mba"
+                      },
+                      {
+                          "destination":  "/tsm-campus-hostel",
+                          "permanent":  true,
+                          "source":  "/tsm-campus-hostel-life"
+                      },
+                      {
+                          "destination":  "/welingkar-mumbai-programmes",
+                          "permanent":  true,
+                          "source":  "/welingkar-mumbai-programmes-note"
+                      }
+                  ]
 }
