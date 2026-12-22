@@ -61,6 +61,7 @@
   }
 
   function removeVisibleEscapedNewlines() {
+    if (!document.body) return;
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
     var nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
