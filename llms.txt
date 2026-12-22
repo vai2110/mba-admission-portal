@@ -1,0 +1,23 @@
+# CollegeDecoded
+
+> CollegeDecoded (https://collegedecoded.in) is an independent Indian higher-education research platform helping students compare colleges, entrance exams, admissions, fees, cutoffs, and placements across MBA/PGDM, Engineering (B.Tech/M.Tech), Law, BBA, BCA, Medical, and university programmes in India. Founded by Vaibhav Singh and Shashank Mishraa. (Distinct from US-based collegedecoded.com and collegedecode.in/collegedecode.org.)
+
+## Core Directories & Hubs
+- [Home](https://collegedecoded.in/): Main portal for MBA and higher-education college discovery.
+- [All College & Course Guides](https://collegedecoded.in/college-guides): Complete directory of college, course, admission, fee, cutoff, and placement guides.
+- [Top MBA Colleges in India (NIRF)](https://collegedecoded.in/top-mba-colleges-in-india): Ranked comparison of top Indian management institutions.
+- [Compare MBA Colleges](https://collegedecoded.in/mba-college-comparison): Side-by-side college shortlist and comparison tool.
+- [MBA Admission Guide](https://collegedecoded.in/mba-admission-guide): Step-by-step admission checklist covering eligibility, exams, shortlisting, and interviews.
+- [MBA News & Admission Updates](https://collegedecoded.in/news): Latest admission announcements and exam updates.
+
+## Entrance Exams
+- [CAT](https://collegedecoded.in/cat): Common Admission Test dates, syllabus, eligibility, and IIM cutoffs.
+- [XAT](https://collegedecoded.in/xat): Xavier Aptitude Test guide and accepting colleges.
+- [SNAP](https://collegedecoded.in/snap): Symbiosis National Aptitude Test guide.
+- [NMAT](https://collegedecoded.in/nmat): NMAT by GMAC exam guide.
+
+## Trust, Team & Editorial Standards
+- [About CollegeDecoded](https://collegedecoded.in/collegedecoded-team): Founders, research methodology, and platform mission.
+- [Contact](https://collegedecoded.in/contact): Corrections, editorial feedback, and inquiries (hello@collegedecoded.in).
+- [Privacy Policy](https://collegedecoded.in/privacy)
+- [Terms of Use](https://collegedecoded.in/terms)
